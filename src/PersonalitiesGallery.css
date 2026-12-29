@@ -1,0 +1,424 @@
+.personalities-gallery {
+  min-height: 100vh;
+  background: var(--black);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 3rem;
+}
+
+.gallery-header {
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--black);
+  border-bottom: 1px solid rgba(237, 33, 46, 0.2);
+}
+
+.gallery-header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+}
+
+.gallery-back-button {
+  display: none;
+}
+
+.gallery-back-button:hover {
+  display: none;
+}
+
+.gallery-logo {
+  height: 50px;
+  width: auto;
+  cursor: pointer;
+}
+
+.gallery-title {
+  flex: 1;
+}
+
+.gallery-title h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0 0 0.25rem 0;
+  color: var(--white);
+  text-shadow: none;
+}
+
+.gallery-title p {
+  font-size: 0.95rem;
+  color: var(--dim);
+  margin: 0;
+}
+
+.gallery-container {
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.personalities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.personality-card {
+  background: var(--panel);
+  border: 1px solid rgba(237, 33, 46, 0.3);
+  border-radius: 0;
+  padding: 1rem 0.875rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: none;
+  border-left: 3px solid var(--card-color);
+}
+
+.personality-card:hover {
+  transform: translateY(-6px);
+  background: var(--panel);
+  border-color: rgba(237, 33, 46, 0.6);
+  box-shadow: 4px 4px 0 var(--white);
+}
+
+.personality-card:hover .card-overlay {
+  opacity: 1;
+}
+
+.card-icon {
+  font-size: 3rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.card-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  color: var(--white);
+}
+
+.card-code {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--card-color);
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 0;
+}
+
+.card-overlay-text {
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Modal Styles */
+.personality-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.personality-modal {
+  background: var(--panel);
+  border: 1px solid rgba(237, 33, 46, 0.3);
+  border-radius: 0;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 4px 4px 0 var(--white);
+  position: relative;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: rgba(237, 33, 46, 0.2);
+  border: 1px solid rgba(237, 33, 46, 0.4);
+  width: 40px;
+  height: 40px;
+  border-radius: 0;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+  color: var(--red-ink);
+}
+
+.modal-close:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+  transform: rotate(90deg);
+}
+
+.modal-header {
+  padding: 2.5rem 2rem 1.5rem;
+  border-bottom: 1px solid rgba(237, 33, 46, 0.2);
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.modal-icon {
+  font-size: 4rem;
+  min-width: 80px;
+}
+
+.modal-title-section {
+  flex: 1;
+}
+
+.modal-title-section h2 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.8rem;
+  color: var(--white);
+  font-weight: 800;
+}
+
+.modal-code {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--dim);
+  letter-spacing: 1px;
+}
+
+.modal-body {
+  padding: 2rem;
+}
+
+.modal-image-section {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.modal-personality-image {
+  max-width: 100%;
+  max-height: 200px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0;
+}
+
+.modal-section {
+  margin-bottom: 2rem;
+}
+
+.modal-section:last-child {
+  margin-bottom: 0;
+}
+
+.modal-section h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+  color: var(--white);
+}
+
+.modal-section p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.traits-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.trait-badge {
+  background: var(--panel);
+  color: var(--white);
+  padding: 0.5rem 1rem;
+  border-radius: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid var(--line);
+}
+
+.strengths-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.strengths-list li {
+  padding: 0.5rem 0 0.5rem 1.5rem;
+  position: relative;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.strengths-list li:before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--white);
+  font-weight: bold;
+}
+
+.advice-text {
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1.6;
+  padding: 1rem;
+  background: var(--panel);
+  border-left: 3px solid var(--red);
+  border-radius: 0;
+}
+@media (max-width: 768px) {
+  .gallery-header {
+    padding: 1rem 1.5rem;
+  }
+
+  .gallery-header-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .gallery-logo {
+    height: 40px;
+  }
+
+  .gallery-title h1 {
+    font-size: 1.5rem;
+  }
+
+  .gallery-title p {
+    font-size: 0.9rem;
+  }
+
+  .gallery-container {
+    padding: 2rem;
+  }
+
+  .personalities-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+
+  .personality-modal {
+    max-height: 85vh;
+  }
+
+  .modal-header {
+    padding: 1.5rem 1rem 1rem;
+    gap: 1rem;
+  }
+
+  .modal-body {
+    padding: 1.5rem;
+  }
+
+  .modal-section {
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .gallery-header-content {
+    gap: 0.5rem;
+  }
+
+  .gallery-logo {
+    height: 35px;
+  }
+
+  .gallery-back-button {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .gallery-title h1 {
+    font-size: 1.1rem;
+  }
+
+  .gallery-title p {
+    font-size: 0.8rem;
+  }
+
+  .gallery-container {
+    padding: 2rem 1rem 1.5rem;
+  }
+
+  .personalities-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .card-icon {
+    font-size: 2.25rem;
+  }
+
+  .card-name {
+    font-size: 1rem;
+  }
+
+  .modal-header {
+    padding: 1.5rem 1rem 1rem;
+  }
+
+  .modal-title-section h2 {
+    font-size: 1.5rem;
+  }
+}

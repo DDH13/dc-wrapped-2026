@@ -1,0 +1,209 @@
+.save-prompt-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.save-prompt-card {
+  max-width: 500px;
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 2.5rem;
+  box-shadow: none;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.save-prompt-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.save-prompt-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+  font-family: var(--font-body);
+}
+
+.save-prompt-description {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.input-type-toggle {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.25rem;
+  border-radius: 0;
+}
+
+.toggle-button {
+  flex: 1;
+  padding: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--dim);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toggle-button.active {
+  background: rgba(237, 33, 46, 0.2);
+  color: var(--red);
+}
+
+.save-prompt-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.save-prompt-input {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  border: 1px solid var(--edge);
+  background-color: rgba(0, 0, 0, 0.3);
+  color: var(--white);
+  border-radius: 0;
+  transition: all 0.2s;
+}
+
+.save-prompt-input:focus {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 4px 4px 0 var(--white);
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.save-prompt-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.save-prompt-input::placeholder {
+  color: var(--dim);
+}
+
+.save-prompt-error-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.save-prompt-error {
+  color: var(--red-ink);
+  font-size: 0.875rem;
+  margin: 0;
+  text-align: center;
+}
+
+.save-prompt-error-help {
+  color: var(--dim);
+  font-size: 0.825rem;
+  margin: 0;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.save-prompt-error-help a {
+  color: var(--red-ink);
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.save-prompt-error-help a:hover {
+  color: var(--red-ink);
+}
+
+.save-prompt-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.save-prompt-button {
+  flex: 1;
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.save-prompt-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.save-prompt-button.primary {
+  background: var(--red);
+  color: white;
+  box-shadow: 4px 4px 0 var(--white);
+}
+
+.save-prompt-button.primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0 var(--white);
+}
+
+.save-prompt-button.secondary {
+  background: var(--panel);
+  color: var(--white);
+  border: 1px solid var(--edge);
+}
+
+.save-prompt-button.secondary:hover:not(:disabled) {
+  background: var(--panel);
+}
+
+@media (max-width: 768px) {
+  .save-prompt-card {
+    padding: 2rem;
+  }
+
+  .save-prompt-title {
+    font-size: 1.5rem;
+  }
+
+  .save-prompt-actions {
+    flex-direction: column;
+  }
+}

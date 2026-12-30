@@ -5,7 +5,7 @@ import { NumberText } from '../../src/ui/NumberText';
 import { ordinal, plural, signed } from '../../src/utils/format';
 import { shareCard } from '../../src/utils/shareCard';
 import { RedPen, Seat } from './art';
-import { MINUTES_PER_ROUND, leaningOf, listening, ringBlocks } from './data';
+import { MINUTES_PER_ROUND, STANDS_OUT, circuitMarks, leaningOf, listening, ringBlocks } from './data';
 
 const words = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 const inWords = (n) => words[n] ?? String(n);
@@ -80,27 +80,30 @@ export function Hours({ judge }) {
 
 /* 3. Tough or generous? ------------------------------------------------------ */
 export function Piles({ judge }) {
-  const { lower, par, higher, lowerGap, higherGap } = judge.marks;
+  const { lower, par, higher } = judge.marks;
   const total = lower + par + higher;
-  const pct = (n) => Math.round((100 * n) / total);
   const piles = [
-    { key: 'lower', label: 'Lower', n: lower, gap: lower ? `by ${Math.abs(lowerGap).toFixed(1)} on average` : '' },
-    { key: 'par', label: 'On par', n: par, gap: 'within half a point' },
-    { key: 'higher', label: 'Higher', n: higher, gap: higher ? `by ${higherGap.toFixed(1)} on average` : '' },
-  ];
+    { key: 'lower', label: 'Lower', n: lower },
+    { key: 'par', label: 'On par', n: par },
+    { key: 'higher', label: 'Higher', n: higher },
+  ].map((p) => ({ ...p, rate: (100 * p.n) / total, circuit: circuitMarks[p.key] }));
   const max = Math.max(lower, par, higher);
-  const top = piles.filter((p) => p.n === max);
-  const line = top.length > 1 ? 'It’s a tie.' : `Top pile: ${top[0].label.toLowerCase()}.`;
+  // The headline is the pile furthest above the average judge's, if any is clearly above.
+  const furthest = [...piles].sort((x, y) => (y.rate - y.circuit) - (x.rate - x.circuit))[0];
+  const stands = furthest.rate - furthest.circuit >= STANDS_OUT;
+  const lead = stands ? furthest : piles.find((p) => p.n === max);
+  const line = stands ? `Often ${lead.label.toLowerCase()}.` : 'Close to average.';
   // One sheet per speech up to 40, then sheets stand for several.
   const per = Math.max(1, Math.ceil(max / 40));
   return (
     <div className="pj pj-piles">
       <h2 className="say in">Tough or generous?<br /><span className="answer">{line}</span></h2>
-      <p className="note">Your marks, next to what other judges gave the same speakers.</p>
+      <p className="note">On par is within half a point of what other judges gave the same speaker. Dashed lines show the average judge.</p>
       <div className="desk">
-        <div className="stacks" role="img" aria-label={piles.map((p) => `${p.label}: ${p.n} of ${total} speeches`).join(', ')} style={{ '--max': Math.ceil(max / per) }}>
+        <div className="stacks" role="img" aria-label={piles.map((p) => `${p.label}: ${Math.round(p.rate)}%, average judge ${Math.round(p.circuit)}%`).join('. ')} style={{ '--max': Math.max(max, ...piles.map((p) => (p.circuit * total) / 100)) / per }}>
           {piles.map((p) => (
-            <div className="stack" data-kind={p.key} data-top={p.n === max || undefined} key={p.key}>
+            <div className="stack" data-kind={p.key} data-top={p === lead || undefined} key={p.key}>
+              <b className="average" style={{ '--at': (p.circuit * total) / 100 / per }} />
               {Array.from({ length: Math.ceil(p.n / per) }, (_, i) => (
                 <i key={i} style={{ '--i': i, '--x': `${[0, 2, -2, 1, -1, 3, 0, -3][(i * 5 + p.n) % 8]}px` }} />
               ))}
@@ -109,10 +112,10 @@ export function Piles({ judge }) {
         </div>
         <div className="desk-front">
           {piles.map((p) => (
-            <div key={p.key} data-top={p.n === max || undefined}>
-              <strong>{pct(p.n)}<small>%</small></strong>
+            <div key={p.key} data-top={p === lead || undefined}>
+              <strong>{Math.round(p.rate)}<small>%</small></strong>
               <span>{p.label}</span>
-              <em><NumberText>{p.gap}</NumberText></em>
+              <em><NumberText>{`average ${Math.round(p.circuit)}%`}</NumberText></em>
             </div>
           ))}
         </div>

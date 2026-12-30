@@ -1,10 +1,13 @@
 // Figures: one real 2026 judge, from debate-tracker-v2's own builders run on a copy of its local
 // database (computed 13 Aug 2026). The name is the fictional one from src/dev/sample-judge.json.
 // "supplied" = in GET /api/v1/wrapped/judge today. "derived" = needs sign-off, see NOTES.md.
+// The average judge's rates (%), the same for everyone. supplied: summary.marking_split.*_rate.field_mean
+export const circuitMarks = { lower: 37.7967, par: 24.2646, higher: 37.9388 };
+
 const featured = {
   name: 'Nethmi Fernando',
   rounds: { total: 28, prelims: 20, outRounds: 8, tournaments: 6, rank: 3, judges: 216 }, // supplied: stats.*
-  marks: { lower: 24, par: 36, higher: 22, lowerGap: -1.1475, higherGap: 0.9578 }, // supplied: stats.*_count, summary.harshness / leniency
+  marks: { lower: 24, par: 36, higher: 22 }, // supplied: summary.marking_split harsh, neutral, lenient
   leaning: { // supplied: page.categories.categories[].tilt, tilt_speeches
     speeches: 82,
     rows: [
@@ -21,7 +24,7 @@ const featured = {
 const busiest = {
   name: 'Nethmi Fernando',
   rounds: { total: 42, prelims: 26, outRounds: 16, tournaments: 7, rank: 1, judges: 216 },
-  marks: { lower: 43, par: 27, higher: 25, lowerGap: -1.2092, higherGap: 1.4781 },
+  marks: { lower: 43, par: 27, higher: 25 },
   leaning: { speeches: 95, rows: [
     { key: 'content', label: 'Content', value: -0.2541 },
     { key: 'style', label: 'Style', value: 0.3558 },
@@ -32,13 +35,14 @@ const busiest = {
 const quiet = {
   name: 'Nethmi Fernando',
   rounds: { total: 3, prelims: 3, outRounds: 0, tournaments: 3, rank: 88, judges: 216 },
-  marks: { lower: 4, par: 1, higher: 9, lowerGap: -2.3069, higherGap: 1.5881 },
+  marks: { lower: 4, par: 1, higher: 9 },
   leaning: null, // under the tracker's 20 speech minimum
   margins: [0.5, 0.5, 22.5],
 };
 export const judge = { busiest, quiet }[new URLSearchParams(window.location.search).get('case')] ?? featured;
 
 export const MINUTES_PER_ROUND = 6 * 7 + 2 * 4; // SUBSTANTIVE_MINUTES and REPLY_MINUTES in src/constants.js
+export const STANDS_OUT = 5; // percentage points above the average judge before the headline says so
 export const LEANING_THRESHOLD = 0.3; // the tracker's TYPE_THRESHOLD for speaker types
 
 /** The category a judge marks up most, or null when nothing clears the threshold. */

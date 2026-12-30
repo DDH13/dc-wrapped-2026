@@ -16,7 +16,7 @@ Re-measure against production before fixing any threshold.
 | Listening time | Turns rounds into something you feel | No | `stats.total_judged` | **Derived** | 226 | Always present |
 | Rounds per tournament | Where the year happened | No | `page.tournaments[].debates` | Supplied | 66 (2+ tournaments) | One tournament: skip. Tie: name the latest, say "one of" |
 | Average mark and by position | "Do I mark high?" | Slide 6 | `stats.average_*`, `page.positions[]` | Supplied | 155 (2+ scored ballots) | Skip below the minimum |
-| Lower, on par, higher | The question judges ask each other | Slides 7 to 10 | `stats.harshness_count`, `neutral_count`, `leniency_count`, `summary.harshness`, `leniency` | Supplied | 32 at 20+ speeches, 70 at 12+ | An empty pile draws nothing. Tie says so |
+| Lower, on par, higher | The question judges ask each other | Slides 7 to 10 | `summary.marking_split`: `harsh`, `neutral`, `lenient` and each `*_rate.field_mean` | Supplied (tracker PR #40, `d6a8a4e`) | 32 at 20+ speeches, 70 at 12+ | `marking_split` is null before a stats refresh, and 24 judges have 0 speeches: skip. No pile 5+ points above the average judge: "Close to average" |
 | Category leaning | What you reward, separate from how high you mark | No | `page.categories.categories[].tilt`, `tilt_speeches` | Supplied, **unused** | 28 (tracker needs 20+ speeches) | No category at +0.3 or more: "No favourites" |
 | Closest ballot | Every judge remembers one | No | Team totals per ballot | **Derived** | 97 (3+ scored ballots) | Ties are counted. A forfeit has no margin |
 | Prop and Opp votes | Light, instantly understood | One row on slide 13 | `page.decisions.prop_votes`, `opp_votes` | Supplied | 67 (5+ ballots) | Equal: "Dead even" |
@@ -25,6 +25,10 @@ Re-measure against production before fixing any threshold.
 Considered and left out: `stretch` (6 judges have one), `upsets` (none reach 15 ballots), `separation`, `spread` and `stdev`
 (hard to explain), per-tournament dissents (too few), school and debater repeat counts (names of school pupils),
 round preferences (see below), a tournament timeline (8 of 9 tournaments have no date).
+
+`marking_split` says how often; `summary.harshness` and `leniency` say by how much. The slide shows only the first, because two
+comparisons on one chart was too much. The average judge is lower 38%, on par 24%, higher 38% (judges with 5+ ballots). The 5 point
+cut-off for the headline is an editorial choice.
 
 ## Derived metrics that need approval
 

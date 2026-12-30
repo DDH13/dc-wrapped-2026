@@ -16,7 +16,7 @@ Re-measure against production before fixing any threshold.
 | Listening time | Turns rounds into something you feel | No | `stats.total_judged` | **Derived** | 226 | Always present |
 | Rounds per tournament | Where the year happened | No | `page.tournaments[].debates` | Supplied | 66 (2+ tournaments) | One tournament: skip. Tie: name the latest, say "one of" |
 | Average mark and by position | "Do I mark high?" | Slide 6 | `stats.average_*`, `page.positions[]` | Supplied | 155 (2+ scored ballots) | Skip below the minimum |
-| Lower, on par, higher | The question judges ask each other | Slides 7 to 10 | `summary.marking_split`: `harsh`, `neutral`, `lenient` and each `*_rate.field_mean` | Supplied (tracker PR #40, `d6a8a4e`) | 32 at 20+ speeches, 70 at 12+ | `marking_split` is null before a stats refresh, and 24 judges have 0 speeches: skip. No pile 5+ points above the average judge: "Close to average" |
+| Lower, on par, higher | The question judges ask each other | Slides 7 to 10 | `summary.marking_split`: `harsh`, `neutral`, `lenient` and each `*_rate.field_mean` | Supplied (tracker PR #40, `d6a8a4e`) | 70 (12+ speeches, agreed) | `marking_split` is null before a stats refresh, and 24 judges have 0 speeches: skip. No pile 5+ points above the average judge: "Close to average" |
 | Category leaning | What you reward, separate from how high you mark | No | `page.categories.categories[].tilt`, `tilt_speeches` | Supplied, **unused** | 28 (tracker needs 20+ speeches) | No category at +0.3 or more: "No favourites" |
 | Prop and Opp votes | Light, instantly understood | One row on slide 13 | `page.decisions.prop_votes`, `opp_votes` | Supplied | 67 (5+ ballots) | Equal: "Dead even" |
 
@@ -29,10 +29,11 @@ round preferences (see below), a tournament timeline (8 of 9 tournaments have no
 comparisons on one chart was too much. The average judge is lower 38%, on par 24%, higher 38% (judges with 5+ ballots). The 5 point
 cut-off for the headline is an editorial choice.
 
-## Derived metric that needs approval
+## Derived metric (approved)
 
-1. **Listening time** = `total_judged × (6 × 7 + 2 × 4)` minutes, from the constants the debater side already uses.
-   It is nominal speaking time: no prep, no deliberation, no overruns, and wrong for any tournament with other speech lengths.
+**Listening time** = `total_judged × 56` minutes, the DC's figure for one debate. It is speech time only: no prep or deliberation.
+The debater slides use 7 minute speeches and 4 minute replies (`src/constants.js`), which come to 50 minutes a debate. Settle which is
+right before both ship.
 
 ## Problems found in the current judge experience (none changed)
 

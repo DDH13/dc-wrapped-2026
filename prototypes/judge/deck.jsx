@@ -16,7 +16,7 @@ import './proto.css';
 const SLIDES = [
   { id: 'rounds', label: 'On the bench', ground: 'hall', Component: Rounds },
   { id: 'hours', label: 'Listening time', ground: 'night', Component: Hours },
-  { id: 'piles', label: 'How you mark', ground: 'paper', Component: Piles, when: (j) => j.marks.lower + j.marks.par + j.marks.higher >= 20 },
+  { id: 'piles', label: 'How you mark', ground: 'paper', Component: Piles, when: (j) => j.marks.lower + j.marks.par + j.marks.higher >= 12 },
   { id: 'leaning', label: 'What you reward', ground: 'desk', Component: Leaning, when: (j) => Boolean(j.leaning) },
   { id: 'card', label: 'Your card', ground: 'honey', Component: Card, hold: true },
 ].filter((s) => !s.when || s.when(judge));

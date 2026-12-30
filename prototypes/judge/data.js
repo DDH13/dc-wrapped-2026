@@ -1,6 +1,6 @@
 // Figures: one real 2026 judge, from debate-tracker-v2's own builders run on a copy of its local
 // database (computed 13 Aug 2026). The name is the fictional one from src/dev/sample-judge.json.
-// "supplied" = in GET /api/v1/wrapped/judge today. "derived" = needs sign-off, see NOTES.md.
+// "supplied" = in GET /api/v1/wrapped/judge today. "derived" = calculated here, see NOTES.md.
 // The average judge's rates (%), the same for everyone. supplied: summary.marking_split.*_rate.field_mean
 export const circuitMarks = { lower: 37.7967, par: 24.2646, higher: 37.9388 };
 
@@ -40,7 +40,7 @@ const quiet = {
 };
 export const judge = { busiest, quiet }[new URLSearchParams(window.location.search).get('case')] ?? featured;
 
-export const MINUTES_PER_ROUND = 6 * 7 + 2 * 4; // SUBSTANTIVE_MINUTES and REPLY_MINUTES in src/constants.js
+export const MINUTES_PER_ROUND = 56; // per debate, confirmed by the DC
 export const STANDS_OUT = 5; // percentage points above the average judge before the headline says so
 export const LEANING_THRESHOLD = 0.3; // the tracker's TYPE_THRESHOLD for speaker types
 

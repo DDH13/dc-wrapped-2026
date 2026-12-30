@@ -40,6 +40,16 @@ export function Rounds({ judge }) {
 }
 
 /* 2. How long did you listen? ------------------------------------------------ */
+function Block({ className, i, x, y, fill, color }) {
+  const h = Math.max(2, Math.round(22 * fill));
+  return (
+    <g className={className} style={{ '--i': i }}>
+      <rect x={x} y={y + 22 - h} width="22" height={h} fill={color} />
+      {fill === 1 && <path d={`M${x} ${y}h22v3h-19v19h-3z`} fill="#F5E2CE" opacity=".55" />}
+    </g>
+  );
+}
+
 export function Hours({ judge }) {
   const { total } = judge.rounds;
   const time = listening(total);
@@ -58,11 +68,9 @@ export function Hours({ judge }) {
             const fill = Math.max(0, Math.min(1, inLap - i));
             return (
               <g key={i}>
-                <rect x={x} y={y} width="22" height="22" fill={lap ? '#E5A657' : '#1F4E5A'} />
-                {fill > 0 && <g className="tick" style={{ '--i': i }}>
-                  <rect x={x} y={y + Math.round(22 * (1 - fill))} width="22" height={Math.round(22 * fill)} fill={lap ? '#B53324' : '#E5A657'} />
-                  {fill === 1 && <path d={`M${x} ${y}h22v3h-19v19h-3z`} fill="#F5E2CE" opacity=".55" />}
-                </g>}
+                <rect x={x} y={y} width="22" height="22" fill="#1F4E5A" />
+                {lap > 0 && <Block className="tick" i={i} x={x} y={y} fill={1} color="#E5A657" />}
+                {fill > 0 && <Block className={lap ? 'tick lap' : 'tick'} i={i} x={x} y={y} fill={fill} color={lap ? '#B53324' : '#E5A657'} />}
               </g>
             );
           })}
@@ -70,7 +78,7 @@ export function Hours({ judge }) {
         <strong className="hero">{time.h > 0 && <span>{time.h}<small>h</small></span>}{time.m > 0 && <span>{time.m}<small>m</small></span>}</strong>
       </div>
       <h2 className="say in late">{line}</h2>
-      <p className="note"><NumberText>{plural(total, 'round')}</NumberText>, about <NumberText>{MINUTES_PER_ROUND}</NumberText> minutes of speaking time in each</p>
+      <p className="note"><NumberText>{plural(total, 'round')}</NumberText> at <NumberText>{MINUTES_PER_ROUND}</NumberText> minutes of speeches each</p>
     </div>
   );
 }

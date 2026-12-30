@@ -253,7 +253,7 @@ export function MinutesSlide({ slide }) {
       </p>
       <div className="minute-grid">
         <CellGrid
-          columns={14}
+          columns={Math.max(14, Math.ceil(Math.sqrt(total)))} // stays square, so long seasons still fit
           gap={1}
           groups={[{ count: prelim, color: '#fffdff' }, { count: elim, color: '#fe546f' }]}
           label={`${prelim} minutes in prelims, $<NumberText>{elim}</NumberText> in out-rounds`}

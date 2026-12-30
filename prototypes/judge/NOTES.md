@@ -18,11 +18,10 @@ Re-measure against production before fixing any threshold.
 | Average mark and by position | "Do I mark high?" | Slide 6 | `stats.average_*`, `page.positions[]` | Supplied | 155 (2+ scored ballots) | Skip below the minimum |
 | Lower, on par, higher | The question judges ask each other | Slides 7 to 10 | `summary.marking_split`: `harsh`, `neutral`, `lenient` and each `*_rate.field_mean` | Supplied (tracker PR #40, `d6a8a4e`) | 32 at 20+ speeches, 70 at 12+ | `marking_split` is null before a stats refresh, and 24 judges have 0 speeches: skip. No pile 5+ points above the average judge: "Close to average" |
 | Category leaning | What you reward, separate from how high you mark | No | `page.categories.categories[].tilt`, `tilt_speeches` | Supplied, **unused** | 28 (tracker needs 20+ speeches) | No category at +0.3 or more: "No favourites" |
-| Closest ballot | Every judge remembers one | No | Team totals per ballot | **Derived** | 97 (3+ scored ballots) | Ties are counted. A forfeit has no margin |
 | Prop and Opp votes | Light, instantly understood | One row on slide 13 | `page.decisions.prop_votes`, `opp_votes` | Supplied | 67 (5+ ballots) | Equal: "Dead even" |
-| Agreement on panels | What happened in the room | Slide 13, wrong base | `decisions.minority` plus a panel count | **Needs a field** | 27 (3+ panel rounds) | Skip if they never sat on a panel |
 
-Considered and left out: `stretch` (6 judges have one), `upsets` (none reach 15 ballots), `separation`, `spread` and `stdev`
+Considered and left out: closest ballot margin and panel agreement (dropped by decision: out-rounds have no speaker scores, and only 27
+judges sat on 3+ panels), `stretch` (6 judges have one), `upsets` (none reach 15 ballots), `separation`, `spread` and `stdev`
 (hard to explain), per-tournament dissents (too few), school and debater repeat counts (names of school pupils),
 round preferences (see below), a tournament timeline (8 of 9 tournaments have no date).
 
@@ -30,16 +29,10 @@ round preferences (see below), a tournament timeline (8 of 9 tournaments have no
 comparisons on one chart was too much. The average judge is lower 38%, on par 24%, higher 38% (judges with 5+ ballots). The 5 point
 cut-off for the headline is an editorial choice.
 
-## Derived metrics that need approval
+## Derived metric that needs approval
 
 1. **Listening time** = `total_judged × (6 × 7 + 2 × 4)` minutes, from the constants the debater side already uses.
    It is nominal speaking time: no prep, no deliberation, no overruns, and wrong for any tournament with other speech lengths.
-2. **Closest ballot** = the smallest `|Prop total − Opp total|` over the judge's own ballots, replies included, skipping discarded
-   and forfeit ballots. Out-rounds carry no speaker scores in this data, so it covers prelims only. The payload's
-   `debates[].debate.margin` is the panel average for the newest 25 debates, so this needs a backend field such as
-   `ballot_margins: number[]`.
-3. **Panel agreement** = `1 − minority / panel ballots`, counting only debates with 2+ counted ballots. Needs `panel_ballots`.
-   Agreement describes the room. It says nothing about who was right.
 
 ## Problems found in the current judge experience (none changed)
 

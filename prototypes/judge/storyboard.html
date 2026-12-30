@@ -29,9 +29,9 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:1
 </style>
 </head>
 <body><main>
-<h1>Twelve slides for the judges</h1>
-<p>The full recommended order. Six frames are working mockups, two are existing slides kept as they are, and four are sketches. Figures belong to one real judge from the local tracker database. The name is made up.</p>
-<a class="go" href="./">Play the six mockups</a><a class="go alt" href="./?case=quiet">A judge with 3 rounds</a><a class="go alt" href="./?case=busiest">The busiest judge</a>
+<h1>Ten slides for the judges</h1>
+<p>The full recommended order. Five frames are working mockups, two are existing slides kept as they are, and four are sketches. Figures belong to one real judge from the local tracker database. The name is made up.</p>
+<a class="go" href="./">Play the five mockups</a><a class="go alt" href="./?case=quiet">A judge with 3 rounds</a><a class="go alt" href="./?case=busiest">The busiest judge</a>
 
 <h2>You turned up</h2><p>How much of the year went into judging.</p>
 <div class="act">
@@ -47,21 +47,18 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:1
 <article><div class="shot sk"><strong>A typical speech from you earned</strong><div class="big">70.3</div><small style="margin:0">The circuit average is <span class="n">69.6</span></small>
 <svg viewBox="0 0 220 220" shape-rendering="crispEdges"><path fill="#A9764A" d="M10 10h206v210H10z"/><path fill="#FBF0DF" stroke="#60271C" stroke-width="2" d="M5 5h204v208H5z"/><path stroke="#D9B58C" stroke-width="2" d="M5 74h204M5 143h204"/><g font-family="Pix" font-size="16" font-weight="700" fill="#60271C"><text x="16" y="34">First</text><text x="16" y="103">Second</text><text x="16" y="172">Third</text></g><g font-family="Num" font-size="38" fill="#B53324" text-anchor="end"><text x="196" y="40">69.8</text><text x="196" y="109">70.7</text><text x="196" y="178">70.3</text></g><g fill="#DFBC94"><path d="M16 52h180v8H16zM16 121h180v8H16zM16 190h180v8H16z"/></g><g fill="#B53324"><path d="M103 48h8v16h-8zM135 117h8v16h-8zM121 186h8v16h-8z"/></g><g fill="#60271C"><path d="M85 48h3v16h-3zM102 117h3v16h-3zM95 186h3v16h-3z"/></g></svg><small>Red is you, brown is the circuit. The scale fits itself to the data.</small></div><h3>Your average mark</h3><dl><dt>Status</dt><dd class="ref">Refine. Fix the 70 to 80 axis</dd><dt>Says</dt><dd>What a normal speech is worth to you.</dd><dt>Data</dt><dd>average_substantive, positions[]</dd></dl></article>
 <article><a class="shot" href="./?slide=3"><img src="./shots/390-3.png" alt="Tough or generous mockup"></a><h3>Tough or generous</h3><dl><dt>Status</dt><dd class="ref">Combine four slides into one</dd><dt>Says</dt><dd>On par <span class="n">44%</span> of the time. The average judge is at <span class="n">24%</span>.</dd><dt>Data</dt><dd>summary.marking_split: counts and circuit rates</dd></dl></article>
-<article><a class="shot" href="./?slide=4"><img src="./shots/390-4.png" alt="What you reward mockup"></a><h3>What you reward</h3><dl><dt>Status</dt><dd class="new">New, supplied. Replaces two slides</dd><dt>Says</dt><dd>Content earns a little extra from you.</dd><dt>Data</dt><dd>categories[].tilt, tilt_speeches</dd></dl></article>
 </div>
 
-<h2>You made the call</h2><p>What happened when you had to choose a winner.</p>
+<h2>You made the call</h2><p>What you rewarded, and who got your vote.</p>
 <div class="act">
-<article><a class="shot" href="./?slide=5"><img src="./shots/390-5.png" alt="Closest call mockup"></a><h3>Closest call</h3><dl><dt>Status</dt><dd class="new">New, derived</dd><dt>Says</dt><dd>Two points decided it, four times.</dd><dt>Data</dt><dd>Team totals on each of your ballots</dd></dl></article>
+<article><a class="shot" href="./?slide=4"><img src="./shots/390-4.png" alt="What you reward mockup"></a><h3>What you reward</h3><dl><dt>Status</dt><dd class="new">New, supplied. Replaces two slides</dd><dt>Says</dt><dd>Content earns a little extra from you.</dd><dt>Data</dt><dd>categories[].tilt, tilt_speeches</dd></dl></article>
 <article><div class="shot sk"><strong>Which bench won your vote?</strong><div class="big">14–14</div><strong>Dead even.</strong>
 <svg viewBox="0 0 220 210" shape-rendering="crispEdges"><path fill="#60271C" d="M0 150h100v12H0zM120 150h100v12H120z"/><path fill="#A9764A" d="M6 162h88v44H6zM126 162h88v44h-88z"/><g stroke="#60271C" stroke-width="2"><g fill="#B53324"><path d="M8 116h22v30H8zM39 116h22v30H39zM70 116h22v30H70zM8 80h22v30H8zM39 80h22v30H39zM70 80h22v30H70zM8 44h22v30H8zM39 44h22v30H39zM70 44h22v30H70zM8 8h22v30H8zM39 8h22v30H39z"/></g><g fill="#1F4E5A"><path d="M128 116h22v30h-22zM159 116h22v30h-22zM190 116h22v30h-22zM128 80h22v30h-22zM159 80h22v30h-22zM190 80h22v30h-22zM128 44h22v30h-22zM159 44h22v30h-22zM190 44h22v30h-22zM128 8h22v30h-22zM159 8h22v30h-22z"/></g></g><g font-family="Pix" font-weight="700" font-size="14" fill="#F5E2CE" text-anchor="middle"><text x="50" y="190">Proposition</text><text x="170" y="190">Opposition</text></g></svg><small>One ballot card per vote, stacked on each bench. (The sketch shows fewer.)</small></div><h3>Two benches</h3><dl><dt>Status</dt><dd class="ref">Promoted from a table row</dd><dt>Says</dt><dd>Where your votes landed.</dd><dt>Data</dt><dd>decisions.prop_votes, opp_votes</dd></dl></article>
-<article><div class="shot sk"><strong>When you sat with others, the panel went your way</strong><div class="big">7<span style="font-size:46px"> of 8</span></div><small style="margin:0">Once you saw it differently.</small>
-<svg viewBox="0 0 220 170" shape-rendering="crispEdges"><g fill="#60271C"><path d="M22 58h30v36H22zM95 44h30v50H95zM168 58h30v36h-30z"/></g><g fill="#DFBC94"><path d="M26 34h22v24H26zM99 20h22v24H99zM172 34h22v24h-22z"/></g><path fill="#60271C" d="M4 90h212v10H4z"/><path fill="#A9764A" d="M10 100h200v64H10z"/><g stroke="#60271C" stroke-width="2"><path fill="#B53324" d="M24 112h28v38H24zM96 112h28v38H96z"/><path fill="#1F4E5A" d="M168 112h28v38h-28z"/></g></svg><small>Only rounds with two or more ballots count.</small></div><h3>The panel desk</h3><dl><dt>Status</dt><dd class="ref">Refine. New denominator needed</dd><dt>Says</dt><dd>How often the room agreed.</dd><dt>Data</dt><dd>Panel rounds, minority</dd></dl></article>
 </div>
 
 <h2>Take it home</h2><p>One card, then goodbye.</p>
 <div class="act">
-<article><a class="shot" href="./?slide=6"><img src="./shots/390-6.png" alt="Shareable badge mockup"></a><h3>Your badge</h3><dl><dt>Status</dt><dd class="ref">Redesigned. Four facts, not six rows</dd><dt>Says</dt><dd>The season on a lanyard.</dd><dt>Data</dt><dd>Carried from earlier slides only</dd></dl></article>
+<article><a class="shot" href="./?slide=5"><img src="./shots/390-5.png" alt="Shareable badge mockup"></a><h3>Your badge</h3><dl><dt>Status</dt><dd class="ref">Redesigned. Four facts, not six rows</dd><dt>Says</dt><dd>The season on a lanyard.</dd><dt>Data</dt><dd>Carried from earlier slides only</dd></dl></article>
 <article><a class="shot" href="/?demo=judge&slide=15"><img src="./shots/existing-closing.png" alt="Existing closing slide"></a><h3>That’s a wrap</h3><dl><dt>Status</dt><dd class="keep">Keep</dd><dt>Says</dt><dd>Thank you. See you in 2027.</dd><dt>Data</dt><dd>first_name</dd></dl></article>
 </div>
 </main></body></html>

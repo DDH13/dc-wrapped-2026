@@ -7,7 +7,7 @@ import '../../src/slides/slides.css';
 import '../../src/arcade.css';
 import '../../src/slides/paprikaPalette.css';
 import { NavBar, ProgressSegments, SlideMeta } from '../../src/ui/Chrome';
-import { Card, Closest, Hours, Leaning, Piles, Rounds } from './slides';
+import { Card, Hours, Leaning, Piles, Rounds } from './slides';
 import { judge } from './data';
 import { capture, clear, play } from './handoff';
 import './proto.css';
@@ -18,7 +18,6 @@ const SLIDES = [
   { id: 'hours', label: 'Listening time', ground: 'night', Component: Hours },
   { id: 'piles', label: 'How you mark', ground: 'paper', Component: Piles, when: (j) => j.marks.lower + j.marks.par + j.marks.higher >= 20 },
   { id: 'leaning', label: 'What you reward', ground: 'desk', Component: Leaning, when: (j) => Boolean(j.leaning) },
-  { id: 'closest', label: 'Closest call', ground: 'paper', Component: Closest, when: (j) => j.margins.length >= 3 },
   { id: 'card', label: 'Your card', ground: 'honey', Component: Card, hold: true },
 ].filter((s) => !s.when || s.when(judge));
 const DURATION = 9000;

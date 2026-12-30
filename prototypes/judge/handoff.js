@@ -5,8 +5,6 @@ const FLIGHTS = {
   'rounds>hours': { from: '.seat', to: '.tick', each: 14, time: 520, ink: (el) => (el.dataset.out ? '#B53324' : '#DFBC94'), end: '#E5A657' },
   // The top sheet of the tallest pile is picked up and becomes the marking sheet you read.
   'piles>leaning': { from: '.stack[data-top] i:last-child', to: '.msheet', each: 0, time: 620, kind: 'sheet', ink: () => '#FBF0DF', end: '#FBF0DF' },
-  // That sheet is filed on the ruler, at the closest ballots.
-  'leaning>closest': { from: '.msheet', to: '.drops [data-hit]', each: 70, time: 560, kind: 'sheet', ink: () => '#FBF0DF', end: '#B53324' },
 };
 
 export function capture(stage, from, to) {

@@ -2,13 +2,10 @@ import { useRef, useState } from 'react';
 import { PixelLogo } from '../../src/ui/Pixel';
 import { Student } from '../../src/ui/Arcade';
 import { NumberText } from '../../src/ui/NumberText';
-import { ordinal, plural, signed } from '../../src/utils/format';
+import { fmt1, ordinal, plural, signed } from '../../src/utils/format';
 import { shareCard } from '../../src/utils/shareCard';
 import { RedPen, Seat } from './art';
 import { MINUTES_PER_ROUND, STANDS_OUT, circuitMarks, leaningOf, listening, ringBlocks } from './data';
-
-const words = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
-const inWords = (n) => words[n] ?? String(n);
 
 /* 1. How much did you judge? ------------------------------------------------ */
 export function Rounds({ judge }) {
@@ -159,36 +156,7 @@ export function Leaning({ judge }) {
   );
 }
 
-/* 5. What was your closest call? --------------------------------------------- */
-export function Closest({ judge }) {
-  const m = [...judge.margins].sort((a, b) => a - b);
-  const min = m[0];
-  const count = m.filter((x) => x === min).length;
-  const near = m.filter((x) => x <= 5).length;
-  const last = Math.min(20, Math.max(10, Math.floor(m[m.length - 1])));
-  const bins = Array.from({ length: last + 1 }, (_, b) => m.filter((x) => Math.min(last, Math.floor(x)) === b));
-  const tallest = Math.max(...bins.map((b) => b.length));
-  return (
-    <div className="pj pj-closest">
-      <p className="ask in">Your closest ballot was decided by</p>
-      <h2 className="lead"><span className="hero in">{min}</span><span className="lead-text in">{min === 1 ? 'point' : 'points'}</span></h2>
-      <p className="note big in late">{count > 1 ? `It happened ${count === 2 ? 'twice' : `${inWords(count)} times`}.` : 'It only happened once.'}</p>
-      <div className="measure" role="img" aria-label={`${m.length} scored ballots by winning margin, from ${min} to ${m[m.length - 1]} points. ${near} were decided by 5 points or fewer.`} style={{ '--bins': last + 1, '--tall': Math.max(5, tallest) }}>
-        <div className="drops">
-          {bins.map((b, i) => (
-            <div key={i}>{b.map((x, k) => <i key={k} data-hit={x === min || undefined} style={{ '--i': i + k }} />)}</div>
-          ))}
-        </div>
-        <div className="ruler">
-          {bins.map((_, i) => <span key={i} data-major={i % 5 === 0 || undefined}>{i % 5 === 0 ? i + (i === 20 ? '+' : '') : ''}</span>)}
-        </div>
-      </div>
-      <p className="note"><NumberText>{`${near} of the ${m.length} ballots you scored had 5 points or fewer between the teams.`}</NumberText></p>
-    </div>
-  );
-}
-
-/* 6. The card ---------------------------------------------------------------- */
+/* 5. The card ----------------------------------------------------------------- */
 export function Card({ judge, toast }) {
   const ref = useRef(null);
   const [busy, setBusy] = useState(false);
@@ -205,14 +173,13 @@ export function Card({ judge, toast }) {
       setBusy(false);
     }
   };
-  const closest = Math.min(...judge.margins);
   const facts = [
     [total, total === 1 ? 'round judged' : 'rounds judged'],
     [listening(total).text, 'of listening'],
     rank <= judges / 4
       ? [ordinal(rank), `most active of ${judges}`]
       : [judge.rounds.tournaments, judge.rounds.tournaments === 1 ? 'tournament' : 'tournaments'],
-    judge.margins.length > 0 && [`${closest} ${closest === 1 ? 'pt' : 'pts'}`, 'closest ballot'],
+    judge.average != null && [fmt1(judge.average), 'average mark given'],
   ].filter(Boolean);
   return (
     <div className="pj pj-card">

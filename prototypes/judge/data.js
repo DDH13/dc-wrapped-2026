@@ -16,8 +16,7 @@ const featured = {
       { key: 'strategy', label: 'Strategy', value: 0.8441 },
     ],
   },
-  // derived: |prop total - opp total| on each ballot this judge scored
-  margins: [2, 2, 2, 2, 2.5, 3, 3, 3.5, 4, 5, 7, 7, 8, 8, 8, 8.5, 9, 10, 15, 16],
+  average: 70.2583, // supplied: stats.average_substantive
 };
 
 // Two more real judges, to test the ends of the range: ?case=busiest and ?case=quiet.
@@ -30,14 +29,14 @@ const busiest = {
     { key: 'style', label: 'Style', value: 0.3558 },
     { key: 'strategy', label: 'Strategy', value: -0.1017 },
   ] },
-  margins: [0.5, 0.5, 0.5, 0.5, 1.5, 1.5, 1.5, 2, 2.5, 2.5, 3, 3, 4, 5, 5, 6.5, 6.5, 7, 7, 7.5, 7.5, 10, 10, 11, 15, 16],
+  average: 70.1026,
 };
 const quiet = {
   name: 'Nethmi Fernando',
   rounds: { total: 3, prelims: 3, outRounds: 0, tournaments: 3, rank: 88, judges: 216 },
   marks: { lower: 4, par: 1, higher: 9 },
   leaning: null, // under the tracker's 20 speech minimum
-  margins: [0.5, 0.5, 22.5],
+  average: 68.1944,
 };
 export const judge = { busiest, quiet }[new URLSearchParams(window.location.search).get('case')] ?? featured;
 

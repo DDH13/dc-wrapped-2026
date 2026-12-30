@@ -63,19 +63,19 @@
 .s .cat-row:nth-child(2) .name { color: #fe546f; }
 .s .cat-row:nth-child(3) .name { color: #ffd080; }
 .s .cat-row .bar [role=img] { height: 20px !important; }
-:is(.arcade-scoresheet,.arcade-judge-categories) .headline { font-size: clamp(30px, 10vw, 42px); }
-:is(.arcade-scoresheet,.arcade-judge-categories) .s > div { justify-content: space-evenly; flex: 1; margin-top: 12px !important; gap: 14px !important; }
-.arcade-rounds .s [role=img] > .pop, .arcade-judge-rounds .s [role=img] > .pop {
+.arcade-scoresheet .headline { font-size: clamp(30px, 10vw, 42px); }
+.arcade-scoresheet .s > div { justify-content: space-evenly; flex: 1; margin-top: 12px !important; gap: 14px !important; }
+.arcade-rounds .s [role=img] > .pop {
   clip-path: polygon(0 16%,16% 16%,16% 0,84% 0,84% 16%,100% 16%,100% 84%,84% 84%,84% 100%,16% 100%,16% 84%,0 84%);
   box-shadow: inset 0 3px #fff6, inset 0 -4px #5b233480;
 }
-.arcade-rounds .s .hero-num, .arcade-judge-rounds .s .hero-num { justify-content: center; }
-.arcade-rounds .s .eyebrow, .arcade-judge-rounds .s .eyebrow { text-align: center; }
+.arcade-rounds .s .hero-num { justify-content: center; }
+.arcade-rounds .s .eyebrow { text-align: center; }
 .arcade-rounds .s .s-foot { margin-block: auto; }
 .arcade-minutes .s [role=img] > .pop { box-shadow: inset 0 -2px #5b233460; }
-.arcade-rank .s .big-num,.arcade-judge-activity .s .big-num { color: var(--gold); }
-.arcade-rank .s .hero-num,.arcade-judge-activity .s .hero-num { justify-content: center; }
-.arcade-rank .s :is(.eyebrow,.body),.arcade-judge-activity .s :is(.eyebrow,.body) { text-align: center; }
+.arcade-rank .s .big-num { color: var(--gold); }
+.arcade-rank .s .hero-num { justify-content: center; }
+.arcade-rank .s :is(.eyebrow,.body) { text-align: center; }
 .arcade-furthest .stairs { margin-block: auto !important; padding-top: 42px; height: auto !important; }
 .stairs .step { position: relative; }
 .stairs .block { box-shadow: inset 0 5px #ffffff47, inset 0 -5px #1e1429a6; }
@@ -230,10 +230,10 @@
 
 
 /* Bring the secondary numbers into the same visual beat as the headline. */
-:is(.arcade-rounds,.arcade-rank,.arcade-furthest,.arcade-judge-activity,.arcade-judge-rounds) .s {
+:is(.arcade-rounds,.arcade-rank,.arcade-furthest) .s {
   justify-content: center;
 }
-:is(.arcade-rounds,.arcade-rank,.arcade-judge-activity,.arcade-judge-rounds) .s .s-foot {
+:is(.arcade-rounds,.arcade-rank) .s .s-foot {
   margin-block: clamp(28px, 7vh, 68px) 0;
 }
 .arcade-furthest .stairs { margin-block: 30px 0 !important; }

@@ -15,6 +15,7 @@ import './slides/patterns.css';
 import './slides/palette.css';
 import './slides/paperPalette.css';
 import './slides/paprikaPalette.css';
+import './slides/judge.css';
 import { NavBar, ProgressSegments, SlideMeta } from './ui/Chrome';
 
 const previewParams = new URLSearchParams(window.location.search);
@@ -357,12 +358,16 @@ function Slideshow({ wrapped, startAt = 0, onHome, onStartQuiz }) {
   const previousPattern = SLIDES[transition.from]?.pattern;
   const changePattern = wrapped.role === 'debater' && !transition.static &&
     previousPattern && previousPattern !== pattern;
+  const ground = entry?.ground;
+  const previousGround = SLIDES[transition.from]?.ground;
+  const changeGround = wrapped.role === 'judge' && transition.from && !transition.static && previousGround !== ground;
 
   return (
     <div className="app">
       <main
         className="stage"
         data-pattern={pattern}
+        data-ground={ground}
         style={{ '--slide-duration': `${duration}ms` }}
         aria-roledescription="slideshow"
       >
@@ -372,6 +377,9 @@ function Slideshow({ wrapped, startAt = 0, onHome, onStartQuiz }) {
         )}
         {changePattern && (
           <div key={slide.id} className="pattern-exit" data-pattern={previousPattern} aria-hidden="true" />
+        )}
+        {changeGround && (
+          <div key={slide.id + '-ground'} className="ground-exit" data-ground={previousGround ?? 'plain'} data-direction={transition.direction} aria-hidden="true" />
         )}
         <SlideMeta label={slide.label} index={index} total={slides.length} onHome={onHome} />
         <section

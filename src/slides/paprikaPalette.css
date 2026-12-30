@@ -184,64 +184,9 @@ html[data-theme="paprika"] .minute-grid::after { background:#a77951; }
 
 @media(max-height:650px) { html[data-theme="paprika"] .arcade-seat .seat-stage { margin-bottom:6px; } html[data-theme="paprika"] .arcade-debater-card .card .stat-rows { margin-top:6px !important; padding-top:6px; gap:5px 8px; } html[data-theme="paprika"] .card-tournament-panel li { padding-block:3px; } html[data-theme="paprika"] .arcade-debater-card .card-theme { margin-top:5px; } }
 
-/* Judge experience uses the same Paprika palette as the debater. */
-html[data-theme="paprika"] .arcade-judge-rounds .s .pop { background:#dfbc94 !important; outline:1px solid #956340; box-shadow:inset 0 2px #fff3e0,inset 0 -3px #b08a61; }
-html[data-theme="paprika"] .arcade-judge-rounds .s .pop[style*="--red"] { background:#b53324 !important; box-shadow:inset 0 2px #d86641,inset 0 -3px #7e291e; }
-html[data-theme="paprika"] .arcade-judge-rounds .legend .sw { background:#dfbc94 !important; border:1px solid #956340; }
-html[data-theme="paprika"] .arcade-judge-rounds .legend span+span .sw { background:#b53324 !important; }
+/* Welcome and closing scenes; the other judge slides are styled in judge.css. */
 html[data-theme="paprika"] .arcade-judge-welcome .pixel-scene,
 html[data-theme="paprika"] .arcade-closing .pixel-scene { background:#f5e2ce; }
-html[data-theme="paprika"] .arcade-judge-activity-ranks .judge-rank-record { --rank-ink:#79442d; background:#f0d7b9; border-color:#c19b75; }
-html[data-theme="paprika"] .arcade-judge-activity-ranks .rank-out { --rank-ink:#b53324; }
-html[data-theme="paprika"] .arcade-judge-activity .big-num,
-html[data-theme="paprika"] .arcade-judge-rounds .big-num { color:#b53324; }
-html[data-theme="paprika"] .arcade-judge-card .card .portrait { background:#dfbc94; border:1px solid #b98b5f; }
-html[data-theme="paprika"] .arcade-judge-card .card .card-foot { flex-wrap:wrap; font-size:10px; gap:5px; }
-html[data-theme="paprika"] .arcade-judge-card .card .card-tag { background:#e5a657; color:#60271c; }
-@media(max-height:650px) {
- html[data-theme="paprika"] .arcade-judge-card .s { padding-top:4px !important; }
- html[data-theme="paprika"] .arcade-judge-card .card .stat-row { padding-block:4px; }
- html[data-theme="paprika"] .arcade-judge-card .card .card-body { padding:9px 10px 3px; }
- html[data-theme="paprika"] .arcade-judge-card .s-foot { padding-top:8px; gap:7px !important; }
- html[data-theme="paprika"] .arcade-judge-card .card-actions button { min-height:40px; }
- html[data-theme="paprika"] .arcade-judge-card .card-links button { font-size:12px; padding-block:4px; }
-}
-
-html[data-theme="paprika"] .arcade-judge-harshness .s > div > div:nth-child(2) .grow { background:#b87725 !important; }
-html[data-theme="paprika"] .arcade-judge-harshness .s > div > div:nth-child(3) .grow { background:#79442d !important; }
 html[data-theme="paprika"] .stat-row { border-color:#c19b75; }
-@media(max-height:650px) { html[data-theme="paprika"] .arcade-judge-card .card .stat-row { padding-block:3px; } }
-
 html[data-theme="paprika"] .arcade-judge-welcome .classroom-scene { margin-block:24px 0; }
 html[data-theme="paprika"] .arcade-judge-welcome > .s { justify-content:center; }
-
-.position-score-rows { display:grid; gap:24px; margin-top:26px; }
-.position-score-scale { margin:0; color:var(--dim); font:500 12px var(--font-display); }
-.position-score-row header { display:flex; justify-content:space-between; align-items:baseline; gap:14px; margin-bottom:10px; }
-.position-score-row h3 { margin:0; font:500 17px var(--font-display); }
-.position-score-row header strong { font:28px/1 'Jersey 15',monospace; }
-.position-score-comparison { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-top:11px; font:500 13px/1.2 var(--font-display); color:var(--muted); }
-.position-score-comparison > span:first-child { display:flex; align-items:baseline; gap:5px; }
-.position-score-comparison i { display:inline-block; height:12px; width:2px; background:var(--white); align-self:center; }
-.position-score-delta { white-space:nowrap; color:var(--red-ink); }
-.position-score-row [role=img] > .grow + div { width:2px !important; top:-6px !important; bottom:-6px !important; }
-@media(max-height:650px) {
- .position-score-rows { gap:17px; margin-top:18px; }
- .position-score-row h3 { font-size:15px; }
- .position-score-row header { margin-bottom:8px; }
- .position-score-row header strong { font-size:25px; }
- .position-score-comparison { font-size:12px; margin-top:9px; gap:6px; }
-}
-@media(prefers-reduced-motion:no-preference) {
- html:not(.still) .arcade-judge-positions[data-motion=true] .position-score-row .grow {
-  animation:position-score-fill 1.6s steps(24,end) backwards !important;
-  animation-delay:inherit;
- }
- html:not(.still) .arcade-judge-positions[data-motion=true] .position-score-row:nth-child(2) .grow { animation-delay:.2s !important; }
- html:not(.still) .arcade-judge-positions[data-motion=true] .position-score-row:nth-child(3) .grow { animation-delay:.6s !important; }
- html:not(.still) .arcade-judge-positions[data-motion=true] .position-score-row:nth-child(4) .grow { animation-delay:1s !important; }
-}
-@keyframes position-score-fill { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
-
-@media(prefers-reduced-motion:no-preference) { html:not(.still) .progress.paused ~ .arcade-judge-positions[data-motion=true] .position-score-row .grow { animation-play-state:paused !important; } }
-@media(max-height:650px) { .position-score-rows { gap:15px; } }

@@ -46,9 +46,9 @@ export function playDiagonalWipe(section, snapshot) {
       const left = Math.max(0, start);
       const right = Math.min(canvas.width, end);
       if (right <= left) continue;
-      context.fillStyle = '#FE546F';
+      context.fillStyle = ['paper', 'paprika'].includes(document.documentElement.dataset.theme) ? '#B53324' : '#FE546F';
       context.fillRect(left, y, right - left, 3);
-      context.fillStyle = '#FF9E7D';
+      context.fillStyle = ['paper', 'paprika'].includes(document.documentElement.dataset.theme) ? '#E5A657' : '#FF9E7D';
       if (end <= canvas.width) context.fillRect(Math.max(left, end - 3), y, Math.min(3, right - left), 3);
       if (start > 0) context.fillRect(left, y, Math.min(2, right - left), 3);
     }

@@ -45,7 +45,7 @@ export function playPixelMelt(section, snapshot) {
     last = now;
     const t = Math.min(1, elapsed / 780);
     cells.forEach((cell, i) => {
-      if (t > .03 + (i % 12) * .003) cell.style.background = '#FFD080';
+      if (t > .03 + (i % 12) * .003) cell.style.background = (document.documentElement.dataset.theme === 'paprika' ? '#E5A657' : '#FFD080');
     });
     context.clearRect(0, 0, width, height);
     const bottoms = delays.map((_, i) => edge(t, i));
@@ -57,7 +57,7 @@ export function playPixelMelt(section, snapshot) {
     };
     // Paint the continuous body first so neighbouring columns share one surface.
     for (let i = 0; i < columns; i++) {
-      fill('#FFD080', i * columnWidth, tops[i], columnWidth, bottoms[i] - tops[i]);
+      fill((document.documentElement.dataset.theme === 'paprika' ? '#E5A657' : '#FFD080'), i * columnWidth, tops[i], columnWidth, bottoms[i] - tops[i]);
     }
     for (let i = 0; i < columns; i++) {
       const x = i * columnWidth;
@@ -67,23 +67,23 @@ export function playPixelMelt(section, snapshot) {
 
       // Only shade exposed edges. There are no seams between full columns.
       if (bottom < height) {
-        fill('#FF9E7D', x, Math.max(top, bottom - 2), columnWidth, Math.min(2, bottom - top));
+        fill((document.documentElement.dataset.theme === 'paprika' ? '#BC792C' : '#FF9E7D'), x, Math.max(top, bottom - 2), columnWidth, Math.min(2, bottom - top));
         const right = bottoms[i + 1] ?? bottom;
         const shadowTop = Math.max(top, right, bottom - 12);
-        fill('#FF9E7D', x + columnWidth - 1, shadowTop, 1, bottom - shadowTop);
+        fill((document.documentElement.dataset.theme === 'paprika' ? '#BC792C' : '#FF9E7D'), x + columnWidth - 1, shadowTop, 1, bottom - shadowTop);
         const left = bottoms[i - 1] ?? bottom;
         if (i % 3 === 1 && bottom - Math.max(top, left) > 5) {
           const lightTop = Math.max(top + 1, bottom - 9);
-          fill('#FFFDFF', x, lightTop, 1, Math.min(4, bottom - 3 - lightTop));
-          fill('#FFFDFF', x + 1, bottom - 4, 1, 1);
+          fill((document.documentElement.dataset.theme === 'paprika' ? '#F5E2CE' : '#FFFDFF'), x, lightTop, 1, Math.min(4, bottom - 3 - lightTop));
+          fill((document.documentElement.dataset.theme === 'paprika' ? '#F5E2CE' : '#FFFDFF'), x + 1, bottom - 4, 1, 1);
         }
       }
       // As the curtain drains, the upper rim catches the same warm shading.
       if (top > 0 && top < height) {
-        fill('#FF9E7D', x, top, columnWidth, Math.min(2, bottom - top));
+        fill((document.documentElement.dataset.theme === 'paprika' ? '#BC792C' : '#FF9E7D'), x, top, columnWidth, Math.min(2, bottom - top));
         const left = tops[i - 1] ?? top;
         if (i % 4 === 2 && left > top + 5) {
-          fill('#FFFDFF', x + 1, top + 3, 1, Math.min(4, bottom - top - 3));
+          fill((document.documentElement.dataset.theme === 'paprika' ? '#F5E2CE' : '#FFFDFF'), x + 1, top + 3, 1, Math.min(4, bottom - top - 3));
         }
       }
     }

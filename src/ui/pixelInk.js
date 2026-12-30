@@ -79,7 +79,7 @@ export function playPixelInk(section, snapshot) {
       if (!covered) continue;
       // A narrow coral rim makes the irregular silhouette legible on purple.
       const rim = Math.abs(cell.distance - radius) < 2;
-      context.fillStyle = rim ? '#FE546F' : '#B60862';
+      context.fillStyle = ['paper', 'paprika'].includes(document.documentElement.dataset.theme) ? (rim ? '#D66E43' : '#B53324') : (rim ? '#FE546F' : '#B60862');
       context.fillRect(cell.x, cell.y, 2, 2);
     }
     if (opening) old.remove();

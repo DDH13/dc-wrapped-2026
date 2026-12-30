@@ -28,8 +28,8 @@ export function playPixelShutter(section, snapshot) {
   layer.append(outgoing, canvas);
   section.append(layer);
   const context = canvas.getContext('2d');
-  const colors = ['#01CBCF', '#FE546F', '#FFD080'];
-  const shadows = ['#0188A5', '#DF0772', '#FF9E7D'];
+  const colors = [(document.documentElement.dataset.theme === 'paprika' ? '#DFBC94' : '#01CBCF'), (document.documentElement.dataset.theme === 'paprika' ? '#B53324' : '#FE546F'), (document.documentElement.dataset.theme === 'paprika' ? '#E5A657' : '#FFD080')];
+  const shadows = [document.documentElement.dataset.theme === 'paprika' ? '#AB8055' : '#0188A5', document.documentElement.dataset.theme === 'paprika' ? '#83271C' : '#DF0772', (document.documentElement.dataset.theme === 'paprika' ? '#BC792C' : '#FF9E7D')];
   const clamp = value => Math.max(0, Math.min(1, value));
   const ease = value => value * value * (3 - 2 * value);
   const progress = section.parentElement.querySelector('.progress');

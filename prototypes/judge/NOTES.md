@@ -12,6 +12,7 @@ Re-measure against production before fixing any threshold.
 | Statistic | Why a judge cares | Today | Fields | Kind | Judges | Zero, missing, tied, few |
 |---|---|---|---|---|---|---|
 | Rounds, prelims, out-rounds | The size of the year | Slides 2 and 3 | `stats.total_judged`, `prelims_judged`, `elims_judged` | Supplied | 226 | No out-rounds: that key is hidden |
+| Deepest stage | "I judged two finals" | No | `page.rounds_judged[]` | Supplied (tracker PR #41, `307c36b`) | 84 | No out-rounds, or only side brackets (`other`): not picked out |
 | Activity rank | Bragging rights | Slide 4, card | `stats.activity_rank`, `judges_total` | Supplied | 67 (top quarter, with ties) | Ties share a rank. Hidden outside the top quarter |
 | Listening time | Turns rounds into something you feel | No | `stats.total_judged` | **Derived** | 226 | Always present |
 | Rounds per tournament | Where the year happened | No | `page.tournaments[].debates` | Supplied | 66 (2+ tournaments) | One tournament: skip. Tie: name the latest, say "one of" |
@@ -32,8 +33,7 @@ cut-off for the headline is an editorial choice.
 ## Derived metric (approved)
 
 **Listening time** = `total_judged × 56` minutes, the DC's figure for one debate. It is speech time only: no prep or deliberation.
-The debater slides use 7 minute speeches and 4 minute replies (`src/constants.js`), which come to 50 minutes a debate. Settle which is
-right before both ship.
+It is six 8 minute speeches and two 4 minute replies. The debater slides move to the same lengths in a separate PR.
 
 ## Problems found in the current judge experience (none changed)
 
@@ -44,8 +44,9 @@ right before both ship.
 - **"Activity by round" never gets its data.** `prelims_activity_rank`, `breaks_activity_rank` and `summary.prelims_judged` /
   `elims_judged` field means are not in the API, so the slide repeats slide 2.
 - **"Favourite round" counts tournaments, not rounds.** `round_preferences` holds the number of tournaments, and out-round names are not
-  normalised ("Quarters", "Quarter Final", "Quarterfinals"), so out-rounds are split.
+  normalised ("Quarters", "Quarter Final", "Quarterfinals"), so out-rounds are split. `page.rounds_judged` now has true counts per stage.
 - **Dissent rate includes solo rounds**, where nobody can disagree. 738 of 826 debates with counted ballots had one ballot. The
   circuit figure shown is 2.3%; on real panels it is 10.9%.
 - **Rounds chaired can exceed rounds judged** (27 judges). `chaired` counts seats; `total_judged` counts debates with a ballot.
+  `summary.debates` and `rounds_judged` count seats, so they match `chaired`; the totals differ for 52 judges.
 - Tracker: the field mean for `summary.stdev` is 15.2 against a judge median of 1.7. It looks as if reply scores are mixed in. Unused here.

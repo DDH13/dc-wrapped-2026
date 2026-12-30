@@ -7,9 +7,20 @@ import { shareCard } from '../../src/utils/shareCard';
 import { RedPen, Seat } from './art';
 import { MINUTES_PER_ROUND, STANDS_OUT, circuitMarks, leaningOf, listening, ringBlocks } from './data';
 
+const STAGE_NAMES = { final: 'final', semi: 'semi', quarter: 'quarter', octo: 'octo', double_octo: 'double octo' };
+
 /* 1. How much did you judge? ------------------------------------------------ */
 export function Rounds({ judge }) {
-  const { total, prelims, outRounds, rank, judges } = judge.rounds;
+  const { total, prelims, outRounds, deepest, rank, judges } = judge.rounds;
+  // The last seats are the furthest stage they judged. Clamped, because rounds_judged also counts
+  // seats without a ballot and the totals here do not.
+  const deep = deepest ? Math.min(deepest.count, outRounds) : 0;
+  const kindOf = (i) => (i >= total - deep ? 'deep' : i >= prelims ? 'out' : 'prelim');
+  const key = [
+    ['prelim', prelims, 'prelim'],
+    ['out', outRounds - deep, deep ? 'other out-round' : 'out-round'],
+    ['deep', deep, STAGE_NAMES[deepest?.stage]],
+  ].filter(([, n]) => n > 0);
   const cols = total <= 5 ? total : total <= 30 ? 6 : total <= 42 ? 7 : 9;
   const rows = [];
   for (let i = 0; i < total; i += cols) rows.push(Array.from({ length: Math.min(cols, total - i) }, (_, k) => i + k));
@@ -22,18 +33,17 @@ export function Rounds({ judge }) {
       {rank <= judges / 4 && (
         <p className="ribbon in late"><b>{ordinal(rank)}</b> most active of <NumberText>{judges}</NumberText> judges</p>
       )}
-      <div className="gallery" data-few={total <= 5 || undefined} role="img" aria-label={`${prelims} prelims and ${outRounds} out-rounds, one seat each`}>
+      <div className="gallery" data-few={total <= 5 || undefined} data-many={rows.length > 5 || undefined} role="img" aria-label={`One seat per round: ${key.map(([, n, name]) => plural(n, name)).join(', ')}`}>
         {rows.map((row, r) => (
           <div className="tier" key={r} style={{ '--cols': cols, '--inset': rows.length - 1 - r }}>
             {row.map((i) => (
-              <span className="seat" key={i} data-out={i >= prelims || undefined} style={{ '--i': i }}><Seat out={i >= prelims} /></span>
+              <span className="seat" key={i} data-kind={kindOf(i)} style={{ '--i': i }}><Seat kind={kindOf(i)} /></span>
             ))}
           </div>
         ))}
       </div>
       <div className="key">
-        <span><Seat /><NumberText>{plural(prelims, 'prelim')}</NumberText></span>
-        {outRounds > 0 && <span><Seat out /><NumberText>{plural(outRounds, 'out-round')}</NumberText></span>}
+        {key.map(([kind, n, name]) => <span key={kind}><Seat kind={kind} /><NumberText>{plural(n, name)}</NumberText></span>)}
       </div>
     </div>
   );

@@ -1,6 +1,10 @@
 // Pixel sprites on small integer grids, in the Paprika palette only.
-export function Seat({ out = false, className = '' }) {
-  const [face, light, dark] = out ? ['#B53324', '#E5A657', '#60271C'] : ['#DFBC94', '#F5E2CE', '#A9764A'];
+export function Seat({ kind = 'prelim', className = '' }) {
+  const [face, light, dark] = {
+    prelim: ['#DFBC94', '#F5E2CE', '#A9764A'],
+    out: ['#B53324', '#E5A657', '#60271C'],
+    deep: ['#E5A657', '#F5E2CE', '#B53324'],
+  }[kind];
   return (
     <svg className={className} viewBox="0 0 14 15" shapeRendering="crispEdges" aria-hidden="true">
       <path fill="#60271C" d="M3 0h8v1h1v7h1v5h-2v2H9v-2H5v2H3v-2H1V8h1V1h1z" />

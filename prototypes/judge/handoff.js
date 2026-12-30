@@ -2,7 +2,7 @@
 // element it becomes, and how it moves. Anything not listed gets the plain ground wipe.
 const FLIGHTS = {
   // Every seat you filled becomes an hour on the dial.
-  'rounds>hours': { from: '.seat', to: '.tick:not(.lap)', each: 14, time: 520, ink: (el) => (el.dataset.out ? '#B53324' : '#DFBC94'), end: '#E5A657' },
+  'rounds>hours': { from: '.seat', to: '.tick:not(.lap)', each: 14, time: 520, ink: (el) => ({ prelim: '#DFBC94', out: '#B53324', deep: '#E5A657' })[el.dataset.kind], end: '#E5A657' },
   // The top sheet of the tallest pile is picked up and becomes the marking sheet you read.
   'piles>leaning': { from: '.stack[data-top] i:last-child', to: '.msheet', each: 0, time: 620, kind: 'sheet', ink: () => '#FBF0DF', end: '#FBF0DF' },
 };

@@ -6,7 +6,7 @@ export const circuitMarks = { lower: 37.7967, par: 24.2646, higher: 37.9388 };
 
 const featured = {
   name: 'Nethmi Fernando',
-  rounds: { total: 28, prelims: 20, outRounds: 8, tournaments: 6, rank: 3, judges: 216 }, // supplied: stats.*
+  rounds: { total: 28, prelims: 20, outRounds: 8, deepest: { stage: 'final', count: 2 }, tournaments: 6, rank: 3, judges: 216 }, // supplied: stats.*; deepest from page.rounds_judged
   marks: { lower: 24, par: 36, higher: 22 }, // supplied: summary.marking_split harsh, neutral, lenient
   leaning: { // supplied: page.categories.categories[].tilt, tilt_speeches
     speeches: 82,
@@ -22,7 +22,7 @@ const featured = {
 // Two more real judges, to test the ends of the range: ?case=busiest and ?case=quiet.
 const busiest = {
   name: 'Nethmi Fernando',
-  rounds: { total: 42, prelims: 26, outRounds: 16, tournaments: 7, rank: 1, judges: 216 },
+  rounds: { total: 42, prelims: 26, outRounds: 16, deepest: { stage: 'semi', count: 5 }, tournaments: 7, rank: 1, judges: 216 },
   marks: { lower: 43, par: 27, higher: 25 },
   leaning: { speeches: 95, rows: [
     { key: 'content', label: 'Content', value: -0.2541 },
@@ -33,7 +33,7 @@ const busiest = {
 };
 const quiet = {
   name: 'Nethmi Fernando',
-  rounds: { total: 3, prelims: 3, outRounds: 0, tournaments: 3, rank: 88, judges: 216 },
+  rounds: { total: 3, prelims: 3, outRounds: 0, deepest: null, tournaments: 3, rank: 88, judges: 216 },
   marks: { lower: 4, par: 1, higher: 9 },
   leaning: null, // under the tracker's 20 speech minimum
   average: 68.1944,

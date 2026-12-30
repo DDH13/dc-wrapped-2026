@@ -129,6 +129,7 @@ export function mapDebaterToWrapped(payload) {
     });
   }
   const theme = bestTheme(page.speeches);
+  card.bestTheme = theme ? { label: theme.label, inferred: theme.inferred } : null;
   if (theme) add('theme', 'Debate themes', { ...theme, total: stats.total_rounds });
   add('furthest', 'Out-rounds', { finishes, furthest, tournaments: stats.tournaments_debated }, { duration: DENSE_SLIDE_DURATION });
   if (summary.speaker_rank) {
@@ -154,6 +155,19 @@ export function mapDebaterToWrapped(payload) {
   }
   const wins = winLossFacts(page.categories?.by_result);
   if (wins) add('wins', 'What wins your rounds', wins, { duration: DENSE_SLIDE_DURATION });
+  const topTournaments = page.tournaments
+    .filter(entry => entry.tournament?.name && Number.isFinite(entry.average))
+    .slice()
+    .sort((a, b) => b.average - a.average);
+  if (topTournaments.length) {
+    const entries = topTournaments.slice(0, 3).map(entry => ({
+      tournament: entry.tournament,
+      average: entry.average,
+      rank: topTournaments.findIndex(other => other.average === entry.average) + 1,
+    }));
+    card.topTournaments = entries;
+    add('top-tournaments', 'Your best tournaments', { entries });
+  }
   const seat = seatFacts(page.categories?.by_position);
   if (seat) add('seat', 'Your seat', seat);
   const growth = growthFacts(page.categories?.by_tournament);

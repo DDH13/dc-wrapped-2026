@@ -1,3 +1,4 @@
+import { playWindGust } from './windGust';
 import { playPixelShutter } from './pixelShutter';
 import { playDiagonalWipe } from './diagonalWipe';
 import { playPixelInk } from './pixelInk';
@@ -20,6 +21,10 @@ function effectFor(from, to) {
 export function useStoryTransition(slides, startAt, setIndex, story, manuallyPaused) {
   const current = useRef(startAt);
   const [transition, setTransition] = useState({});
+  useLayoutEffect(() => {
+    if (!transition.gust) return;
+    return playWindGust(story.current, transition.gust);
+  }, [story, transition]);
   useLayoutEffect(() => {
     if (!transition.shutter) return;
     return playPixelShutter(story.current, transition.shutter);
@@ -274,6 +279,18 @@ export function useStoryTransition(slides, startAt, setIndex, story, manuallyPau
         return { left: rect.left - area.left, top: rect.top - area.top, width: rect.width, height: rect.height };
       }),
     } : null;
+    const gust = !staticView && pair === 'theme/furthest' ? {
+      node: section.querySelector('.s').cloneNode(true),
+      background: getComputedStyle(section.parentElement).backgroundColor,
+      layout: [...section.querySelector('.s').children].map(node => {
+        const rect = node.getBoundingClientRect();
+        return { left: rect.left - area.left, top: rect.top - area.top, width: rect.width, height: rect.height };
+      }),
+    } : null;
+    if (gust) {
+      const originals = section.querySelectorAll('.s canvas');
+      gust.node.querySelectorAll('canvas').forEach((node, i) => node.getContext('2d').drawImage(originals[i], 0, 0));
+    }
     const routes = {
       'furthest/rank': ['.stairs .block', '.arcade-rank [role="img"]'],
       'rank/progress': ['.arcade-rank [role="img"]', '.arcade-progress svg line:last-of-type'],
@@ -300,7 +317,7 @@ export function useStoryTransition(slides, startAt, setIndex, story, manuallyPau
       node: section.querySelector('.s').cloneNode(true),
       background: getComputedStyle(section.parentElement).backgroundColor,
     } : null;
-    const transfer = !staticView && !melt && handoffs[pair];
+    const transfer = !staticView && !melt && !gust && handoffs[pair];
     let destination = transfer?.[1];
     const pieces = transfer && [...section.querySelectorAll(transfer[0])]
       .filter((_, i) => pair !== 'rounds/minutes' || i < 56)
@@ -324,7 +341,7 @@ export function useStoryTransition(slides, startAt, setIndex, story, manuallyPau
         return { node, rect };
       });
     setTransition({
-      shutter, diagonal, ink, melt, pieces, destination, pair, from: slides[previous].type,
+      gust, shutter, diagonal, ink, melt, pieces, destination, pair, from: slides[previous].type,
       dimmed: transfer && pair === 'scoresheet/edge' ? [...section.querySelectorAll('.cat-row')].map(row => ({
         node: row.cloneNode(true), rect: row.getBoundingClientRect(),
       })) : [],
@@ -332,7 +349,7 @@ export function useStoryTransition(slides, startAt, setIndex, story, manuallyPau
       target: route?.[1],
       static: Boolean(staticView),
       paper: null,
-      effect: shutter ? 'skill-shutter' : diagonal ? 'diagonal' : ink ? 'ink' : melt ? 'melt' : target < previous ? 'reverse' : pieces?.length ? 'handoff' : lines?.length ? 'track' : ballot ? 'fold' : slides[target].type === 'rounds' ? 'shutter' : effectFor(slides[previous].type, slides[target].type),
+      effect: gust ? 'gust' : shutter ? 'skill-shutter' : diagonal ? 'diagonal' : ink ? 'ink' : melt ? 'melt' : target < previous ? 'reverse' : pieces?.length ? 'handoff' : lines?.length ? 'track' : ballot ? 'fold' : slides[target].type === 'rounds' ? 'shutter' : effectFor(slides[previous].type, slides[target].type),
       direction: target > previous ? 'forward' : 'backward',
     });
     setIndex(target);

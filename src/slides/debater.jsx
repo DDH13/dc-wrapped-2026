@@ -355,7 +355,7 @@ function Climber({ reached }) {
       pose(start + 285, to.x, to.y, i === reached ? 3 : 2);
       pose(start + 360, to.x, to.y);
     }
-    const delay = stairs.closest('.slide-area').dataset.effect === 'handoff' ? 360 : 0;
+    const delay = ['handoff', 'gust'].includes(stairs.closest('.slide-area').dataset.effect) ? 360 : 0;
     const walk = runner.animate(frames, { duration, delay, fill: 'backwards' });
     const pause = () => {
       if (walk.playState === 'finished') return;

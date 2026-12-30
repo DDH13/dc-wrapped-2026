@@ -1001,7 +1001,7 @@
   .arcade-theme[data-motion="true"] .flag-cloth {
     transform-origin: left center;
     transform-box: fill-box;
-    animation: ink-in .1s .54s backwards, flutter 2.2s .7s steps(3) infinite;
+    animation: ink-in .1s .54s backwards;
   }
   .arcade-theme[data-motion="true"] .theme-ranks li { animation: mark-in .28s 1.26s backwards; }
   .arcade-theme[data-motion="true"] .theme-ranks li + li { animation-delay: 1.48s; }
@@ -1011,11 +1011,11 @@
     animation: furl .19s both;
   }
   .line-transfer .theme-banner .theme-pole { transform-origin: bottom; transform-box: fill-box; animation: lower-pole .29s .06s both; }
-  .arcade-furthest[data-effect="handoff"] .stairs .block:not(.ahead) { animation-delay: calc(var(--step-delay) + .36s) !important; }
-  .arcade-furthest[data-effect="handoff"] .stairs .step:first-child .block { animation-delay: .12s !important; }
-  .arcade-furthest[data-effect="handoff"] .stairs .climber { animation-delay: .38s; }
-  .arcade-furthest[data-effect="handoff"] .medal { animation-delay: calc(var(--arrival) + .36s) !important; }
-  .arcade-furthest[data-effect="handoff"] .s > :not(.stairs) { animation: ink-in .28s .26s backwards !important; }
+  .arcade-furthest:is([data-effect="handoff"],[data-effect="gust"]) .stairs .block:not(.ahead) { animation-delay: calc(var(--step-delay) + .36s) !important; }
+  .arcade-furthest:is([data-effect="handoff"],[data-effect="gust"]) .stairs .step:first-child .block { animation-delay: .12s !important; }
+  .arcade-furthest:is([data-effect="handoff"],[data-effect="gust"]) .stairs .climber { animation-delay: .38s; }
+  .arcade-furthest:is([data-effect="handoff"],[data-effect="gust"]) .medal { animation-delay: calc(var(--arrival) + .36s) !important; }
+  .arcade-furthest:is([data-effect="handoff"],[data-effect="gust"]) .s > :not(.stairs) { animation: ink-in .28s .26s backwards !important; }
   .arcade-rank[data-motion="true"] .stat-row { animation: mark-in .26s 1.95s backwards; }
   .arcade-rank[data-motion="true"] .stat-row + .stat-row { animation-delay: 2.1s; }
   .arcade-rank[data-effect="track"] [role=img] { animation-delay: .41s; }
@@ -1168,3 +1168,191 @@
 .arcade-scoresheet[data-effect="skill-shutter"] .skill-icon {
   animation-delay:calc(.5s + (var(--delay) - .3s)) !important;
 }
+
+/* Let the classroom meet the stage edges while the text keeps its padding. */
+.arcade-welcome:has(.classroom-scene) {
+  margin-inline:calc(-1 * var(--pad-x));
+  width:calc(100% + 2 * var(--pad-x));
+}
+.arcade-welcome:has(.classroom-scene) > .s {
+  padding-inline:var(--pad-x);
+}
+.arcade-welcome .classroom-scene {
+  width:calc(100% + 2 * var(--pad-x));
+  margin-inline:calc(-1 * var(--pad-x));
+  isolation:isolate;
+}
+/* Match the GIF's sampled #352a55 surround and ease the dots into it. */
+.arcade-welcome .classroom-scene::before {
+  content:'';
+  position:absolute;
+  inset:-48px 0 -28px;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(to bottom,transparent,#352a55 48px,#352a55 calc(100% - 28px),transparent);
+}
+
+
+.theme-breeze { position:relative; }
+.theme-wind { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.theme-wind i {
+  position:absolute;
+  left:-20px;
+  top:16%;
+  width:5px;
+  height:4px;
+  opacity:0;
+  background:#cbbadd;
+  clip-path:polygon(0 0,80% 0,80% 25%,100% 25%,100% 100%,20% 100%,20% 75%,0 75%);
+}
+.flag-frame { opacity:0; }
+.flag-frame-0 { opacity:1; }
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.still) .arcade-theme[data-motion=true] .flag-frame-0 { animation:flag-pose-0 3.6s steps(1) infinite; }
+  html:not(.still) .arcade-theme[data-motion=true] .flag-frame-1 { animation:flag-pose-1 3.6s steps(1) infinite; }
+  html:not(.still) .arcade-theme[data-motion=true] .flag-frame-2 { animation:flag-pose-2 3.6s steps(1) infinite; }
+  html:not(.still) .arcade-theme[data-motion=true] .flag-frame-3 { animation:flag-pose-3 3.6s steps(1) infinite; }
+  html:not(.still) .arcade-theme[data-motion=true] .flag-frame-4 { animation:flag-pose-4 3.6s steps(1) infinite; }
+  html:not(.still) .arcade-theme[data-motion=true] .flag-frame-5 { animation:flag-pose-5 3.6s steps(1) infinite; }
+  html:not(.still) .arcade-theme[data-motion=true] .theme-wind i { animation:paper-fleck 10s -1s steps(100) infinite; }
+}
+@keyframes flag-pose-0 { 0%,74%,100% {opacity:1;} 20% {opacity:0;} }
+@keyframes flag-pose-1 { 0%,26%,74%,100% {opacity:0;} 20%,68% {opacity:1;} }
+@keyframes flag-pose-2 { 0%,32%,68%,100% {opacity:0;} 26%,62% {opacity:1;} }
+@keyframes flag-pose-3 { 0%,38%,62%,100% {opacity:0;} 32%,56% {opacity:1;} }
+@keyframes flag-pose-4 { 0%,44%,56%,100% {opacity:0;} 38%,50% {opacity:1;} }
+@keyframes flag-pose-5 { 0%,50%,100% {opacity:0;} 44% {opacity:1;} }
+@keyframes paper-fleck {
+  0%,12% {left:-20px;top:16%;opacity:0;transform:scaleX(1);}
+  16% {opacity:.4;}
+  24% {top:14%;transform:scaleX(.4);}
+  32% {top:17%;transform:scaleX(1);}
+  40% {top:15%;opacity:.4;transform:scaleX(.4);}
+  46%,100% {left:calc(100% + 20px);top:18%;opacity:0;transform:scaleX(1);}
+}
+
+.slide-area[data-effect="gust"] { position:relative; }
+.slide-area[data-effect="gust"] > .s { animation:none !important; }
+.wind-gust-layer { position:absolute; inset:0; z-index:8; overflow:hidden; pointer-events:none; }
+.wind-gust-layer canvas { position:absolute; inset:0; width:100%; height:100%; image-rendering:pixelated; }
+.wind-gust-outgoing { position:absolute; inset:0; }
+.wind-gust-outgoing .s, .wind-gust-outgoing .s * { animation:none !important; }
+
+
+
+
+/* Compact portrait header above the chosen statistics. */
+.arcade-debater-card .s { justify-content:flex-start; padding-block:10px 16px !important; }
+.arcade-debater-card .card, .arcade-debater-card .s-foot, .card-customize { width:100%; max-width:340px; align-self:center; flex:none; }
+.arcade-debater-card .card { min-height:0; }
+.arcade-debater-card .card-head { padding:8px 12px; }
+.arcade-debater-card .card-head .px { font-size:17px; }
+.arcade-debater-card .card-body { padding:14px 14px 10px; }
+.arcade-debater-card .card-identity { display:grid; grid-template-columns:84px minmax(0,1fr); gap:12px; align-items:center; text-align:left; }
+.arcade-debater-card .card-identity .portrait {
+  position:relative; inset:auto; width:84px; height:84px; padding:0;
+  border:2px solid #ffd080; background:#352a55; box-shadow:3px 3px #21182f;
+}
+.arcade-debater-card .portrait img { display:block; width:100%; height:100%; object-fit:cover; image-rendering:pixelated; }
+.arcade-debater-card .card-identity .card-name { font-size:22px; line-height:1.05; }
+.arcade-debater-card .card-identity .card-sub { font-size:13px; line-height:1.2; margin-top:5px; }
+.card-role { display:flex; align-items:center; flex-wrap:wrap; gap:5px 10px; margin-top:8px; font:500 13px/1.2 var(--font-display); color:var(--muted); }
+.card-edge { display:inline-flex; align-items:center; color:var(--skill); gap:5px; }
+.card-edge .skill-icon { width:14px; height:14px; margin:0; background:currentColor; }
+.arcade-debater-card .card .stat-rows { display:flex; flex-direction:column; gap:0; margin-top:14px !important; }
+.arcade-debater-card .card .stat-row { flex-direction:row; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; }
+.arcade-debater-card .card .stat-row .k { max-width:48%; font:500 14px/1.15 var(--font-display); }
+.arcade-debater-card .card .stat-row .v { font:400 26px/1 'Jersey 15',monospace; text-align:right; white-space:normal; }
+.arcade-debater-card .card-cats { padding-top:12px; gap:7px; }
+.arcade-debater-card .card-skill .c-lab { font-size:14px; }
+.arcade-debater-card .card-skill .c-num { font-size:20px; }
+.arcade-debater-card .card-skill .c-bar { height:7px; }
+.arcade-debater-card .card-foot { padding:8px; font-size:10px; gap:4px; flex-wrap:wrap; }
+.arcade-debater-card .card-foot span:first-child { flex-basis:100%; }
+.card-customize { margin-top:10px; font:500 16px/1.3 var(--font-display); }
+.card-customize summary { cursor:pointer; padding:8px 0; color:var(--gold); }
+.card-customize label { display:grid; gap:4px; margin:8px 0; color:var(--muted); }
+.card-customize select { width:100%; padding:9px 6px; background:#3a3264; border:2px solid #75668f; color:var(--white); font:500 15px var(--font-display); }
+.card-customize select:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+.arcade-debater-card .s-foot { margin-top:10px; padding-top:0; }
+@media(max-width:360px) {
+  .arcade-debater-card .card-body { padding:12px 10px 8px; }
+  .arcade-debater-card .card-identity { grid-template-columns:68px minmax(0,1fr); gap:10px; }
+  .arcade-debater-card .card-identity .portrait { width:68px; height:68px; }
+  .arcade-debater-card .card-identity .card-name { font-size:20px; }
+  .arcade-debater-card .card-identity .card-sub { font-size:12px; }
+  .card-role { font-size:12px; margin-top:5px; }
+}
+
+
+/* Small pixel icons and inline statistics keep the card light. */
+.arcade-debater-card .card .stat-rows {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px 10px;
+  padding-top:14px;
+}
+.arcade-debater-card .card .stat-row {
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:flex-start;
+  gap:7px;
+  min-height:0;
+  padding:0;
+  border:0;
+  background:none;
+  box-shadow:none;
+  clip-path:none;
+}
+.card-stat-icon { flex:none; width:15px; height:15px; color:var(--gold); }
+.card-stat-copy { display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 5px; min-width:0; }
+.arcade-debater-card .card .stat-row .k { max-width:100%; font-size:13px; line-height:1.2; }
+.arcade-debater-card .card .stat-row .v { max-width:100%; font-size:27px; line-height:1; text-align:left; color:var(--gold); }
+.arcade-debater-card .card .stat-row[data-field=rank] .v { font-size:23px; }
+@media(max-width:360px) {
+  .arcade-debater-card .card .stat-rows { gap:10px 8px; }
+  .arcade-debater-card .card .stat-row { gap:5px; }
+  .card-stat-icon { width:13px; height:13px; }
+  .card-stat-copy { gap:3px; }
+  .arcade-debater-card .card .stat-row .k { font-size:12px; }
+  .arcade-debater-card .card .stat-row .v { font-size:25px; }
+}
+
+/* Keep the radar compact beneath the inline statistics. */
+.arcade-debater-card .card-skill-radar {
+  width:230px;
+  max-width:100%;
+  margin:6px auto 0;
+}
+.arcade-debater-card .card-theme { margin-top:9px; gap:3px 7px; }
+.arcade-debater-card .card-theme small { font-size:10px; }
+.arcade-debater-card .card .stat-rows { margin-top:10px !important; padding-top:10px; gap:9px 10px; }
+.arcade-debater-card .card-body { padding-bottom:5px; }
+@media(max-width:360px) {
+  .arcade-debater-card .card-skill-radar { width:210px; }
+}
+
+/* A small radar and tournament results share the bottom of the card. */
+.card-bottom {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;
+  gap:10px;
+  margin-top:14px;
+  padding-top:10px;
+  border-top:1px dashed #75668f;
+}
+.card-bottom:has(> :only-child) { grid-template-columns:minmax(0,1fr); }
+.card-radar-panel { min-width:0; }
+.arcade-debater-card .card-bottom .card-skill-radar { width:100%; max-width:160px; margin:0 auto; }
+.card-bottom .radar-label { font-size:23px; }
+.card-bottom .radar-value { font-size:29px; }
+.card-bottom .radar-scale { font-size:18px; }
+.card-tournament-panel { min-width:0; }
+.card-tournament-panel h3 { margin:0 0 7px; color:var(--muted); font:500 13px/1.2 var(--font-display); }
+.card-tournament-panel ol { list-style:none; margin:0; padding:0; }
+.card-tournament-panel li { display:flex; align-items:baseline; justify-content:space-between; gap:6px; padding:5px 0; border-top:1px solid #514268; }
+.card-tournament-panel li span { min-width:0; overflow-wrap:anywhere; font:500 14px/1.1 var(--font-display); }
+.card-tournament-panel li strong { flex:none; font:23px/1 'Jersey 15',monospace; color:var(--white); }
+.card-tournament-panel li:first-child strong { color:var(--gold); }

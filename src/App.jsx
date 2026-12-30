@@ -1,3 +1,4 @@
+import { AmbientPattern } from './ui/AmbientPattern';
 import { useStoryTransition } from './ui/useStoryTransition';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { fetchWrapped, NotFoundError, RateLimitError } from './api';
@@ -285,10 +286,10 @@ function Slideshow({ wrapped, startAt = 0, onHome, onStartQuiz }) {
   // Keyboard: arrows move, space pauses, Escape goes home.
   useEffect(() => {
     const onKey = (e) => {
-      if (e.target.closest?.('input, textarea')) return;
+      if (e.target.closest?.('input, textarea, select, summary')) return;
       if (e.key === 'ArrowRight') next();
       else if (e.key === 'ArrowLeft') prev();
-      else if (e.key === ' ' && !e.target.closest?.('button, a')) {
+      else if (e.key === ' ' && !e.target.closest?.('button, a, select, summary')) {
         e.preventDefault();
         togglePause();
       }
@@ -305,7 +306,7 @@ function Slideshow({ wrapped, startAt = 0, onHome, onStartQuiz }) {
 
   // Tap the left third to go back, elsewhere to go on; swipe sideways; press and hold to pause.
   const onPointerDown = (e) => {
-    if (e.target.closest('button, a, input, [role="button"]')) return;
+    if (e.target.closest('button, a, input, select, summary, label, [role="button"]')) return;
     press.current = { x: e.clientX, y: e.clientY, t: Date.now(), rect: e.currentTarget.getBoundingClientRect() };
     setHolding(true);
   };
@@ -344,29 +345,8 @@ function Slideshow({ wrapped, startAt = 0, onHome, onStartQuiz }) {
         aria-roledescription="slideshow"
       >
         <ProgressSegments count={slides.length} current={index} paused={paused || holding} held={held} onJump={jump} />
-        {['grid', 'crosses', 'dither', 'scanlines'].includes(pattern) && (
-          <div className={'pattern-motion pattern-motion-' + pattern} aria-hidden="true">
-            <span/><span/><span/><span/><span/><span/>
-          </div>
-        )}
-        {slide.type === 'rounds' && (
-          <div className="activity-ambience" aria-hidden="true">
-            {Array.from({ length: 14 }, (_, i) => (
-              <span key={i} style={{
-                left: (5 + (i * 37) % 90) + '%',
-                top: (i % 2 === 0 ? 3 + (i * 7) % 17 : 85 + (i * 3) % 12) + '%',
-                '--phase': (-i * .73) + 's',
-              }}/>
-            ))}
-            {Array.from({ length: 4 }, (_, i) => (
-              <i key={i} style={{
-                left: (3 + (i * 29) % 94) + '%',
-                top: (i < 2 ? 7 + i * 9 : 88 + (i - 2) * 7) + '%',
-                '--phase': (-i * 1.37) + 's',
-                '--drift': (9 + i % 4 * 2) + 's',
-              }}/>
-            ))}
-          </div>
+        {(pattern !== 'dots' || slide.type === 'rounds') && (
+          <AmbientPattern key={pattern} pattern={pattern}/>
         )}
         {changePattern && (
           <div key={slide.id} className="pattern-exit" data-pattern={previousPattern} aria-hidden="true" />

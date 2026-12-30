@@ -1,3 +1,5 @@
+import { JudgeTendenciesSlide, JudgeMagnitudeSlide, JudgeSentimentSlide } from './JudgePersonalitySlides';
+import { JudgeActivityRanksSlide } from './JudgeActivityRanksSlide';
 import { TopTournamentsSlide } from './TopTournamentsSlide';
 import { RivalsSlide } from './RivalsSlide';
 import { PeopleTab } from './PeopleTab';
@@ -10,7 +12,7 @@ import {
   ThemeSlide, EdgeSlide, LeagueSlide, ScoresheetSlide, SeatSlide, WinsSlide,
 } from './insights';
 import {
-  JudgeActivitySlide, JudgeCategoriesSlide, JudgeDecidesSlide, JudgeFavouriteSlide, JudgeHarshnessSlide,
+  JudgeActivitySlide, JudgeCategoriesSlide, JudgeDecidesSlide, JudgeFavouriteSlide,
   JudgePanelSlide, JudgePositionsSlide, JudgeRoundsSlide, JudgeWelcomeSlide,
 } from './judge';
 
@@ -37,10 +39,13 @@ export const SLIDES = {
   closing: { Component: ClosingSlide, pattern: 'dots' },
   'judge-welcome': { Component: JudgeWelcomeSlide, pattern: 'dots' },
   'judge-rounds': { Component: JudgeRoundsSlide },
+  'judge-activity-ranks': { Component: JudgeActivityRanksSlide, pattern: 'scanlines' },
   'judge-activity': { Component: JudgeActivitySlide },
   'judge-favourite': { Component: JudgeFavouriteSlide },
   'judge-positions': { Component: JudgePositionsSlide },
-  'judge-harshness': { Component: JudgeHarshnessSlide },
+  'judge-harshness': { Component: JudgeTendenciesSlide },
+  'judge-magnitude': { Component: JudgeMagnitudeSlide, pattern: 'dots' },
+  'judge-sentiment': { Component: JudgeSentimentSlide, pattern: 'scanlines' },
   'judge-categories': { Component: JudgeCategoriesSlide },
   'judge-decides': { Component: JudgeDecidesSlide, pattern: 'dots' },
   'judge-panel': { Component: JudgePanelSlide },

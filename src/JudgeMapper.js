@@ -74,6 +74,15 @@ export function mapJudgeToWrapped(payload) {
     tournaments: stats.tournaments_judged,
     chaired: summary.chaired,
   });
+  const validRank = value => Number.isInteger(value) && value > 0 ? value : null;
+  add('judge-activity-ranks', 'Activity by round', {
+    prelimRank: validRank(stats.prelims_activity_rank),
+    outRoundRank: validRank(stats.breaks_activity_rank),
+    prelimAverage: summary.prelims_judged?.field_mean ?? null,
+    outRoundAverage: summary.elims_judged?.field_mean ?? null,
+    prelims: stats.prelims_judged,
+    outRounds: stats.elims_judged,
+  });
   if (stats.activity_rank) {
     add('judge-activity', 'Activity', { rank: stats.activity_rank, judges: stats.judges_total, percentile: stats.activity_percentile });
   }
@@ -91,6 +100,17 @@ export function mapJudgeToWrapped(payload) {
     });
   }
   if (sentiment) add('judge-harshness', 'Tough or kind', sentiment, { duration: DENSE_SLIDE_DURATION });
+  for (const [kind, metric, count] of [
+    ['harsh', summary.harshness, sentiment?.harsh],
+    ['lenient', summary.leniency, sentiment?.lenient],
+  ]) {
+    if (count > 0 && Number.isFinite(metric?.value)) add('judge-magnitude', kind === 'harsh' ? 'The red pen' : 'Feeling generous', {
+      kind, value: metric.value, count, field: metric.field_mean,
+    });
+  }
+  if (Number.isFinite(summary.sentiment?.value)) add('judge-sentiment', 'Your judging DNA', {
+    value: summary.sentiment.value, field: summary.sentiment.field_mean,
+  });
   if (cats) {
     add('judge-categories', 'Your marks', cats, { duration: DENSE_SLIDE_DURATION });
     if (cats.decider) add('judge-decides', 'What decides your ballot', cats, { duration: DENSE_SLIDE_DURATION });

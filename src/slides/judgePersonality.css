@@ -1,0 +1,45 @@
+.judging-story { --judging-red:#B53324; --judging-ink:#60271c; }
+.judging-story .headline {margin-top:10px;font-size:clamp(38px,11vw,54px);line-height:1.05}
+.judging-intro {margin-top:22px;max-width:330px}
+.judging-distribution {display:flex;height:36px;margin-top:32px;border:2px solid var(--judging-ink);box-shadow:4px 4px 0 #986644;overflow:hidden}
+.distribution-part {height:100%;border-right:2px solid var(--judging-ink);transform-origin:left;background-image:repeating-linear-gradient(90deg,transparent 0 12px,#60271c33 12px 14px)}
+.distribution-part:last-child {border:0}
+.lower {background-color:#B53324}.neutral {background-color:#DFBC94}.higher {background-color:#E5A657}
+.judging-legend {display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;gap:8px}
+.judging-legend>div {display:flex;flex-direction:column;gap:4px}
+.judging-legend i {width:14px;height:5px}
+.judging-legend strong {font-family:'Jersey 15',sans-serif;font-weight:400;font-size:42px;line-height:1}
+.judging-legend strong small {font-size:24px}
+.judging-legend span {font-size:16px}
+.judging-explanation {font-size:14px;line-height:1.5;margin-top:26px;max-width:330px}
+.judging-base {font-size:13px;line-height:1.4;opacity:.8;margin-top:20px}
+.judging-paper {position:relative;margin-top:16px;padding:0 0 12px;border-bottom:2px dashed #bf9871}
+.judging-ballot {display:block;width:210px;height:120px;margin:0 auto}
+.judging-mark {display:flex;justify-content:center;align-items:baseline;gap:9px;color:#B53324}
+.judging-mark>span {font-family:'Jersey 15',sans-serif;font-size:clamp(76px,24vw,104px);line-height:1}
+.judging-mark small {font-size:19px}
+.judging-paper>p {text-align:center;margin:2px 0 0;font-size:15px}
+.judging-gold .judging-mark {color:#8a5114}
+.judging-count {font-size:20px;margin-top:20px}
+.judging-reference {font-size:15px;line-height:1.5;margin-top:10px;max-width:340px}
+.judging-scale {width:100%;max-width:280px;height:150px;align-self:center;margin-top:12px}
+.judging-beam {transform-origin:140px 48px;transform:rotate(var(--scale-tilt))}
+.judging-sentiment-value {font-family:'Jersey 15',sans-serif;font-size:82px;line-height:1;color:#B53324}
+.judging-personality {font-size:23px;margin-top:8px}
+@media(max-height:650px){.judging-story .headline{font-size:36px}.judging-intro{margin-top:14px}.judging-distribution{margin-top:20px;height:30px}.judging-legend{margin-top:16px}.judging-explanation{margin-top:18px;font-size:12px}.judging-base{margin-top:12px;font-size:12px}.judging-ballot{height:90px;width:165px}.judging-mark>span{font-size:76px}.judging-count{margin-top:14px;font-size:18px}.judging-reference{font-size:13px}.judging-scale{height:115px;margin-top:4px}.judging-sentiment-value{font-size:70px}.judging-personality{font-size:21px}}
+@media(prefers-reduced-motion:no-preference){
+html:not(.still) .slide-area[data-motion=true] .distribution-part{animation:judging-fill 1.3s steps(18) backwards}
+html:not(.still) .slide-area[data-motion=true] .distribution-part:nth-child(2){animation-delay:.25s}
+html:not(.still) .slide-area[data-motion=true] .distribution-part:nth-child(3){animation-delay:.5s}
+html:not(.still) .slide-area[data-motion=true] .judging-pen{animation:judging-write 1.4s steps(10) backwards}
+html:not(.still) .slide-area[data-motion=true] .judging-ink{stroke-dasharray:1;animation:judging-ink .65s .5s linear backwards}
+html:not(.still) .slide-area[data-motion=true] .judging-mark{animation:judging-result .4s 1.1s steps(5) backwards}
+html:not(.still) .slide-area[data-motion=true] .judging-beam{animation:judging-balance 1.8s ease-in-out backwards}
+html:not(.still) .slide-area[data-motion=true] .judging-personality{animation:judging-result .4s 1.6s steps(5) backwards}
+.progress.paused ~ .slide-area .judging-story * {animation-play-state:paused!important}
+}
+@keyframes judging-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes judging-write{0%{transform:translate(20px,-35px);opacity:0}25%{transform:translate(-25px,0)}70%{transform:translate(-70px,10px)}100%{transform:translate(0)}}
+@keyframes judging-ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes judging-result{from{opacity:0;transform:translateY(8px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes judging-balance{0%{transform:rotate(0)}30%{transform:rotate(-10deg)}55%{transform:rotate(8deg)}78%{transform:rotate(-4deg)}100%{transform:rotate(var(--scale-tilt))}}

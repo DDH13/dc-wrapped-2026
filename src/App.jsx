@@ -18,7 +18,7 @@ import './slides/paprikaPalette.css';
 import { NavBar, ProgressSegments, SlideMeta } from './ui/Chrome';
 
 const previewParams = new URLSearchParams(window.location.search);
-document.documentElement.dataset.theme = previewParams.get('theme') || (previewParams.get('demo') === 'judge' ? 'purple' : 'paprika');
+document.documentElement.dataset.theme = previewParams.get('theme') || 'paprika';
 
 const VIEWS = ['home', 'email', 'slideshow', 'not-eligible', 'error', 'quiz', 'personalities'];
 const DEMO_ENABLED = import.meta.env.DEV || import.meta.env.VITE_DEMO === '1';
@@ -168,7 +168,7 @@ export default function App() {
 
   // Temporary preview entry while the email lookup screen is shelved.
   const chooseRole = async (r) => {
-    document.documentElement.dataset.theme = previewParams.get('theme') || (r === 'judge' ? 'purple' : 'paprika');
+    document.documentElement.dataset.theme = previewParams.get('theme') || 'paprika';
     roleRef.current = r;
     setRole(r);
     setFormError('');

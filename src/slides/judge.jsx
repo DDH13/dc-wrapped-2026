@@ -1,14 +1,14 @@
 import { NumberText } from '../ui/NumberText';
 import { RankNumber } from '../ui/RankNumber';
 import { CellGrid, MeterBar, PercentileStrip } from '../ui/Charts';
-import { PixelScene } from '../ui/Arcade';
+import { ClassroomScene } from '../ui/ClassroomScene';
 import { fmt1, plural, signed, topShare } from '../utils/format';
 
 export function JudgeWelcomeSlide({ slide }) {
   const { firstName, rounds, tournaments } = slide.data;
   return (
     <div className="s" style={{ position: 'relative' }}>
-      <PixelScene/>
+      <ClassroomScene/>
       <p className="eyebrow rise">Adjudicator · 2026 season</p>
       <h1 className="headline rise d1" style={{ fontSize: 'clamp(44px, 14vw, 56px)', marginTop: 10 }}>
         Ayubowan,<br /><span className="red">{firstName}.</span>
@@ -32,7 +32,7 @@ export function JudgeRoundsSlide({ slide }) {
       <div style={{ marginTop: 28 }}>
         <CellGrid
           groups={[{ count: prelims, color: 'var(--white)' }, { count: elims, color: 'var(--red)' }]}
-          label={`$<NumberText>{prelims}</NumberText> prelims in white and ${elims} out-rounds in red`}
+          label={`${prelims} prelims in white and ${elims} out-rounds in red`}
         />
       </div>
       <div className="legend" style={{ marginTop: 12 }}>
@@ -93,7 +93,7 @@ export function JudgePositionsSlide({ slide }) {
   const lo = 70;
   const hi = 80;
   return (
-    <div className="s">
+    <div className="s judge-speaker-scores">
       <p className="eyebrow rise">Your average speaker score</p>
       <div className="hero-num rise d1"><span className="big-num">{fmt1(average)}</span></div>
       {fieldAverage != null && (
@@ -101,24 +101,26 @@ export function JudgePositionsSlide({ slide }) {
           {Math.abs(average - fieldAverage) < 0.15 ? 'Right on the circuit average.' : <><NumberText>{signed(average - fieldAverage)}</NumberText> against the circuit average of <NumberText>{fmt1(fieldAverage)}</NumberText>.</>}
         </p>
       )}
-      <div className="rise d3" style={{ marginTop: 28, display: 'flex', flexDirection: 'column', gap: 18 }}>
-        {rows.map((r) => (
-          <div key={r.label}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-              <span style={{ fontSize: 15 }}>{r.label}</span>
-              <span className="px" style={{ fontSize: 20 }}>{fmt1(r.value)}</span>
-            </div>
+      <div className="position-score-rows">
+        <p className="position-score-scale">Speaker score <NumberText>{lo}</NumberText> to <NumberText>{hi}</NumberText></p>
+        {rows.map((r, i) => (
+          <section className="position-score-row" key={r.label}>
+            <header><h3>{r.label}</h3><strong>{fmt1(r.value)}</strong></header>
             <MeterBar
               value={r.value - lo}
               max={hi - lo}
               mark={r.field != null ? r.field - lo : null}
-              height={10}
-              label={`${r.label}: ${fmt1(r.value)}${r.field != null ? `, circuit ${fmt1(r.field)}` : ''}`}
+              height={14}
+              delay={0.2 + i * 0.4}
+              label={r.label + ': you gave ' + fmt1(r.value) + (r.field != null ? ', circuit average ' + fmt1(r.field) + ', difference ' + signed(r.value - r.field) : '')}
             />
-          </div>
+            {r.field != null && <div className="position-score-comparison">
+              <span><i aria-hidden="true"/>Circuit avg <NumberText>{fmt1(r.field)}</NumberText></span>
+              <span className="position-score-delta"><NumberText>{signed(r.value - r.field)}</NumberText> points</span>
+            </div>}
+          </section>
         ))}
       </div>
-      <p className="small s-foot">Bars run from <NumberText>70</NumberText> to <NumberText>80</NumberText>. The white tick is what other judges give that seat.</p>
     </div>
   );
 }

@@ -37,19 +37,25 @@ const student = [
   '    kpppk  kppppk ',
   '    kkkkk  kkkkkk ',
 ];
+function canvasColor(value, sky = false) {
+  if (document.documentElement.dataset.theme !== 'paprika') return value;
+  const palette = { '#352a55': sky ? '#f5e2ce' : '#60271c', '#3a3264':'#dfbc94', '#df0772':'#b53324', '#ff9e7d':'#dfbc94', '#fffdff':'#f5e2ce', '#ffd080':'#e5a657', '#a9a0ba':'#b5977d' };
+  return palette[value] || value;
+}
+
 const colors = { k: ink, w: cream, s: '#ed9d65', a: '#ae583d', r: red, p: purple, b: '#a9a0ba' };
 
 function sprite(ctx, x, y, scale = 1) {
   student.forEach((row, j) => [...row].forEach((c, i) => {
     if (!colors[c]) return;
-    ctx.fillStyle = colors[c];
+    ctx.fillStyle = canvasColor(colors[c]);
     ctx.fillRect(x + i * scale, y + j * scale, scale, scale);
   }));
 }
 
 function school(ctx, dusk, layer) {
   function box(x, y, w, h, color) {
-    ctx.fillStyle = color;
+    ctx.fillStyle = canvasColor(color, layer === "sky");
     ctx.fillRect(x, y, w, h);
   }
   function line(x,y,u,v,color) {
@@ -167,7 +173,7 @@ export function Student({ pose }) {
     sprite(ctx, pose ? 3 : 0, 0);
     if (!pose) return;
     const block = (x, y, w, h, color) => {
-      ctx.fillStyle = color;
+      ctx.fillStyle = canvasColor(color);
       ctx.fillRect(x, y, w, h);
     };
     if (pose === 2) {

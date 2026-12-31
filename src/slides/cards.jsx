@@ -73,11 +73,11 @@ export function DebaterCardSlide({ slide, actions }) {
                   </svg>{badge}
                 </span>
               </div>
+              {c.bestTheme && <div className="card-theme">
+                <span>Best theme</span><strong>{c.bestTheme.label}</strong>
+              </div>}
             </div>
           </div>
-          {c.bestTheme && <div className="card-theme">
-            <span>Best theme</span><strong>{c.bestTheme.label}</strong>
-          </div>}
           <div className="stat-rows">
             {selected.map((key, index) => {
               const field = fields.find(option => option.key === key);

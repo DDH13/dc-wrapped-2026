@@ -265,9 +265,13 @@ export function useStoryTransition(slides, startAt, setIndex, story, manuallyPau
       y: stamp ? (stamp.top + stamp.height / 2 - area.top) / area.height : .5,
     } : null;
     const pair = slides[previous].type + '/' + slides[target].type;
-    const cardSlide = !staticView && pair === 'debater-teaser/furthest' && target > previous ? {
-      node: section.querySelector('.s').cloneNode(true),
-      background: getComputedStyle(section.parentElement).backgroundColor,
+    const teaser = !staticView && slides[previous].type === 'debater-teaser' && target === previous + 1
+      ? section.querySelector('.s') : null;
+    const cardSlide = teaser ? {
+      node: teaser.cloneNode(true),
+      variant: slides[previous].data.variant ?? 'fade',
+      top: section.offsetTop + teaser.offsetTop, left: section.offsetLeft + teaser.offsetLeft,
+      height: teaser.offsetHeight, width: teaser.offsetWidth,
     } : null;
     const diagonal = !staticView && pair === 'partners/opponents' ? {
       node: section.querySelector('.s').cloneNode(true),

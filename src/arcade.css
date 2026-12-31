@@ -927,9 +927,6 @@
 .arcade-league .hero-num { justify-content: center; margin: 10px 0 4px; align-items: center; }
 .arcade-league .big-num { font-size: clamp(70px, 23vw, 110px); }
 .arcade-league .hero-num .unit { font-size: 30px; padding-bottom: 0; }
-.school-rank { font: 500 18px/1.25 var(--font-display); margin: 5px 0 0; }
-.school-rank b { color: var(--gold); font: 400 28px/1 var(--marks); }
-.school-rank span { color: var(--dim); }
 .league-board { text-align: left; }
 .league-stamp:nth-child(odd) { rotate: -1.5deg; }
 .league-stamp:nth-child(even) { rotate: 1.5deg; }
@@ -1131,6 +1128,43 @@
 }
 .teaser-card-exit { position:absolute; inset:0; z-index:8; pointer-events:none; }
 .teaser-card-exit *, .teaser-card-exit *::before, .teaser-card-exit *::after { animation:none !important; }
+html .teaser-card-exit[data-ground=teaser]:has(.tabs-teaser-card) {
+ background-color:#F5E2CE;
+ background-image:radial-gradient(#A9764A33 1px,transparent 1.2px);
+}
+@media(prefers-reduced-motion:no-preference) {
+ .arcade-debater-teaser[data-motion=true] > .s:not(.tabs-teaser-card) {
+  animation:none !important;
+  &[data-teaser=from-right] { --start:translateX(110%); }
+  &[data-teaser=from-left] { --start:translateX(-110%); }
+  &[data-teaser=rise] { --start:translateY(45vh); }
+  &[data-teaser=drop] { --start:translateY(-45vh); }
+  &[data-teaser=zoom] { --start:scale(.88); }
+  &[data-teaser=slow-fade] { --entry-time:.6s; }
+  > :is(.judge-teaser-setup,.judge-teaser-line) {
+   animation:teaser-in var(--entry-time,.5s) cubic-bezier(.2,.75,.25,1) .1s backwards !important;
+  }
+  > .judge-teaser-setup + .judge-teaser-line { animation-delay:.52s !important; }
+ }
+ .arcade-debater-teaser[data-effect] > .s::after { content:none !important; }
+ .teaser-card-exit {
+  animation:teaser-out .46s ease-in-out both;
+  &[data-exit=tabs-card] { --end:translateX(100%); animation-duration:.65s; }
+  &[data-exit=from-right] { --end:translateX(-100%); }
+  &[data-exit=rise], &[data-exit=fade-up] { --end:translateY(-100%); }
+  &[data-exit=drop] { --end:translateY(100%); }
+  &[data-exit=wipe] { animation-name:teaser-wipe; }
+  &[data-exit=zoom] { --end:scale(.9); }
+  &[data-exit=slow-fade] { animation-duration:.6s; }
+ }
+ .progress.paused ~ .teaser-card-exit,
+ .progress.paused ~ .arcade-debater-teaser[data-motion=true] > .s.judge-teaser > * {
+  animation-play-state:paused !important;
+ }
+}
+@keyframes teaser-in { from { opacity:0; transform:var(--start,none); } }
+@keyframes teaser-out { to { transform:var(--end,none); opacity:0; } }
+@keyframes teaser-wipe { from { clip-path:inset(0); } to { clip-path:inset(0 0 100% 0); } }
 html .stage[data-ground=teaser]:has(.tabs-teaser-card) {
  background-color:#F5E2CE;
  background-image:radial-gradient(#A9764A33 1px,transparent 1.2px);
@@ -1378,7 +1412,7 @@ html .stage[data-ground=teaser]:has(.tabs-teaser-card) {
   max-width:100%;
   margin:6px auto 0;
 }
-.arcade-debater-card .card-theme { margin-top:9px; gap:3px 7px; }
+.arcade-debater-card .card-theme { display:flex; flex-wrap:wrap; margin-top:6px; gap:3px 7px; font:500 12px/1.2 var(--font-display); }
 .arcade-debater-card .card-theme small { font-size:10px; }
 .arcade-debater-card .card .stat-rows { margin-top:10px !important; padding-top:10px; gap:9px 10px; }
 .arcade-debater-card .card-body { padding-bottom:5px; }

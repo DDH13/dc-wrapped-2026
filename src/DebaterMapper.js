@@ -11,18 +11,19 @@ const DEBATER_TEASERS = {
   'best-win': { setup: 'Every season has its moments.', line: 'Remember this one?' },
   rank: { setup: 'Fine. Here’s what you actually came for.', line: 'Your speaker rank.', variant: 'rank-drop' },
   'best-speech': { setup: 'Some speeches you’d rather forget.', line: 'Not this one.' },
-  'top-tournaments': { setup: 'Everyone has a favourite tournament.', line: 'It’s the one that gave them speaks.' },
+  'top-tournaments': { setup: 'Everyone has a favourite tournament.', line: 'It’s the one that gave them speaks.', variant: 'rise' },
   partners: {
+    variant: 'from-left',
     setup: 'Enough about you.',
     line: 'Who put up with you all season?',
     subtext: 'Some stood beside you. Others stood across the floor.',
   },
-  league: { setup: 'Personal glory is nice.', line: 'What did your school get out of it?' },
-  progress: { line: 'But your season kept moving.' },
-  scoresheet: { line: 'Let’s see what built those scores.' },
-  wins: { line: 'Did it make the difference?' },
-  growth: { line: 'And you didn’t stand still.' },
-  closing: { line: 'That’s your season, on one card.' },
+  league: { setup: 'Personal glory is nice.', line: 'What did your school get out of it?', variant: 'drop' },
+  progress: { line: 'But your season kept moving.', variant: 'from-right' },
+  scoresheet: { line: 'Let’s see what built those scores.', variant: 'wipe' },
+  wins: { line: 'Did it make the difference?', variant: 'zoom' },
+  growth: { line: 'And you didn’t stand still.', variant: 'fade-up' },
+  closing: { line: 'That’s your season, on one card.', variant: 'slow-fade' },
 };
 
 const share = (v, scale) => (v == null ? null : v / scale);
@@ -187,7 +188,7 @@ export function mapDebaterToWrapped(payload) {
   const slides = [];
   const add = (type, label, data, extra = {}) => {
     const teaser = type === 'growth' && data.mode !== 'growth'
-      ? { line: 'Every season tells a different story.' }
+      ? { line: 'Every season tells a different story.', variant: 'fade-up' }
       : DEBATER_TEASERS[type];
     if (teaser) slides.push({ id: `teaser-${type}`, type: 'debater-teaser', label: 'Up next', data: teaser, duration: 4000 });
     slides.push({ id: `${type}-${slides.length}`, type, label, data, ...extra });

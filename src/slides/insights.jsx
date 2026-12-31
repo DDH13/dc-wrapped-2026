@@ -5,7 +5,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { Student, Medal } from '../ui/Arcade';
 // The 2026 additions: what your Content, Style and Strategy marks say about you.
 import { MeterBar } from '../ui/Charts';
-import { FINISH_LABEL, fmt1, fmtMark, lowerHalf, ordinal, signed, topShare, tournamentShort } from '../utils/format';
+import { FINISH_LABEL, fmt1, fmtMark, lowerHalf, signed, topShare, tournamentShort } from '../utils/format';
 
 const bestMark = (r) => r.best && <>Your best: <NumberText>{fmtMark(r.best.mark)}</NumberText> at <NumberText>{tournamentShort(r.best.tournament)}</NumberText></>;
 
@@ -153,7 +153,7 @@ export function SeatSlide({ slide }) {
 }
 
 export function LeagueSlide({ slide }) {
-  const { season, school, points, schoolTotal, schoolRank, schools, entries } = slide.data;
+  const { school, points, schoolTotal, entries } = slide.data;
   const highest = Math.max(...entries.map(e => e.points));
   const share = schoolTotal > 0 ? Math.round((100 * points) / schoolTotal) : null;
   return (
@@ -166,7 +166,6 @@ export function LeagueSlide({ slide }) {
       {share != null && <p className="body league-share">
         You earned <b className="red-ink"><NumberText>{share + '%'}</NumberText></b> of your school’s <NumberText>{fmtMark(schoolTotal)}</NumberText> points.
       </p>}
-      <p className="school-rank"><b><NumberText>{ordinal(schoolRank)}</NumberText></b> of <NumberText>{schools}</NumberText> schools <span>· <NumberText>{season}</NumberText></span></p>
       <div className="league-board" style={{ "--entries": entries.length }}>
         {entries.map((e, i) => (
           <div key={i} className="league-stamp" style={{ "--stamp": i }}>

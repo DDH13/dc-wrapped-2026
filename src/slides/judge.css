@@ -1,7 +1,7 @@
 /* Judge Wrapped. Each slide has a ground (a full-bleed backdrop) and one object on it.
    Everything is nested under [data-ground], so nothing here reaches the debater slides. */
 .stage[data-ground],
-.ground-exit {
+.ground-exit, .teaser-card-exit {
   --paprika:#B53324; --honey:#E5A657; --biscuit:#DFBC94; --crumpet:#F5E2CE; --cocoa:#60271C; --toffee:#A9764A;
   --petrol:#143740; --petrol-2:#1F4E5A; --sheet:#FBF0DF;
   --num:'Jersey 15',monospace; --txt:'Pixelify Sans',monospace;
@@ -17,7 +17,7 @@ html :is(.stage,.ground-exit)[data-ground=clock] {
   background-image:radial-gradient(#A9764A26 1px,transparent 1.2px);
   background-size:12px 12px;
 }
-html :is(.stage,.ground-exit)[data-ground=teaser] {
+html :is(.stage,.ground-exit,.teaser-card-exit)[data-ground=teaser] {
   background-color:var(--cocoa);
   background-image:radial-gradient(#F5E2CE20 1px,transparent 1.2px);
   background-size:12px 12px;
@@ -73,7 +73,7 @@ html .stage[data-ground=teaser] {
 }
 .judge-flyer { outline:2px solid #60271C; outline-offset:-1px; }
 
-.stage[data-ground] {
+:is(.stage,.teaser-card-exit)[data-ground] {
   /* The font shorthand turns ligatures back on, and Pixelify's fi reads as an A. */
   .jw * { font-variant-ligatures:none !important; font-feature-settings:'liga' 0,'clig' 0,'calt' 0,'dlig' 0 !important; }
 

@@ -134,6 +134,22 @@ export function mapJudgeToWrapped(payload) {
   }
   if (notices) add('judge-tournaments', 'Noticeboard', notices);
   if (scores) add('judge-scores', 'Your average mark', scores);
+  for (const [kind, metric, count] of [
+    ['harsh', page.summary.harshness, stats.harshness_count],
+    ['lenient', page.summary.leniency, stats.leniency_count],
+  ]) {
+    if (count > 0 && Number.isFinite(metric?.value)) {
+      add('judge-magnitude', kind === 'harsh' ? 'The red pen' : 'Feeling generous', {
+        kind, value: metric.value, count, field: metric.field_mean ?? null,
+      });
+    }
+  }
+  if (Number.isFinite(page.summary.sentiment?.value)) {
+    add('judge-sentiment', 'Your judging DNA', {
+      value: page.summary.sentiment.value,
+      field: page.summary.sentiment.field_mean ?? null,
+    });
+  }
   if (leaning) add('judge-leaning', 'What you reward', leaning, { duration: DENSE_SLIDE_DURATION });
   if (votes) add('judge-votes', 'Two benches', votes);
   add('judge-card', 'Your card', card, { hold: true });

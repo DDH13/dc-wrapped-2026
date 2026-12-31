@@ -1,4 +1,5 @@
 import { JudgeActivityRanksSlide } from './JudgeActivityRanksSlide';
+import { JudgeMagnitudeSlide, JudgeSentimentSlide } from './JudgePersonalitySlides';
 import { TopTournamentsSlide } from './TopTournamentsSlide';
 import { RivalsSlide } from './RivalsSlide';
 import { PeopleTab } from './PeopleTab';
@@ -44,6 +45,8 @@ export const SLIDES = {
   'judge-activity': { Component: JudgeActivitySlide, pattern: 'scanlines', ground: 'paper' },
   'judge-tournaments': { Component: JudgeTournamentsSlide, pattern: 'dots', ground: 'hall' },
   'judge-scores': { Component: JudgeScoresSlide, pattern: 'dots', ground: 'paper' },
+  'judge-magnitude': { Component: JudgeMagnitudeSlide, pattern: 'dots', ground: 'paper' },
+  'judge-sentiment': { Component: JudgeSentimentSlide, pattern: 'scanlines', ground: 'desk' },
   'judge-leaning': { Component: JudgeLeaningSlide, pattern: 'dots', ground: 'desk' },
   'judge-votes': { Component: JudgeVotesSlide, pattern: 'dots', ground: 'hall' },
   'judge-card': { Component: JudgeCardSlide, pattern: 'dots', ground: 'honey' },

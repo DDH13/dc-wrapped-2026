@@ -1,7 +1,7 @@
 import { SkillRadar } from '../ui/SkillRadar';
 import { useRef, useState } from 'react';
 import { HASHTAG, ORG_NAME, SEASON } from '../constants';
-import { Student, PixelScene } from '../ui/Arcade';
+import { Student } from '../ui/Arcade';
 import { ClassroomScene } from '../ui/ClassroomScene';
 import { NumberText } from '../ui/NumberText';
 import { PixelLogo } from '../ui/Pixel';
@@ -178,7 +178,7 @@ export function ClosingSlide({ slide, actions }) {
   const { firstName, judge } = slide.data;
   return (
     <div className="s">
-      {judge ? <PixelScene dusk/> : <ClassroomScene/>}
+      <ClassroomScene/>
       <h2 className="headline rise" style={{ marginTop: 28, fontSize: 'clamp(44px, 14vw, 56px)' }}>That’s a wrap{firstName ? ',' : '.'}<br />{firstName && <span className="red">{firstName}.</span>}</h2>
       <p className="body rise d1" style={{ marginTop: 16 }}>
         {judge

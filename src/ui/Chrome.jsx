@@ -1,4 +1,4 @@
-import { PixelLogo } from './Pixel';
+import { PixelLogo, PixelSpeaker } from './Pixel';
 
 /** Story progress: one button per slide; the current one fills over the slide's duration. */
 export function ProgressSegments({ count, current, paused, held, onJump }) {
@@ -19,7 +19,7 @@ export function ProgressSegments({ count, current, paused, held, onJump }) {
   );
 }
 
-export function SlideMeta({ label, index, total, onHome }) {
+export function SlideMeta({ label, index, total, onHome, muted, onToggleMuted }) {
   return (
     <div className="slide-meta">
       <button type="button" className="home-btn" onClick={onHome} aria-label="Back to the start">
@@ -29,6 +29,9 @@ export function SlideMeta({ label, index, total, onHome }) {
       <span className="count">
         {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
       </span>
+      <button type="button" className="sound-btn" onClick={onToggleMuted} aria-label="Music" aria-pressed={!muted} title={muted ? 'Turn music on' : 'Turn music off'}>
+        <PixelSpeaker muted={muted} />
+      </button>
     </div>
   );
 }

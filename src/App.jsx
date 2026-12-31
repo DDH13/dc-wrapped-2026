@@ -7,6 +7,7 @@ import { mapDebaterToWrapped } from './DebaterMapper';
 import { mapJudgeToWrapped } from './JudgeMapper';
 import { PersonalitiesGallery } from './PersonalitiesGallery';
 import { QuizContainer } from './quiz';
+import { music } from './tracks';
 import { ErrorScreen, Landing, NotEligible, SignIn } from './screens';
 import { SLIDES } from './slides/registry';
 import './slides/slides.css';
@@ -150,7 +151,13 @@ export default function App() {
     });
   }, [startSlideshow, go]);
 
+  // The slideshow stops its own music; this covers a lookup that ends on another screen.
+  useEffect(() => {
+    if (view !== 'email' && view !== 'slideshow') music.stop();
+  }, [view]);
+
   const submitEmail = async () => {
+    music.prepare(role); // before any await, while the tap still counts
     const lookup = ++lookupRef.current;
     setLoading(true);
     setFormError('');
@@ -271,6 +278,7 @@ function Slideshow({ wrapped, startAt = 0, onHome, onStartQuiz }) {
   }, []);
   const [holding, setHolding] = useState(false);
   const [toast, setToast] = useState(null);
+  const [muted, setMuted] = useState(music.isMuted);
   const remaining = useRef(SLIDE_DURATION);
   const press = useRef(null);
 
@@ -311,6 +319,26 @@ function Slideshow({ wrapped, startAt = 0, onHome, onStartQuiz }) {
       remaining.current = Math.max(0, remaining.current - (Date.now() - started));
     };
   }, [index, paused, holding, held, atEnd, next]);
+
+  // Music runs across slides. Inspecting a chart leaves it on; Pause and a long press stop it.
+  useEffect(() => {
+    music.start(wrapped.role);
+    return () => music.stop();
+  }, [wrapped.role]);
+  const pausedByHand = pauseReason === 'manual';
+  useEffect(() => {
+    if (pausedByHand || !holding) {
+      music.setPaused(pausedByHand);
+      return undefined;
+    }
+    // Every tap starts as a press, so wait until it counts as a hold.
+    const timer = setTimeout(() => music.setPaused(true), HOLD_MS);
+    return () => clearTimeout(timer);
+  }, [pausedByHand, holding]);
+  const toggleMuted = () => {
+    music.setMuted(!muted);
+    setMuted(!muted);
+  };
 
   // Keyboard: arrows move, space pauses, Escape goes home.
   useEffect(() => {
@@ -387,7 +415,7 @@ function Slideshow({ wrapped, startAt = 0, onHome, onStartQuiz }) {
         {changeGround && (
           <div key={slide.id + '-ground'} className="ground-exit" data-ground={previousGround ?? 'plain'} data-direction={transition.direction} aria-hidden="true" />
         )}
-        <SlideMeta label={slide.label} index={index} total={slides.length} onHome={onHome} />
+        <SlideMeta label={slide.label} index={index} total={slides.length} onHome={onHome} muted={muted} onToggleMuted={toggleMuted} />
         <section
           className={`slide-area arcade-${slide.type}`}
           ref={story}

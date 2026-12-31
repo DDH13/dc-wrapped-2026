@@ -54,3 +54,14 @@ export function PixelCircle({ r = 16, size = 64, fill = 'var(--red)', style, cla
     </svg>
   );
 }
+
+export function PixelSpeaker({ muted, size = 20 }) {
+  return (
+    <svg viewBox="0 0 16 16" width={size} height={size} fill="currentColor" shapeRendering="crispEdges" aria-hidden="true">
+      <path d="M1 6h2v4H1zM3 5h2v6H3zM5 3h2v10H5z" />
+      {muted
+        ? <path d="M9 5h2v2H9zM13 5h2v2h-2zM11 7h2v2h-2zM9 9h2v2H9zM13 9h2v2h-2z" />
+        : <path d="M9 6h1v4H9zM11 4h1v2h-1zM12 6h1v4h-1zM11 10h1v2h-1z" />}
+    </svg>
+  );
+}

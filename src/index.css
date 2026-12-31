@@ -86,6 +86,20 @@ button { font-family: inherit; }
   border: 0;
   cursor: pointer;
 }
+/* A 44px target that doesn't make the header any taller. */
+.sound-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -12px -12px -12px -8px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
 
 .slide-area {
   position: relative;

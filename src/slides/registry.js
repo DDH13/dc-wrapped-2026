@@ -6,7 +6,7 @@ import { PeopleTab } from './PeopleTab';
 import { GrowthSlide } from './GrowthSlide';
 import { ClosingSlide, DebaterCardSlide, JudgeCardSlide } from './cards';
 import {
-  FurthestSlide, MinutesSlide, ProgressSlide, RankSlide, RoundsSlide, WelcomeSlide, WinRateSlide,
+  BestSpeechSlide, BestWinSlide, FurthestSlide, MinutesSlide, ProgressSlide, RankSlide, RoundsSlide, WelcomeSlide, WinRateSlide,
 } from './debater';
 import {
   ThemeSlide, EdgeSlide, LeagueSlide, ScoresheetSlide, SeatSlide, WinsSlide,
@@ -24,7 +24,9 @@ export const SLIDES = {
   'win-rate': { Component: WinRateSlide, pattern: 'dither' },
   theme: { Component: ThemeSlide, pattern: 'crosses' },
   furthest: { Component: FurthestSlide, pattern: 'crosses' },
+  'best-win': { Component: BestWinSlide, pattern: 'crosses' },
   rank: { Component: RankSlide, pattern: 'scanlines' },
+  'best-speech': { Component: BestSpeechSlide, pattern: 'scanlines' },
   progress: { Component: ProgressSlide, pattern: 'grid' },
   scoresheet: { Component: ScoresheetSlide, pattern: 'scanlines' },
   edge: { Component: EdgeSlide, pattern: 'dots' },

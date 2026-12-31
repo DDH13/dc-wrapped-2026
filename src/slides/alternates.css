@@ -1,0 +1,12 @@
+/* Slides that stand in for a ranking when the comparison would be a low one. */
+:is(.arcade-best-win,.arcade-best-speech) .s { justify-content:center; }
+:is(.arcade-best-win,.arcade-best-speech) .s .hero-num { justify-content:center; }
+:is(.arcade-best-win,.arcade-best-speech) .s :is(.eyebrow,.body) { text-align:center; }
+:is(.arcade-best-win,.arcade-best-speech) .s .s-foot { margin-block:clamp(28px,7vh,68px) 0; }
+:is(.arcade-best-win,.arcade-best-speech) .s .body { margin-top:8px; overflow-wrap:anywhere; }
+:is(.arcade-best-win,.arcade-best-speech) .s .big-num { color:var(--gold); }
+:is(.arcade-best-win,.arcade-best-speech) .stat-row { gap:16px; }
+:is(.arcade-best-win,.arcade-best-speech) .stat-row .v { text-align:right; }
+html[data-theme="paprika"] :is(.arcade-best-win,.arcade-best-speech) .s .big-num,
+html[data-theme="paper"] :is(.arcade-best-win,.arcade-best-speech) .s .big-num { color:#b53324; }
+.edge-percentile small { font-size:.6em; }

@@ -4,9 +4,10 @@ import { useLayoutEffect, useRef } from 'react';
 import { RankNumber } from '../ui/RankNumber';
 import { CellGrid, PercentileStrip, StepChart } from '../ui/Charts';
 import { Medal } from '../ui/Arcade';
+import './alternates.css';
 
 import {
-  FINISH_LABEL, fmt1, ordinal, plural, roundLabel, signed, topShare, tournamentShort,
+  FINISH_LABEL, fmt1, lowerHalf, ordinal, plural, roundLabel, signed, topShare, tournamentShort,
 } from '../utils/format';
 
 export function WelcomeSlide({ slide }) {
@@ -271,7 +272,9 @@ export function WinRateSlide({ slide }) {
   const { prelim, elim, sides, percentile } = slide.data;
   const prop = sides.prop;
   const opp = sides.opp;
-  const better = prop.rate != null && opp.rate != null && prop.rate !== opp.rate ? (prop.rate > opp.rate ? 'Proposition' : 'Opposition') : null;
+  // Below the middle of the circuit the ballot counts wins and leaves the rates out.
+  const quiet = lowerHalf(percentile);
+  const better = !quiet && prop.rate != null && opp.rate != null && prop.rate !== opp.rate ? (prop.rate > opp.rate ? 'Proposition' : 'Opposition') : null;
   return (
     <div className="s ballot-story">
       <div className="paper-wrap">
@@ -284,14 +287,14 @@ export function WinRateSlide({ slide }) {
           </svg>
         </header>
         <div className="ballot-rate">
-          <span className="big-num">{Math.round(prelim.rate)}<small>%</small></span>
-          <span>of prelims won</span>
-          <span className="prelim-total"><NumberText>{prelim.wins + prelim.losses}</NumberText> prelims</span>
+          <span className="big-num">{quiet ? prelim.wins : <>{Math.round(prelim.rate)}<small>%</small></>}</span>
+          <span>{quiet ? (prelim.wins === 1 ? 'prelim won' : 'prelims won') : 'of prelims won'}</span>
+          {!quiet && <span className="prelim-total"><NumberText>{prelim.wins + prelim.losses}</NumberText> prelims</span>}
         </div>
         <div className="ink-area">
           <div className="impression">
             <svg viewBox="0 0 12 10" width="16" aria-hidden="true"><path fill="currentColor" d="M0 4h3v2h2V4h2V2h2V0h3v3h-2v2H8v2H6v2H3V7H0z"/></svg>
-            <NumberText>{prelim.wins}</NumberText> {prelim.wins === 1 ? 'win' : 'wins'}
+            {quiet ? <><NumberText>2026</NumberText> season</> : <><NumberText>{prelim.wins}</NumberText> {prelim.wins === 1 ? 'win' : 'wins'}</>}
           </div>
           <div className="rubber-stamp" aria-hidden="true"/>
         </div>
@@ -307,12 +310,12 @@ export function WinRateSlide({ slide }) {
             </div>
           ))}
         </div>
-      {percentile != null && <p className="body">A better record than <b className="red-ink"><NumberText>{Math.round(percentile) + '%'}</NumberText></b> of the circuit.</p>}
+      {percentile != null && !quiet && <p className="body">A better record than <b className="red-ink"><NumberText>{Math.round(percentile) + '%'}</NumberText></b> of the circuit.</p>}
       {better && <p className="small rise d4" style={{ marginTop: 10 }}>You’re stronger on {better}.</p>}
-      {elim.wins + elim.losses > 0 && (
+      {(quiet ? elim.wins > 0 : elim.wins + elim.losses > 0) && (
         <div className="stat-row rise d5">
-          <span className="k">Out-rounds</span>
-          <span className="v">{elim.wins}–{elim.losses}</span>
+          <span className="k">{quiet ? 'Out-rounds won' : 'Out-rounds'}</span>
+          <span className="v">{quiet ? elim.wins : `${elim.wins}–${elim.losses}`}</span>
         </div>
       )}
     </div>
@@ -451,6 +454,42 @@ export function FurthestSlide({ slide }) {
             </div>
           ))}
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** Stands in for the ladder when there is no finish to climb to. */
+export function BestWinSlide({ slide }) {
+  const { margin, opponent, tournament, round, breaks } = slide.data;
+  return (
+    <div className="s">
+      <p className="eyebrow rise">Your biggest win came by</p>
+      <div className="hero-num rise d1">
+        <span className="big-num">{fmt1(margin)}</span>
+        <span className="unit">{fmt1(margin) === '1.0' ? 'point' : 'points'}</span>
+      </div>
+      {opponent && <p className="body rise d2">against <b className="red-ink">{opponent}</b></p>}
+      <div className="stat-rows s-foot rise d4">
+        <div className="stat-row"><span className="k">Tournament</span><span className="v">{tournamentShort(tournament)}</span></div>
+        <div className="stat-row"><span className="k">Round</span><span className="v">{roundLabel(round)}</span></div>
+        {breaks > 0 && <div className="stat-row"><span className="k">Breaks this season</span><span className="v">{breaks}</span></div>}
+      </div>
+    </div>
+  );
+}
+
+/** Stands in for the speaker rank in the lower half of the field. */
+export function BestSpeechSlide({ slide }) {
+  const { score, gain, tournament, round } = slide.data;
+  return (
+    <div className="s">
+      <p className="eyebrow rise">Your best speech scored</p>
+      <div className="hero-num rise d1"><span className="big-num">{fmt1(score)}</span></div>
+      {gain >= 0.05 && <p className="body rise d2"><b className="red-ink"><NumberText>{signed(gain)}</NumberText></b> on your own season average</p>}
+      <div className="stat-rows s-foot rise d4">
+        <div className="stat-row"><span className="k">Tournament</span><span className="v">{tournamentShort(tournament)}</span></div>
+        <div className="stat-row"><span className="k">Round</span><span className="v">{roundLabel(round)}</span></div>
       </div>
     </div>
   );

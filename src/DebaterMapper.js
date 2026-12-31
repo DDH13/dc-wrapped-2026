@@ -4,7 +4,7 @@ import { bestTheme } from './utils/themes';
 import {
   CATEGORIES, DENSE_SLIDE_DURATION, REPLY_MINUTES, SUBSTANTIVE_MINUTES,
 } from './constants';
-import { bestFinish, tournamentShort } from './utils/format';
+import { bestFinish, lowerHalf, tournamentShort } from './utils/format';
 
 const share = (v, scale) => (v == null ? null : v / scale);
 
@@ -20,6 +20,7 @@ function minutesSpoken(speeches) {
 }
 
 function categoryFacts(categories) {
+  const bests = categories?.bests ?? [];
   const avgs = categories?.averages;
   if (!avgs || CATEGORIES.some((c) => avgs[c.key]?.value == null)) return null;
   const rows = CATEGORIES.map((c) => {
@@ -30,6 +31,7 @@ function categoryFacts(categories) {
       fieldMean: m.field_mean,
       delta: m.delta,
       percentile: m.percentile,
+      best: bests.find((b) => b.category === c.key) ?? null,
       // how far above the field, as a share of the scale: comparable across /40 and /20
       edge: m.field_mean != null ? (m.value - m.field_mean) / c.scale : share(m.value, c.scale),
     };
@@ -48,7 +50,40 @@ function winLossFacts(byResult) {
   });
   if (rows.some((r) => r.jump == null)) return null;
   const top = [...rows].sort((a, b) => b.jump - a.jump)[0];
+  // Nothing sets the wins apart when the largest gap would show as +0.0 or less.
+  if (top.won - top.lost < 0.05) return null;
   return { rows, top, wonSpeeches: byResult.won.speeches, lostSpeeches: byResult.lost.speeches };
+}
+
+/** The win with the widest team margin, for a season without a finish on the ladder. */
+function biggestWin(speeches) {
+  const wins = speeches.filter((s) => s.won === true && s.margin > 0);
+  if (!wins.length) return null;
+  const { margin, opponent, tournament, round } = wins.reduce((best, s) => (s.margin > best.margin ? s : best));
+  return { margin, opponent: opponent?.name ?? null, tournament, round };
+}
+
+const MAX_RIVALS = 3;
+
+/** The most frequent opponents and their recorded results. */
+function rivalFacts(opponents) {
+  const rows = (Array.isArray(opponents) ? opponents : [])
+    .filter((o) => o?.debater?.name)
+    .map((o) => ({
+      name: o.debater.name,
+      id: o.debater.id ?? o.debater.name,
+      count: o.debates ?? o.rounds,
+      wins: o.record?.wins ?? o.wins,
+      losses: o.record?.losses ?? o.losses,
+    }))
+    .filter((r) => Number.isInteger(r.count) && r.count > 0)
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  if (!rows.length) return null;
+  const leaders = rows.filter((r) => r.count === rows[0].count);
+  return {
+    rows: leaders.slice(0, MAX_RIVALS),
+    more: Math.max(0, leaders.length - MAX_RIVALS),
+  };
 }
 
 function seatFacts(byPosition) {
@@ -141,8 +176,13 @@ export function mapDebaterToWrapped(payload) {
   const theme = bestTheme(page.speeches);
   card.bestTheme = theme ? { label: theme.label, inferred: theme.inferred } : null;
   if (theme) add('theme', 'Debate themes', { ...theme, total: stats.total_rounds });
-  add('furthest', 'Out-rounds', { finishes, furthest, tournaments: stats.tournaments_debated }, { duration: DENSE_SLIDE_DURATION });
-  if (summary.speaker_rank) {
+  const win = furthest && furthest !== 'broke' ? null : biggestWin(page.speeches);
+  if (win) add('best-win', 'Your biggest win', { ...win, breaks: finishes.length });
+  else add('furthest', 'Out-rounds', { finishes, furthest, tournaments: stats.tournaments_debated }, { duration: DENSE_SLIDE_DURATION });
+  const lowRank = summary.speaker_rank && lowerHalf(summary.average.percentile);
+  if (lowRank && bestSpeech) {
+    add('best-speech', 'Your best speech', { ...bestSpeech, gain: bestSpeech.score - summary.average.value });
+  } else if (summary.speaker_rank && !lowRank) {
     add('rank', 'Speaker rank', {
       rank: summary.speaker_rank,
       ranked: stats.ranked_speakers,
@@ -160,8 +200,7 @@ export function mapDebaterToWrapped(payload) {
   }
   if (cats) {
     add('scoresheet', 'Your scoresheet', { rows: cats.rows, strongest: cats.strongest.key, speeches: page.categories.speeches }, { duration: DENSE_SLIDE_DURATION });
-    const best = page.categories.bests?.find((b) => b.category === cats.strongest.key) ?? null;
-    add('edge', 'Your edge', { strongest: cats.strongest, weakest: cats.weakest, best });
+    add('edge', 'Your edge', { strongest: cats.strongest });
   }
   const wins = winLossFacts(page.categories?.by_result);
   if (wins) add('wins', 'What wins your rounds', wins, { duration: DENSE_SLIDE_DURATION });
@@ -182,16 +221,13 @@ export function mapDebaterToWrapped(payload) {
   if (seat) add('seat', 'Your seat', seat);
   const growth = growthFacts(page.categories?.by_tournament, tournamentsOldest);
   if (growth) add('growth', ({growth:'Growth',steady:'Holding your ground',best:'Your strongest showing',starting:'Your starting point'})[growth.mode], growth, { duration: DENSE_SLIDE_DURATION });
-  for (const [type, label, records, metric] of [
-    ['partners', 'Your partner in crime', page.partners, 'tournaments'],
-    ['opponents', 'Across the floor', page.opponents, 'rounds'],
-  ]) {
-    if (!Array.isArray(records)) continue;
-    const rows = records.filter(row => row?.debater?.name && Number.isInteger(row[metric]) && row[metric] > 0)
-      .map(row => ({ name: row.debater.name, id: row.debater.id ?? row.debater.name, count: row[metric], ...(type === 'opponents' ? { wins: row.wins, losses: row.losses } : {}) }))
-      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-    if (rows.length) add(type, label, { rows, speaker: page.debater.name, demo: page.opponents_demo === true && type === 'opponents' });
-  }
+  const partners = (Array.isArray(page.partners) ? page.partners : [])
+    .filter((p) => p?.debater?.name && Number.isInteger(p.tournaments) && p.tournaments > 0)
+    .map((p) => ({ name: p.debater.name, id: p.debater.id ?? p.debater.name, count: p.tournaments }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  if (partners.length) add('partners', 'Your partner in crime', { rows: partners, speaker: page.debater.name });
+  const rivals = rivalFacts(page.opponents);
+  if (rivals) add('opponents', 'Across the floor', { ...rivals, speaker: page.debater.name, demo: page.opponents_demo === true });
   if (league && league.points > 0) {
     add('league', 'Schools League', {
       season: league.season,

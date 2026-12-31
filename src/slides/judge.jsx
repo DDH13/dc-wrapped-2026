@@ -6,7 +6,7 @@ import { ClassroomScene } from '../ui/ClassroomScene';
 import { fmt1, plural, signed, topShare } from '../utils/format';
 
 export function JudgeWelcomeSlide({ slide }) {
-  const { firstName, rounds, tournaments } = slide.data;
+  const { firstName } = slide.data;
   return (
     <div className="s" style={{ position: 'relative' }}>
       <ClassroomScene/>
@@ -15,7 +15,7 @@ export function JudgeWelcomeSlide({ slide }) {
         Ayubowan,<br /><span className="red">{firstName}.</span>
       </h1>
       <p className="body rise d2" style={{ marginTop: 16, maxWidth: 260 }}>
-        <NumberText>{plural(rounds, 'round')}</NumberText> across <NumberText>{plural(tournaments, 'tournament')}</NumberText>. Here’s how you judged them.
+        You heard every argument. Now let’s hear your story.
       </p>
     </div>
   );

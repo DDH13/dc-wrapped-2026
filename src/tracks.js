@@ -1,6 +1,5 @@
-// The music for each story. Sources and licences are in src/assets/music/CREDITS.md.
-import debater from './assets/music/debater.m4a';
-import judge from './assets/music/judge.m4a';
+// The music for both stories. Its source and licence are in src/assets/music/CREDITS.md.
+import track from './assets/music/story.m4a';
 import { createMusic } from './music';
 
 const storage = {
@@ -9,7 +8,7 @@ const storage = {
 };
 
 export const music = createMusic({
-  tracks: { debater, judge },
+  track,
   createContext: () => new (window.AudioContext ?? window.webkitAudioContext)(),
   fetchTrack: async (url) => {
     const response = await fetch(url);

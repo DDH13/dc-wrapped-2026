@@ -9,8 +9,8 @@ Play music under the debater and judge stories so they feel more like Spotify Wr
 
 ## Behaviour
 
-- Two looping chiptunes: upbeat for debaters, calmer for judges. Dineth picks them by ear from a
-  shortlist of CC0 tracks.
+- One looping, upbeat chiptune for both stories, picked by Dineth from a shortlist of CC0 tracks.
+  (Judges first had their own calmer track; Dineth dropped it.)
 - Music fades in quietly on the first slide and runs across slides without restarting.
 - A sound on/off button sits at the top of every slide. The choice is remembered on the device.
 - Music pauses when someone presses Pause, holds a slide, or switches tabs. It keeps playing while a

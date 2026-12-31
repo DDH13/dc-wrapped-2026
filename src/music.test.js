@@ -38,7 +38,7 @@ function setup({ stored = {}, storage, fetchTrack, blocked = false } = {}) {
     },
   };
   const music = createMusic({
-    tracks: { debater: 'debater.m4a', judge: 'judge.m4a' },
+    track: 'story.m4a',
     createContext: () => { log.contexts += 1; return ctx; },
     fetchTrack: fetchTrack ?? (async (url) => { log.fetched.push(url); return new ArrayBuffer(8); }),
     storage: storage ?? { getItem: (k) => stored[k] ?? null, setItem: (k, v) => { stored[k] = v; } },
@@ -49,23 +49,23 @@ function setup({ stored = {}, storage, fetchTrack, blocked = false } = {}) {
 
 const playing = ({ ctx, log }) => ctx.state === 'running' && log.gain.value === VOLUME && log.sources.some((s) => s.started && !s.stopped);
 
-test('downloads nothing until a lookup, then loops the track for that role', async () => {
+test('downloads nothing until a lookup, then loops the track', async () => {
   const t = setup();
   assert.equal(t.log.contexts, 0);
-  t.music.prepare('judge');
+  t.music.prepare();
   await settle();
-  assert.deepEqual(t.log.fetched, ['judge.m4a']);
+  assert.deepEqual(t.log.fetched, ['story.m4a']);
   assert.equal(t.log.sources.length, 0);
-  t.music.start('judge');
+  t.music.start();
   await settle();
   assert.ok(playing(t));
   assert.equal(t.log.sources[0].loop, true);
-  assert.deepEqual(t.log.fetched, ['judge.m4a']);
+  assert.deepEqual(t.log.fetched, ['story.m4a']);
 });
 
 test('pausing suspends the track and playing again carries on with the same one', async () => {
   const t = setup();
-  t.music.start('debater');
+  t.music.start();
   await settle();
   t.music.setPaused(true);
   await afterFade();
@@ -78,7 +78,7 @@ test('pausing suspends the track and playing again carries on with the same one'
 
 test('a quick pause and play is not suspended by the earlier fade', async () => {
   const t = setup();
-  t.music.start('debater');
+  t.music.start();
   await settle();
   t.music.setPaused(true);
   t.music.setPaused(false);
@@ -88,7 +88,7 @@ test('a quick pause and play is not suspended by the earlier fade', async () => 
 
 test('switching tabs silences it at once, and coming back resumes it', async () => {
   const t = setup();
-  t.music.start('debater');
+  t.music.start();
   await settle();
   t.doc.hidden = true;
   t.doc.fire('visibilitychange');
@@ -101,7 +101,7 @@ test('switching tabs silences it at once, and coming back resumes it', async () 
 
 test('stopping ends the track, and coming back to the tab does not revive it', async () => {
   const t = setup();
-  t.music.start('debater');
+  t.music.start();
   await settle();
   t.music.stop();
   await afterFade();
@@ -114,7 +114,7 @@ test('stopping ends the track, and coming back to the tab does not revive it', a
 test('leaving while the track loads does not start it later', async () => {
   let finish;
   const t = setup({ fetchTrack: () => new Promise((resolve) => { finish = resolve; }) });
-  t.music.start('debater');
+  t.music.start();
   t.music.stop();
   finish(new ArrayBuffer(8));
   await settle();
@@ -123,8 +123,8 @@ test('leaving while the track loads does not start it later', async () => {
 
 test('when muted, nothing downloads until sound is turned on', async () => {
   const t = setup({ stored: { musicMuted: '1' } });
-  t.music.prepare('debater');
-  t.music.start('debater');
+  t.music.prepare();
+  t.music.start();
   await settle();
   assert.equal(t.music.isMuted(), true);
   assert.deepEqual(t.log.fetched, []);
@@ -136,7 +136,7 @@ test('when muted, nothing downloads until sound is turned on', async () => {
 
 test('a blocked start recovers on the next click', async () => {
   const t = setup({ blocked: true });
-  t.music.start('debater');
+  t.music.start();
   await settle();
   assert.equal(t.ctx.state, 'suspended');
   t.ctx.blocked = false;
@@ -148,15 +148,15 @@ test('a blocked start recovers on the next click', async () => {
 test('no audio, network or storage: stays silent without throwing', async () => {
   const broken = { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } };
   const t = setup({ storage: broken, fetchTrack: async () => { throw new Error('offline'); } });
-  t.music.start('debater');
+  t.music.start();
   await settle();
   t.music.setMuted(true);
   assert.equal(t.music.isMuted(), true);
   assert.equal(t.log.sources.length, 0);
 
-  const none = createMusic({ tracks: {}, createContext: () => { throw new Error('unsupported'); }, fetchTrack: async () => {}, storage: broken, doc: { addEventListener() {} } });
-  none.prepare('judge');
-  none.start('judge');
+  const none = createMusic({ track: '', createContext: () => { throw new Error('unsupported'); }, fetchTrack: async () => {}, storage: broken, doc: { addEventListener() {} } });
+  none.prepare();
+  none.start();
   none.setPaused(true);
   none.stop();
 });

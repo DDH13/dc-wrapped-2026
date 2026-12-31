@@ -294,7 +294,7 @@ function SealedEnvelope() {
 }
 
 export function JudgeDissentSlide({ slide }) {
-  const { percent, minority, total } = slide.data;
+  const { percent, minority } = slide.data;
   const rate = percent > 0 && percent < 0.1 ? '<0.1%' : dissentPercent.format(percent / 100);
   return (
     <div className="s jw jw-dissent">
@@ -305,8 +305,7 @@ export function JudgeDissentSlide({ slide }) {
           <p className="dissent-label">Your dissent rate</p>
           <strong className="hero dissent-figure">{rate}</strong>
           <div className="dissent-fold">
-            {total != null ? <><NumberText>{minority}</NumberText> of <NumberText>{plural(total, 'vote')}</NumberText> in the minority</>
-              : 'Votes in the minority'}
+            Votes in the minority
           </div>
         </div>
         <SealedEnvelope />

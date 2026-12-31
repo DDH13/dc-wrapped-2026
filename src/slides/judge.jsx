@@ -40,16 +40,16 @@ export function JudgeRoundsSlide({ slide }) {
       <p className="eyebrow rise">This season you judged</p>
       <div className="hero-num rise d1">
         <span className="big-num">{total}</span>
-        <span className="unit">rounds</span>
+        <span className="unit">{total === 1 ? 'round' : 'rounds'}</span>
       </div>
       <div style={{ marginTop: 28 }}>
         <CellGrid
           groups={[{ count: prelims, color: 'var(--white)' }, { count: elims, color: 'var(--red)' }]}
-          label={`${prelims} prelims in white and ${elims} out-rounds in red`}
+          label={`${plural(prelims, 'prelim')} in white and ${plural(elims, 'out-round')} in red`}
         />
       </div>
       <div className="legend" style={{ marginTop: 12 }}>
-        <span><span className="sw" style={{ background: 'var(--white)' }} /><NumberText>{prelims}</NumberText> prelims</span>
+        <span><span className="sw" style={{ background: 'var(--white)' }} /><NumberText>{plural(prelims, 'prelim')}</NumberText></span>
         <span><span className="sw" style={{ background: 'var(--red)' }} /><NumberText>{plural(elims, 'out-round')}</NumberText></span>
       </div>
       <dl className="s-foot judge-round-pills">

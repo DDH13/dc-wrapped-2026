@@ -1,8 +1,10 @@
 // The screens around the slideshow: title, sign-in, not eligible, and errors.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CONTACT_URL, MIN_ROUNDS, ORG_NAME, SEASON } from './constants';
 import { CellGrid } from './ui/Charts';
 import { PixelLogo } from './ui/Pixel';
+
+const SLOW_LOOKUP = 5000; // ms before the sign-in screen explains the wait
 
 const Arrow = () => <span className="px" style={{ fontSize: 20 }} aria-hidden="true">▸</span>;
 
@@ -44,6 +46,15 @@ export function Landing({ onSelectRole, onStartQuiz, onViewSavedResults, hasSave
 export function SignIn({ role, email, setEmail, onSubmit, loading, error, onBack, onSwitchRole }) {
   const judge = role === 'judge';
   const [touched, setTouched] = useState(false);
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (!loading) return;
+    const timer = setTimeout(() => setSlow(true), SLOW_LOOKUP);
+    return () => {
+      clearTimeout(timer);
+      setSlow(false);
+    };
+  }, [loading]);
   const invalid = touched && !/^\S+@\S+\.\S+$/.test(email.trim());
   const submit = (e) => {
     e.preventDefault();
@@ -84,6 +95,9 @@ export function SignIn({ role, email, setEmail, onSubmit, loading, error, onBack
         <button type="submit" className="cta" style={{ width: '100%', marginTop: 22 }} disabled={loading}>
           <span>{loading ? 'Looking you up…' : 'Load my Wrapped'}</span><Arrow />
         </button>
+        <p className="hint" role="status" style={{ margin: '10px 0 0' }}>
+          {slow && 'Still looking. The first lookup in a while can take about half a minute.'}
+        </p>
       </form>
       <p className="hint" style={{ marginTop: 'auto', paddingTop: 20 }}>
         {judge ? 'Debated this year? ' : 'Judged this year? '}
@@ -95,7 +109,7 @@ export function SignIn({ role, email, setEmail, onSubmit, loading, error, onBack
   );
 }
 
-/** reason: 'not-found' | 'not-enough-rounds' */
+/** reason: 'not-found' | 'not-enough-rounds' (debaters) | 'no-rounds' (judges) */
 export function NotEligible({ reason, rounds = 0, email, role, onRetry, onHome }) {
   const notFound = reason === 'not-found';
   return (
@@ -103,12 +117,16 @@ export function NotEligible({ reason, rounds = 0, email, role, onRetry, onHome }
       <BackLink onClick={onHome} />
       <div style={{ marginTop: 'clamp(24px, 6vh, 56px)' }}><PixelLogo size={56} /></div>
       <h1 className="headline" style={{ marginTop: 24, fontSize: 48, lineHeight: 0.95 }}>
-        {notFound ? <>No match<br />found.</> : <>Almost<br />there.</>}
+        {notFound ? <>No match<br />found.</> : reason === 'no-rounds' ? <>No rounds<br />found.</> : <>Almost<br />there.</>}
       </h1>
       {notFound ? (
         <p className="body" style={{ marginTop: 16, fontSize: 17 }}>
           We couldn’t find a {role === 'judge' ? 'judge' : 'debater'} registered as <b style={{ color: 'var(--white)', overflowWrap: 'anywhere' }}>{email}</b> this season.
           Check for typos, or try the email you used on your tournament registrations.
+        </p>
+      ) : reason === 'no-rounds' ? (
+        <p className="body" style={{ marginTop: 16, fontSize: 17 }}>
+          You’re registered as a judge, but we don’t have any rounds you judged this season.
         </p>
       ) : (
         <>

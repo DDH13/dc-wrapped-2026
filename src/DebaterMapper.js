@@ -173,7 +173,7 @@ export function mapDebaterToWrapped(payload) {
       percentile: summary.prelim_win_rate?.percentile ?? null,
     });
   }
-  const theme = bestTheme(page.speeches);
+  const theme = bestTheme(page.speeches, page.topics);
   card.bestTheme = theme ? { label: theme.label, inferred: theme.inferred } : null;
   if (theme) add('theme', 'Debate themes', { ...theme, total: stats.total_rounds });
   const win = furthest && furthest !== 'broke' ? null : biggestWin(page.speeches);

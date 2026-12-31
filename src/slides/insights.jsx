@@ -196,9 +196,20 @@ const themeIcons = {
   sport: 'M3 0h6v1h2v2h1v6h-1v2H9v1H3v-1H1V9H0V3h1V1h2zM4 4v4h4V4zM2 2v2h2V2zM8 8v2h2V8z',
 };
 
+// The tracker's motion types that go by another name above. Types without an icon show their initial.
+const iconAliases = {
+  'criminal justice': 'justice',
+  'education/academia': 'education',
+  law: 'justice',
+  medical: 'healthcare',
+  'science/technology': 'technology',
+  sports: 'sport',
+};
+
 export function ThemeSlide({ slide }) {
   const { top } = slide.data;
-  const icon = themeIcons[top[0].label.toLowerCase()];
+  const theme = top[0].label.toLowerCase();
+  const icon = themeIcons[iconAliases[theme] ?? theme];
   const initial = Array.from(top[0].label)[0].toUpperCase();
   return (
     <div className="s theme-breeze">

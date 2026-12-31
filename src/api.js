@@ -11,20 +11,27 @@ const quizDomain = () => import.meta.env.VITE_QUIZ_API_DOMAIN;
 
 export const quizSavingEnabled = Boolean(import.meta.env.VITE_QUIZ_API_DOMAIN);
 
+const LOOKUP_TIMEOUT = 60000; // ms: the first request after a quiet spell can take about 30 s
+
 /** role: 'debater' | 'judge'. Throws NotFoundError, RateLimitError or NetworkError. */
 export async function fetchWrapped(role, email) {
   const domain = apiDomain();
   if (!domain) throw new NetworkError('VITE_API_DOMAIN is not set');
-  let response;
+  // Not AbortSignal.timeout(): phones on iOS 15 and older don't have it.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), LOOKUP_TIMEOUT);
   try {
-    response = await fetch(`${domain}/api/v1/wrapped/${role}?email=${encodeURIComponent(email)}`);
+    const response = await fetch(`${domain}/api/v1/wrapped/${role}?email=${encodeURIComponent(email)}`, { signal: controller.signal });
+    if (response.status === 404) throw new NotFoundError('No Wrapped for that email');
+    if (response.status === 429) throw new RateLimitError('Too many lookups');
+    if (!response.ok) throw new NetworkError(`API error ${response.status}`);
+    return await response.json();
   } catch (err) {
+    if (err instanceof NotFoundError || err instanceof RateLimitError || err instanceof NetworkError) throw err;
     throw new NetworkError(err.message);
+  } finally {
+    clearTimeout(timer);
   }
-  if (response.status === 404) throw new NotFoundError('No Wrapped for that email');
-  if (response.status === 429) throw new RateLimitError('Too many lookups');
-  if (!response.ok) throw new NetworkError(`API error ${response.status}`);
-  return response.json();
 }
 
 /**

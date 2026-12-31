@@ -18,6 +18,6 @@ export const CATEGORIES = [
   { key: 'strategy', label: 'Strategy', scale: 20, blurb: 'how you play the round' },
 ];
 
-// "Think something's missing?" link on the not-found / not-eligible screens. Still the 2025
-// form: swap in this season's before launch.
+// "Tell the Council" link on the not-found and not-eligible screens: the "DC wrapped problems"
+// form, kept from 2025.
 export const CONTACT_URL = 'https://forms.gle/6kFCMBtMMQVFjfch7';

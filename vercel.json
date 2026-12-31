@@ -1,5 +1,5 @@
 {
   "framework": "vite",
-  "buildCommand": "VITE_DEMO=1 npm run build",
+  "buildCommand": "if [ \"$VERCEL_ENV\" != production ]; then export VITE_DEMO=1; fi; VITE_API_DOMAIN=https://debate-tracker-v2.vercel.app npm run build",
   "outputDirectory": "dist"
 }

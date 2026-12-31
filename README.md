@@ -39,4 +39,4 @@ The browser calls the tracker directly, so the tracker's `CORS_ORIGINS` must lis
 origin. If it doesn't, every lookup ends on the "Something went wrong" screen. Preview deployments
 have their own origins, so use the sample data there.
 
-The tracker limits lookups per IP address (30 in 10 minutes by default).
+The tracker limits lookups per IP address (500 in 10 minutes by default).

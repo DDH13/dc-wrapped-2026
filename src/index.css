@@ -154,6 +154,7 @@ button { font-family: inherit; }
 }
 .landing-logo { width: 100%; height: auto; justify-self: end; }
 .landing-title { display:block; }
+.landing-screen :is(.body,.cta,.ghost,.link-btn) { font-family:var(--font-display); }
 .landing-logo-art { display:block; width:100%; height:auto; }
 @media(prefers-reduced-motion:no-preference) {
  html:not(.still) .landing-title { animation:landing-float 4.8s ease-in-out infinite; }

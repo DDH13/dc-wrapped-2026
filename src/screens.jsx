@@ -1,6 +1,6 @@
 // The screens around the slideshow: title, sign-in, not eligible, and errors.
 import { useEffect, useState } from 'react';
-import { CONTACT_URL, MIN_ROUNDS, ORG_NAME, SEASON } from './constants';
+import { CONTACT_URL, MIN_ROUNDS, SEASON } from './constants';
 import { CellGrid } from './ui/Charts';
 import { PixelLogo } from './ui/Pixel';
 
@@ -20,11 +20,7 @@ const QUIZ_LINK = { new: 'Personality quiz', started: 'Continue the quiz', finis
 
 export function Landing({ onSelectRole, onStartQuiz, quizStatus, onViewPersonalities }) {
   return (
-    <div className="screen">
-      <div className="screen-top" style={{ fontSize: 13, color: 'var(--dim)' }}>
-        <span style={{ fontWeight: 500, color: 'var(--white)' }}>{ORG_NAME}</span>
-        <span>Season {SEASON}</span>
-      </div>
+    <div className="screen landing-screen">
       <div className="landing-hero">
         <h1 className="rise d1"><span className="landing-title">
           My DC<br />Wrapped<br /><span className="red">{SEASON}</span>

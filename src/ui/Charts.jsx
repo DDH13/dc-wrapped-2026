@@ -180,6 +180,11 @@ export function StepChart({ onInspect, points, min, max, height = 200, label, fo
         {[0, 0.5, 1].map(t => (
           <line key={t} x1="0" x2={W} y1={padT + t * (H - padT - padB)} y2={padT + t * (H - padT - padB)} stroke="var(--line)" />
         ))}
+        <g className="score-paper-grid">
+          {Array.from({ length: 21 }, (_, i) => <line key={'v'+i} className={i % 5 === 0 ? 'major' : 'minor'} x1={i * W / 20} x2={i * W / 20} y1={padT} y2={H - padB}/>)}
+          {Array.from({ length: 11 }, (_, i) => i % 5 !== 0 && <line key={'h'+i} className="minor" x1="0" x2={W} y1={padT + i * (H - padT - padB) / 10} y2={padT + i * (H - padT - padB) / 10}/>)}
+        </g>
+        <path className="score-area" d={d + ' V' + (H - padB) + ' H' + x(0) + ' Z'}/>
         <path className="step-line" pathLength="1" d={d} fill="none" stroke="var(--red)" strokeWidth="4" />
         {points.map((p, i) => {
           const last = i === n - 1;

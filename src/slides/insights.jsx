@@ -67,7 +67,7 @@ export function ScoresheetSlide({ slide }) {
 }
 
 export function EdgeSlide({ slide }) {
-  const { strongest, weakest, best } = slide.data;
+  const { strongest, weakest } = slide.data;
   const sameAsWeakest = strongest.key === weakest.key;
   return (
     <div className="s">
@@ -87,14 +87,6 @@ export function EdgeSlide({ slide }) {
           </>
           : <>Your strongest mark against the circuit: {strongest.blurb}.</>}
       </p>
-      {best && (
-        <div className="edge-reveal rise d3">
-          <span className="t-lab">Your best {strongest.label.toLowerCase()} mark</span>
-          <span className="t-num">{fmtMark(best.mark)}<span className="dim" style={{ fontSize: '0.5em' }}>/{best.scale}</span></span>
-          <span className="t-lab">{tournamentShort(best.tournament)} · {roundLabel(best.round)}</span>
-        </div>
-      )}
-
       {!sameAsWeakest && (
         <div className="s-foot rise d5" style={{ borderTop: '1px solid var(--line)', paddingTop: 16 }}>
           <p className="small" style={{ margin: 0 }}>Next upgrade</p>

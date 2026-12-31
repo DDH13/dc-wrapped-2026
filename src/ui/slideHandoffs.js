@@ -15,6 +15,10 @@ export const handoffs = {
 };
 
 export function movePiece(pair, node, rect, target, i, targetCount) {
+  const paprika = document.documentElement.dataset.theme === 'paprika';
+  const colors = paprika
+    ? { paper:'#fff6e6', red:'#b53324', gold:'#e5a657', podium:'#dfbc94', pin:'#b53324', card:'#f5e2ce', shadow:'#a9764a', cell:'#f0d6af' }
+    : { paper:'#fff3d4', red:'#df0772', gold:'#ffd080', podium:'#37243f', pin:'#e7233a', card:'#352a55', shadow:'#ffd080', cell:'var(--white)' };
   const x = target.left - rect.left;
   const y = target.top - rect.top;
   const sx = target.width / Math.max(1, rect.width);
@@ -33,8 +37,8 @@ export function movePiece(pair, node, rect, target, i, targetCount) {
         y + (target.height - rect.height) / 2, 16 / rect.width, 16 / rect.height);
       return play([
         { transform: 'none' },
-        { transform: arrive, background: 'var(--white)', opacity: 1, offset: .78 },
-        { transform: arrive, background: 'var(--white)', opacity: 0 },
+        { transform: arrive, background: colors.cell, opacity: 1, offset: .78 },
+        { transform: arrive, background: colors.cell, opacity: 0 },
       ], 400);
     }
     case 'rounds/minutes': {
@@ -51,8 +55,8 @@ export function movePiece(pair, node, rect, target, i, targetCount) {
       node.classList.add('grid-paper');
       return play([
         { transform: 'none' },
-        { transform: end, background: '#fff3d4', opacity: 1, offset: .84 },
-        { transform: end, background: '#fff3d4', opacity: 0 },
+        { transform: end, background: colors.paper, opacity: 1, offset: .84 },
+        { transform: end, background: colors.paper, opacity: 0 },
       ], 440);
     case 'theme/furthest': {
       // Keep the student's feet on the flag base as it becomes the first step.
@@ -65,15 +69,15 @@ export function movePiece(pair, node, rect, target, i, targetCount) {
     case 'wins/seat': {
       const trim = place(x, y, sx, 7 / rect.height);
       return play([
-        { transform: 'none', background: '#df0772' },
-        { transform: trim, background: '#ffd080', opacity: 1, offset: .82 },
+        { transform: 'none', background: colors.red },
+        { transform: trim, background: colors.gold, opacity: 1, offset: .82 },
         { transform: trim, opacity: 0 },
       ], 420);
     }
     case 'seat/growth':
       return play([
-        { transform: 'none', background: '#37243f', boxShadow: 'inset 0 7px #ffd080' },
-        { transform: 'scaleY(.1)', background: '#ffd080', offset: .3 },
+        { transform: 'none', background: colors.podium, boxShadow: 'inset 0 7px ' + colors.gold },
+        { transform: 'scaleY(.1)', background: colors.gold, offset: .3 },
         { transform: end, background: getComputedStyle(node).backgroundColor, opacity: 1, offset: .84 },
         { transform: end, opacity: 0 },
       ], 630 + i * 120);
@@ -82,9 +86,9 @@ export function movePiece(pair, node, rect, target, i, targetCount) {
       return play([
         { transform: 'none' },
         { transform: 'scale(2)', offset: 90 / (delay + 170) },
-        { transform: end, background: '#e7233a', offset: 440 / (delay + 170) },
-        { transform: end, opacity: 1, background: '#e7233a', offset: delay / (delay + 170) },
-        { transform: end, opacity: 0, background: '#e7233a' },
+        { transform: end, background: colors.pin, offset: 440 / (delay + 170) },
+        { transform: end, opacity: 1, background: colors.pin, offset: delay / (delay + 170) },
+        { transform: end, opacity: 0, background: colors.pin },
       ], delay + 170, 0, 'linear');
     }
     case 'league/debater-card': {
@@ -93,7 +97,7 @@ export function movePiece(pair, node, rect, target, i, targetCount) {
       return play([
         { transform: 'none' },
         { transform: stack + ` rotate(${(i % 3 - 1) * 4}deg)`, opacity: 1, offset: .53 },
-        { transform: end, background: '#352a55', opacity: 1, offset: .93 },
+        { transform: end, background: colors.card, opacity: 1, offset: .93 },
         { transform: end, opacity: 0 },
       ], 730);
     }

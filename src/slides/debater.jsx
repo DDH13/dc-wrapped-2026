@@ -256,7 +256,7 @@ export function MinutesSlide({ slide }) {
           columns={14}
           gap={1}
           groups={[{ count: prelim, color: '#fffdff' }, { count: elim, color: '#fe546f' }]}
-          label={`${prelim} minutes in prelims, $<NumberText>{elim}</NumberText> in out-rounds`}
+          label={`${prelim} minutes in prelims, ${elim} in out-rounds`}
         />
       </div>
       <div className="legend s-foot">

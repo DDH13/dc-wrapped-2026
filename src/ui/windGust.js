@@ -25,6 +25,7 @@ export function playWindGust(section, snapshot) {
   layer.append(outgoing, canvas);
   section.append(layer);
   const context = canvas.getContext('2d');
+  const paprika = document.documentElement.dataset.theme === 'paprika';
   const progress = section.parentElement.querySelector('.progress');
   let elapsed = 0;
   let previous = performance.now();
@@ -53,8 +54,8 @@ export function playWindGust(section, snapshot) {
       const x = Math.round(-35 + (canvas.width + 70) * local);
       const y = Math.round((.12 + i * .125) * canvas.height + Math.sin(local * Math.PI) * (i % 2 ? 2 : -2));
       const length = Math.round((10 + i % 3 * 4) * Math.sin(local * Math.PI));
-      context.fillStyle = '#C6B4D8';
-      context.globalAlpha = Math.sin(local * Math.PI) * .36;
+      context.fillStyle = paprika ? '#a9764a' : '#C6B4D8';
+      context.globalAlpha = Math.sin(local * Math.PI) * (paprika ? .55 : .36);
       context.fillRect(x, y, length, 1);
       context.fillRect(x + Math.round(length * .55), y - 1, Math.max(2, Math.round(length * .35)), 1);
     }

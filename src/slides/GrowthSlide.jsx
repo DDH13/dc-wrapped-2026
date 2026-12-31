@@ -41,7 +41,7 @@ function ScoreReels({ first, last }) {
 }
 
 export function GrowthSlide({ slide }) {
-  const { series, top, from, to, mode = 'growth', best } = slide.data;
+  const { series, top, mode = 'growth', best } = slide.data;
   const grew = mode === 'growth';
   const snapshot = mode === 'starting' || (mode === 'best' && best);
   const title = mode === 'starting' ? 'Your starting point' : mode === 'steady' ? 'Holding your ground' : mode === 'best' && best ? 'Your strongest showing' : mode === 'best' ? 'Your season' : 'Season growth';
@@ -50,11 +50,7 @@ export function GrowthSlide({ slide }) {
     <div className="s season-growth" data-season={mode}>
       {slide.data.preview && <span className="season-preview-label">Demo scenario</span>}
       <h2 className="headline">{title}</h2>
-      <p className="growth-route">
-        {snapshot ? <span className="growth-single-tournament">{mode === 'best' ? best.tournament : from}</span> : <>
-          <span>{from}</span><PixelArrow/><span className="sr-only"> to </span><span>{to}</span>
-        </>}
-      </p>
+      {snapshot && <p className="growth-route"><span className="growth-single-tournament">{mode === 'best' ? best.tournament : slide.data.from}</span></p>}
       <div className="growth-comparisons">
         {shown.map((s, i) => (
           <section key={s.key} className={`growth-row growth-${s.key}`}

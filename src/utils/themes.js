@@ -1,4 +1,6 @@
-// Use the circuit's labels first. Only infer a topic for recognisable motions.
+// Use the tracker's motion types first. Without them, infer a topic for recognisable motions.
+const MIN_THEME_ROUNDS = 3; // decided debates, so a single win isn't a 100% best theme
+
 const topics = [
   ['Education', /\b(schools?|teachers?|students?|universit(?:y|ies)|education|exams?|coursework|tutoring|standardised testing|standardized testing)\b/i],
   ['Politics', /\b(voting|elections?|democracy|political parties|parliament|referendums?)\b/i],
@@ -20,7 +22,16 @@ function themeFor(speech) {
   if (matches.length === 1) return { label: matches[0][0], inferred: true };
 }
 
-export function bestTheme(speeches) {
+/** Win-loss per primary motion type, from the tracker's `page.topics.types`. */
+function taggedThemes(types) {
+  const groups = (types ?? [])
+    .filter(t => t.kind === 'primary' && t.record.wins + t.record.losses > 0)
+    .map(t => ({ label: t.name, wins: t.record.wins, rounds: t.record.wins + t.record.losses, inferred: false }));
+  const settled = groups.filter(group => group.rounds >= MIN_THEME_ROUNDS);
+  return settled.length ? settled : groups;
+}
+
+function inferredThemes(speeches) {
   const debates = new Map();
   for (const speech of speeches) {
     if (speech.debate_id == null || typeof speech.won !== 'boolean') continue;
@@ -40,8 +51,14 @@ export function bestTheme(speeches) {
     group.inferred ||= inferred;
     totals.set(key, group);
   }
+  return [...totals.values()];
+}
+
+export function bestTheme(speeches, topics) {
+  const tagged = taggedThemes(topics?.types);
+  const groups = tagged.length ? tagged : inferredThemes(speeches);
   // Break equal win rates by the larger sample, then alphabetically.
-  const ranked = [...totals.values()].sort((a, b) =>
+  const ranked = [...groups].sort((a, b) =>
     b.wins * a.rounds - a.wins * b.rounds || b.rounds - a.rounds || a.label.localeCompare(b.label)
   );
   const best = ranked[0];
@@ -52,7 +69,5 @@ export function bestTheme(speeches) {
     })),
     ...best,
     percent: Math.round(100 * best.wins / best.rounds),
-    classified: debates.size,
-    estimated: [...totals.values()].some(group => group.inferred),
   };
 }

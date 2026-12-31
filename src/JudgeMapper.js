@@ -149,8 +149,8 @@ export function mapJudgeToWrapped(payload) {
     add('judge-activity-ranks', 'Activity by round', {
       prelimRank: validRank(stats.prelims_activity_rank),
       outRoundRank: validRank(stats.breaks_activity_rank),
-      prelimAverage: page.summary.prelims_judged?.field_mean ?? null,
-      outRoundAverage: page.summary.elims_judged?.field_mean ?? null,
+      prelimAverage: stats.prelims_average ?? null,
+      outRoundAverage: stats.breaks_average ?? null,
       prelims: stats.prelims_judged,
       outRounds: stats.elims_judged,
     });

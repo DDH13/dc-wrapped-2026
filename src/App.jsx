@@ -50,6 +50,12 @@ export default function App() {
   wrappedRef.current = wrapped;
   const roleRef = useRef(null);
   roleRef.current = role;
+  // Each lookup gets a number. Leaving the sign-in screen moves it on, so a late response is dropped.
+  const lookupRef = useRef(0);
+  const cancelLookup = useCallback(() => {
+    lookupRef.current += 1;
+    setLoading(false);
+  }, []);
 
   // --- views and the back button: every view has a hash; Back walks them one at a time ---
   const go = useCallback((next) => {
@@ -65,6 +71,7 @@ export default function App() {
   useEffect(() => {
     const onHash = () => {
       const h = window.location.hash.slice(1) || 'home';
+      if (h !== 'email') cancelLookup();
       if (!VIEWS.includes(h)) return setView('home');
       if (h === 'slideshow' && !wrappedRef.current) return setView(roleRef.current ? 'email' : 'home');
       if (h === 'email' && !roleRef.current) return setView('home');
@@ -76,9 +83,10 @@ export default function App() {
       window.removeEventListener('hashchange', onHash);
       window.removeEventListener('popstate', onHash);
     };
-  }, []);
+  }, [cancelLookup]);
 
   const restart = useCallback(() => {
+    cancelLookup();
     roleRef.current = null;
     setWrapped(null);
     setRole(null);
@@ -86,7 +94,7 @@ export default function App() {
     setFormError('');
     setSavedQuiz(null);
     go('home');
-  }, [go]);
+  }, [go, cancelLookup]);
 
   const startSlideshow = useCallback((payload, seasonPreview = null) => {
     const mapped = payload.role === 'judge' ? mapJudgeToWrapped(payload) : mapDebaterToWrapped(payload);
@@ -143,17 +151,25 @@ export default function App() {
   }, [startSlideshow, go]);
 
   const submitEmail = async () => {
+    const lookup = ++lookupRef.current;
     setLoading(true);
     setFormError('');
     try {
       const payload = await fetchWrapped(role, email.trim());
+      if (lookup !== lookupRef.current) return;
       if (payload.role === 'debater' && !payload.eligibility.eligible) {
         setProblem({ reason: 'not-enough-rounds', rounds: payload.eligibility.rounds });
         go('not-eligible');
         return;
       }
+      if (payload.role === 'judge' && !payload.stats.total_judged) {
+        setProblem({ reason: 'no-rounds' });
+        go('not-eligible');
+        return;
+      }
       startSlideshow(payload);
     } catch (err) {
+      if (lookup !== lookupRef.current) return;
       if (err instanceof NotFoundError) {
         setProblem({ reason: 'not-found' });
         go('not-eligible');
@@ -163,28 +179,18 @@ export default function App() {
         go('error');
       }
     } finally {
-      setLoading(false);
+      if (lookup === lookupRef.current) setLoading(false);
     }
   };
 
-  // Temporary preview entry while the email lookup screen is shelved.
-  const chooseRole = async (r) => {
+  const chooseRole = (r) => {
+    cancelLookup();
     document.documentElement.dataset.theme = previewParams.get('theme') || 'paprika';
     roleRef.current = r;
     setRole(r);
     setFormError('');
     setStartAt(0);
-    try {
-      const sample = r === 'judge'
-        ? await import('./dev/sample-judge.json')
-        : await import('./dev/sample-debater.json');
-      if (roleRef.current !== r) return;
-      startSlideshow(structuredClone(sample.default));
-    } catch (error) {
-      console.error(error);
-      setProblem({ rateLimited: false });
-      go('error');
-    }
+    go('email');
   };
 
   const startQuiz = () => go('quiz');

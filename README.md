@@ -1,16 +1,42 @@
-# React + Vite
+# DC Wrapped 2026
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A season recap for debaters and judges. People enter the email they registered with, and the site
+builds their slides from [debate-tracker-v2](https://github.com/DDH13/debate-tracker-v2).
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+To look people up, point the site at an API in `.env.local`:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```
+VITE_API_DOMAIN=http://localhost:8000
+```
 
-## Expanding the ESLint configuration
+A local tracker (`make dev` in debate-tracker-v2) accepts requests from any origin.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Environment
+
+| Variable | What it does |
+|---|---|
+| `VITE_API_DOMAIN` | The tracker's origin, without a trailing slash. `vercel.json` sets it for deployed builds. |
+| `VITE_QUIZ_API_DOMAIN` | The 2025 API, which saves quiz results. Without it, results stay on the device. |
+| `VITE_DEMO` | `1` turns on the sample data links below. Always on in `npm run dev` and Vercel previews, off in production. |
+
+These are read at build time and are visible in the browser, so don't put secrets in them.
+
+## Sample data
+
+- `?demo=debater` or `?demo=judge` opens a sample story. Add `&slide=5` to start on a slide.
+- `?screen=not-found`, `not-enough-rounds`, `error` or `email` opens that screen.
+
+## Deploying
+
+The browser calls the tracker directly, so the tracker's `CORS_ORIGINS` must list this site's
+origin. If it doesn't, every lookup ends on the "Something went wrong" screen. Preview deployments
+have their own origins, so use the sample data there.
+
+The tracker limits lookups per IP address (30 in 10 minutes by default).

@@ -95,7 +95,7 @@ export function SignIn({ role, email, setEmail, onSubmit, loading, error, onBack
   );
 }
 
-/** reason: 'not-found' | 'not-enough-rounds' */
+/** reason: 'not-found' | 'not-enough-rounds' (debaters) | 'no-rounds' (judges) */
 export function NotEligible({ reason, rounds = 0, email, role, onRetry, onHome }) {
   const notFound = reason === 'not-found';
   return (
@@ -103,12 +103,16 @@ export function NotEligible({ reason, rounds = 0, email, role, onRetry, onHome }
       <BackLink onClick={onHome} />
       <div style={{ marginTop: 'clamp(24px, 6vh, 56px)' }}><PixelLogo size={56} /></div>
       <h1 className="headline" style={{ marginTop: 24, fontSize: 48, lineHeight: 0.95 }}>
-        {notFound ? <>No match<br />found.</> : <>Almost<br />there.</>}
+        {notFound ? <>No match<br />found.</> : reason === 'no-rounds' ? <>No rounds<br />found.</> : <>Almost<br />there.</>}
       </h1>
       {notFound ? (
         <p className="body" style={{ marginTop: 16, fontSize: 17 }}>
           We couldn’t find a {role === 'judge' ? 'judge' : 'debater'} registered as <b style={{ color: 'var(--white)', overflowWrap: 'anywhere' }}>{email}</b> this season.
           Check for typos, or try the email you used on your tournament registrations.
+        </p>
+      ) : reason === 'no-rounds' ? (
+        <p className="body" style={{ marginTop: 16, fontSize: 17 }}>
+          You’re registered as a judge, but we don’t have any rounds you judged this season.
         </p>
       ) : (
         <>

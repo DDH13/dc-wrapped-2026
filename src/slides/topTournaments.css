@@ -4,7 +4,7 @@
 .scoreboard-labels, .tournament-high-scores li {
   display:grid; grid-template-columns:34px minmax(0,1fr) 70px; align-items:center; gap:10px; padding-inline:18px 8px;
 }
-.scoreboard-labels { color:var(--dim); font:500 13px/1 var(--font-display); padding-bottom:12px; border-bottom:2px solid #75668f; }
+.scoreboard-labels { color:var(--dim); font:500 13px/1 var(--font-body); padding-bottom:12px; border-bottom:2px solid #75668f; }
 .scoreboard-labels span:last-child { text-align:right; }
 .tournament-high-scores { list-style:none; margin:0; padding:0; }
 .tournament-high-scores li { min-height:96px; padding-block:16px; border-bottom:1px dashed #75668f; }

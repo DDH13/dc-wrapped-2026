@@ -15,7 +15,7 @@
   --edge: #3a3a3f;
   --grid: #1a1a1d;
 
-  --font-display: 'Pixelify Sans', ui-monospace, monospace;
+  --font-display: 'Pixel Figures', 'Pixelify Sans', ui-monospace, monospace;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --pad-x: 24px;
@@ -40,7 +40,11 @@
 
 .px { font-family: var(--font-display); font-weight: 700; }
 /* Pixelify Sans draws "fi" as a ligature that reads like an A ("SemiAnal"). */
-html { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0, 'calt' 0, 'dlig' 0; }
+/* On every element, because each `font:` shorthand turns ligatures back on. */
+*, *::before, *::after {
+  font-variant-ligatures: none !important;
+  font-feature-settings: 'liga' 0, 'clig' 0, 'calt' 0, 'dlig' 0 !important;
+}
 .px-500 { font-family: var(--font-display); font-weight: 500; }
 .red { color: var(--red); }
 .red-ink { color: var(--red-ink); }

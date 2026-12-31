@@ -15,8 +15,8 @@
   border-color: var(--line);
   padding-block: 14px 18px;
 }
-.slide-meta { font: 700 16px var(--font-display); color: var(--muted); }
-.slide-meta .count { color: var(--white); }
+.slide-meta { font: 700 clamp(16px, 4.6vw, 18px) var(--font-display); color: var(--muted); }
+.slide-meta .count { color: var(--white); white-space: nowrap; }
 .progress button::before { height: 5px; }
 .progress .current::after { height: 5px; background: #fe546f; }
 .slide-area { overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }
@@ -525,7 +525,7 @@
 .score-chart svg { display:block; overflow:visible; }
 @media (pointer: coarse) {
   .stage:has(.arcade-debater-card, .arcade-closing) .kbd-hint { font-size: 0; }
-  .stage:has(.arcade-debater-card, .arcade-closing) .kbd-hint::after { content: 'Swipe to move'; font: 500 14px var(--font-display); }
+  .stage:has(.arcade-debater-card, .arcade-closing) .kbd-hint::after { content: 'Swipe to move'; font: 500 14px var(--font-body); }
 }
 .score-readout { height:26px; position:relative; }
 .score-readout > span { position:absolute; transform:translateX(-50%); white-space:nowrap; color:var(--white); font-size:14px; }
@@ -748,14 +748,14 @@
 .card-identity .portrait .student { width:76%; }
 .card-identity .card-name { font-size:clamp(24px,7vw,30px); line-height:1.05; }
 .card-identity .card-sub { font:400 14px/1.35 var(--font-body); overflow-wrap:anywhere; }
-.card-identity .card-tag { font:700 15px/1.2 var(--font-display); max-width:100%; padding:5px 8px; }
+.card-identity .card-tag { font:700 15px/1.2 var(--font-body); max-width:100%; padding:5px 8px; }
 .arcade-debater-card .card .stat-rows { display:grid; grid-template-columns:1fr 1fr; gap:0 16px; margin-top:16px !important; border-top:2px dashed #624860; }
 .arcade-debater-card .card .stat-row { display:flex; flex-direction:column; align-items:start; justify-content:start; gap:3px; padding:12px 0; border-bottom:1px dashed #624860; }
 .arcade-debater-card .card .stat-row .k { font:500 13px/1.25 var(--font-body); }
 .arcade-debater-card .card .stat-row .v { font:400 32px/1 'Jersey 15',monospace; overflow-wrap:anywhere; }
 .arcade-debater-card .card-cats { display:flex; flex-direction:column; gap:12px; padding:16px 0 6px; }
 .card-skill { display:grid; grid-template-columns:1fr auto; align-items:center; gap:5px; }
-.card-skill .c-lab { font:700 17px/1.2 var(--font-display); color:var(--skill); }
+.card-skill .c-lab { font:700 17px/1.2 var(--font-body); color:var(--skill); }
 .card-skill .c-num { font:400 23px/1 'Jersey 15',monospace; }
 .card-skill .c-num span { font:400 12px var(--font-body); }
 .card-skill .c-bar { grid-column:1/-1; height:10px; margin:0; }
@@ -780,11 +780,11 @@
   .card-skill .c-lab { font-size:15px; }
   .card-skill .c-num { font-size:19px; }
   .card-skill .c-bar { height:7px; }
-  .arcade-debater-card .card-foot { padding:5px 8px; font-size:10px; }
+  .arcade-debater-card .card-foot { padding:5px 8px; font-size:11px; }
   .arcade-debater-card .s-foot { padding-top:4px; }
   .arcade-debater-card .card .stat-row .k { font-size:11px; letter-spacing:-.25px; }
   .arcade-debater-card .card .stat-row { padding-block:4px; }
-  .arcade-debater-card .card-foot { gap:4px; font-size:9px; }
+  .arcade-debater-card .card-foot { gap:4px; font-size:11px; }
   .arcade-debater-card .card-head svg { width:22px; height:22px; }
   .arcade-debater-card .card-links .link-btn { font-size:12px; }
 }
@@ -833,7 +833,7 @@
 .ballot header, .ballot-strips div, .impression, .arcade-win-rate .stat-row .k,
 .arcade-furthest .s .stat-row :is(.k,.v), .arcade-furthest .stairs .lab,
 .match-head, .match-row h3, .seat-story .speaker-podium span, .league-stamp > span:not(.pin) {
-  font: 500 16px/1.2 var(--font-display);
+  font: 500 16px/1.2 var(--font-body);
 }
 .arcade-welcome .s > .body:not(.s-foot) { font-size: 19px; }
 .arcade-welcome .split .small { color: var(--muted); }
@@ -888,14 +888,14 @@
 .arcade-furthest .s .stat-row .v { font-weight: 700; }
 .arcade-rank .s .stat-row .v, .arcade-progress .s .stat-row .v { font-size: 28px; }
 .score-readout small { display: block; color: var(--dim); text-align: center; font-size: 13px; }
-.score-readout span { font: 500 16px var(--font-display); }
+.score-readout span { font: 500 16px var(--font-body); }
 .score-readout b { color: var(--gold); font: 400 20px var(--marks); }
 .arcade-scoresheet .s .cat-row .score { font-size: 30px; }
 .arcade-scoresheet .s .cat-row .score small, .card-skill .c-num span { font: 400 19px/1 var(--marks); }
 .arcade-scoresheet .s .cat-row .note { color: var(--muted); }
 .arcade-edge .edge-percentile { font-size: clamp(36px, 11vw, 50px); }
 .arcade-edge .edge-percentile > span { min-width: 0; }
-.arcade-edge .edge-reveal .t-lab:first-child { font: 500 17px var(--font-display); }
+.arcade-edge .edge-reveal .t-lab:first-child { font: 500 17px var(--font-body); }
 .match-row[data-skill="content"] { --category: var(--content); }
 .match-row[data-skill="style"] { --category: var(--style); }
 .match-row[data-skill="strategy"] { --category: var(--strategy); }
@@ -919,12 +919,12 @@
 .league-stamp:nth-child(odd) { rotate: -1.5deg; }
 .league-stamp:nth-child(even) { rotate: 1.5deg; }
 .league-stamp .medal { width: 33px; }
-.arcade-debater-card .card .stat-row .k { font: 500 15px/1.2 var(--font-display); letter-spacing: normal; }
+.arcade-debater-card .card .stat-row .k { font: 500 15px/1.2 var(--font-body); letter-spacing: normal; }
 .arcade-debater-card .card-foot { font-size: 12px; }
 :is(.arcade-debater-card,.arcade-closing) :is(.cta,.ghost,.link-btn) {
   font: 700 19px/1.1 var(--font-display);
 }
-:is(.arcade-debater-card,.arcade-closing) .link-btn { text-decoration: none; font-size: 16px; }
+:is(.arcade-debater-card,.arcade-closing) .link-btn { text-decoration: none; font: 600 15px/1.1 var(--font-body); }
 :is(.arcade-debater-card,.arcade-closing) .link-btn::before { content: '▸ '; color: var(--gold); }
 .arcade-closing .s-foot :is(.cta,.ghost) { min-height: 48px; }
 .arcade-closing .s-foot :is(.cta,.ghost) span { font-size: 22px; }
@@ -942,7 +942,7 @@
   .arcade-league .s .s-foot { margin: 7px 0 0; padding: 0; }
   .league-stamp > span:not(.pin) { font-size: 14px; }
   .arcade-debater-card .card .stat-row .k { font-size: 13px; }
-  .arcade-debater-card .card-foot { font-size: 10px; }
+  .arcade-debater-card .card-foot { font-size:11px; }
   .arcade-debater-card .card-skill .c-num span { font-size: 16px; }
   .arcade-debater-card .card-links .link-btn { font-size: 15px; }
   .arcade-debater-card .s-foot { gap: 9px !important; }
@@ -953,7 +953,7 @@
   .arcade-rounds .legend { font-size: 13px; gap: 5px; }
   .arcade-rounds .legend .sw { width: 9px; height: 9px; }
   .arcade-scoresheet .s .headline { font-size: 28px !important; }
-  .arcade-debater-card .card-foot { gap: 3px; padding-inline: 5px; font-size: 9px; }
+  .arcade-debater-card .card-foot { gap: 3px; padding-inline: 5px; font-size:11px; }
   .arcade-wins .matchup { margin-top: 14px; }
   .arcade-wins .match-row { margin-top: 12px; }
   .arcade-wins .s .match-row .mark-gap { font-size: 23px; }
@@ -963,7 +963,7 @@
 /* Timelines for the slide elements that meet the travelling fragments. */
 .flying-rounds { text-align: center; border: 2px solid #75668f; background: #3a3264; display: grid; align-content: center; }
 .flying-rounds .px { color: var(--gold); font: 400 40px/1 var(--marks); }
-.flying-rounds .small { font: 500 16px/1.2 var(--font-display); color: var(--muted); }
+.flying-rounds .small { font: 500 16px/1.2 var(--font-body); color: var(--muted); }
 .grid-paper { overflow: hidden; }
 .line-transfer .theme-banner { position: absolute; }
 .stacked-result { overflow: hidden; }
@@ -1038,28 +1038,28 @@
 .pixel-melt-outgoing { position:absolute; inset:0; background:var(--melt-backdrop,#352a55); }
 .pixel-melt-outgoing .s, .pixel-melt-outgoing .s * { animation:none !important; }
 
-/* Supporting story text shares the pixel typography used by the illustrations. */
+/* Pixelify is for headings, buttons and labels of 18px and up. Anything smaller, and every
+   sentence, is Inter with Jersey digits: Pixelify's 5, 2 and C read as S, 8 and O. */
 .slide-area {
-  --font-body: 'Pixelify Sans', ui-monospace, monospace;
-  font-family: var(--font-display);
+  --font-body: 'Jersey Digits', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--font-body);
   font-weight: 500;
 }
-.slide-area .s .body { font-family:var(--font-display); font-size:18px; line-height:1.4; font-weight:500; }
+.slide-area .s .body { font-family:var(--font-body); font-size:17px; line-height:1.4; font-weight:500; }
 .slide-area .s :is(.small,.legend,.note,.stat-row .k,.t-lab,.stairs .lab) {
-  font-family:var(--font-display);
-  font-size:15px;
+  font-family:var(--font-body);
+  font-size:14px;
   font-weight:500;
   line-height:1.4;
 }
 .slide-area .s .card :is(.card-sub,.card-foot,.c-lab) {
-  font-family:var(--font-display);
+  font-family:var(--font-body);
   font-weight:500;
 }
 /* Longer explanations retain the prose face and comfortable line spacing. */
 .slide-area .s > p.small.s-foot,
 .slide-area.arcade-minutes .s > p.small,
 .slide-area.arcade-theme .s > .small {
-  font-family:'Inter',system-ui,sans-serif;
   font-size:13px;
   font-weight:400;
   line-height:1.5;
@@ -1245,23 +1245,23 @@
 .arcade-debater-card .portrait img { display:block; width:100%; height:100%; object-fit:cover; image-rendering:pixelated; }
 .arcade-debater-card .card-identity .card-name { font-size:22px; line-height:1.05; }
 .arcade-debater-card .card-identity .card-sub { font-size:13px; line-height:1.2; margin-top:5px; }
-.card-role { display:flex; align-items:center; flex-wrap:wrap; gap:5px 10px; margin-top:8px; font:500 13px/1.2 var(--font-display); color:var(--muted); }
+.card-role { display:flex; align-items:center; flex-wrap:wrap; gap:5px 10px; margin-top:8px; font:500 13px/1.2 var(--font-body); color:var(--muted); }
 .card-edge { display:inline-flex; align-items:center; color:var(--skill); gap:5px; }
 .card-edge .skill-icon { width:14px; height:14px; margin:0; background:currentColor; }
 .arcade-debater-card .card .stat-rows { display:flex; flex-direction:column; gap:0; margin-top:14px !important; }
 .arcade-debater-card .card .stat-row { flex-direction:row; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; }
-.arcade-debater-card .card .stat-row .k { max-width:48%; font:500 14px/1.15 var(--font-display); }
+.arcade-debater-card .card .stat-row .k { max-width:48%; font:500 14px/1.15 var(--font-body); }
 .arcade-debater-card .card .stat-row .v { font:400 26px/1 'Jersey 15',monospace; text-align:right; white-space:normal; }
 .arcade-debater-card .card-cats { padding-top:12px; gap:7px; }
 .arcade-debater-card .card-skill .c-lab { font-size:14px; }
 .arcade-debater-card .card-skill .c-num { font-size:20px; }
 .arcade-debater-card .card-skill .c-bar { height:7px; }
-.arcade-debater-card .card-foot { padding:8px; font-size:10px; gap:4px; flex-wrap:wrap; }
+.arcade-debater-card .card-foot { padding:8px; font-size:11px; gap:4px; flex-wrap:wrap; }
 .arcade-debater-card .card-foot span:first-child { flex-basis:100%; }
-.card-customize { margin-top:10px; font:500 16px/1.3 var(--font-display); }
+.card-customize { margin-top:10px; font:500 16px/1.3 var(--font-body); }
 .card-customize summary { cursor:pointer; padding:8px 0; color:var(--gold); }
 .card-customize label { display:grid; gap:4px; margin:8px 0; color:var(--muted); }
-.card-customize select { width:100%; padding:9px 6px; background:#3a3264; border:2px solid #75668f; color:var(--white); font:500 15px var(--font-display); }
+.card-customize select { width:100%; padding:9px 6px; background:#3a3264; border:2px solid #75668f; color:var(--white); font:500 15px var(--font-body); }
 .card-customize select:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
 .arcade-debater-card .s-foot { margin-top:10px; padding-top:0; }
 @media(max-width:360px) {
@@ -1315,7 +1315,7 @@
   margin:6px auto 0;
 }
 .arcade-debater-card .card-theme { margin-top:9px; gap:3px 7px; }
-.arcade-debater-card .card-theme small { font-size:10px; }
+.arcade-debater-card .card-theme small { font-size:12px; }
 .arcade-debater-card .card .stat-rows { margin-top:10px !important; padding-top:10px; gap:9px 10px; }
 .arcade-debater-card .card-body { padding-bottom:5px; }
 @media(max-width:360px) {
@@ -1339,10 +1339,10 @@
 .card-bottom .radar-value { font-size:29px; }
 .card-bottom .radar-scale { font-size:18px; }
 .card-tournament-panel { min-width:0; }
-.card-tournament-panel h3 { margin:0 0 7px; color:var(--muted); font:500 13px/1.2 var(--font-display); }
+.card-tournament-panel h3 { margin:0 0 7px; color:var(--muted); font:500 13px/1.2 var(--font-body); }
 .card-tournament-panel ol { list-style:none; margin:0; padding:0; }
 .card-tournament-panel li { display:flex; align-items:baseline; justify-content:space-between; gap:6px; padding:5px 0; border-top:1px solid #514268; }
-.card-tournament-panel li span { min-width:0; overflow-wrap:anywhere; font:500 14px/1.1 var(--font-display); }
+.card-tournament-panel li span { min-width:0; overflow-wrap:anywhere; font:500 14px/1.1 var(--font-body); }
 .card-tournament-panel li strong { flex:none; font:23px/1 'Jersey 15',monospace; color:var(--white); }
 .card-tournament-panel li:first-child strong { color:var(--gold); }
 
@@ -1350,7 +1350,7 @@
 .slide-area .inline-number {
   font-family:'Jersey 15',monospace;
   font-weight:400;
-  font-size:1.18em;
+  font-size:1.3em;
   line-height:inherit;
   white-space:nowrap;
 }
@@ -1422,7 +1422,7 @@
 .ballot-story .ballot-rate { padding:20px 0 0; gap:5px; }
 .ballot-story .prelim-total { margin-top:3px; font-size:14px; color:#76647d; }
 .ballot-story .ink-area { border:0; display:flex; justify-content:flex-end; margin:24px 8% 27px; min-height:32px; }
-.ballot-story .impression { font-family:var(--font-display); font-size:16px; padding:4px 7px; gap:4px; border-width:4px; }
+.ballot-story .impression { font-family:var(--font-body); font-weight:700; font-size:15px; padding:4px 7px; gap:4px; border-width:4px; }
 .ballot-story .impression svg { width:12px; }
 .ballot-story .rubber-stamp { width:104px; height:25px; right:0; }
 .ballot-story .ballot header { font-size:16px; padding:13px 0 9px; font-weight:500; }
@@ -1467,7 +1467,7 @@
 .ballot-story .ballot-seep i:nth-child(5) { --ink-x:0px; --ink-y:25px; top:-12px; transform-origin:center bottom; }
 
 /* One illuminated pixel per side win. */
-.ballot-story .ballot-strips b small { font:500 14px var(--font-display); }
+.ballot-story .ballot-strips b small { font:500 14px var(--font-body); }
 .ballot-story .side-win-pixels { display:flex; flex-wrap:wrap; justify-content:center; gap:3px; max-width:132px; margin:9px auto 0; }
 .ballot-story .side-win-pixels i { display:block; width:9px; height:9px; background:var(--white); box-shadow:inset 0 -2px #bda8cf; }
 .ballot-story .stronger ~ .side-win-pixels i { background:var(--gold); box-shadow:inset 0 -2px #bf8b50; }
@@ -1482,7 +1482,7 @@
 /* Keep the export signature on a single line. */
 .slide-area.arcade-debater-card .card .card-foot {
  flex-wrap:nowrap; align-items:center; gap:6px;
- font-size:clamp(8px,2.2vw,9px); line-height:1.2;
+ font-size:11px; line-height:1.2;
 }
 .slide-area.arcade-debater-card .card .card-foot span { white-space:nowrap; flex:0 0 auto; }
 

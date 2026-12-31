@@ -9,12 +9,12 @@
 .partner-you .partner-portrait { border-color:#65ced1; }
 .partner-them .partner-portrait { border-color:#fe7d93; }
 .partner-portrait svg { display:block; width:100%; height:100%; image-rendering:pixelated; }
-.partner-role { display:block; margin:10px 0 4px; font:500 12px var(--font-display); color:var(--muted); }
+.partner-role { display:block; margin:10px 0 4px; font:500 12px var(--font-body); color:var(--muted); }
 .partner-person h3 { font:500 clamp(16px,4.6vw,20px)/1.2 var(--font-display); color:var(--white); margin:0; overflow-wrap:anywhere; }
 .partner-thread { position:absolute; width:100%; left:0; bottom:0; overflow:visible; }
 .partner-payoff strong { display:block; color:var(--gold); font:88px/.85 'Jersey 15',monospace; }
 .partner-payoff p { margin:9px 0 0; font:500 20px/1.2 var(--font-display); }
-.partner-payoff > span { display:block; margin-top:12px; color:var(--dim); font:500 14px var(--font-display); }
+.partner-payoff > span { display:block; margin-top:12px; color:var(--dim); font:500 14px var(--font-body); }
 .thread-shadow { opacity:.55; }
 .partner-story:has(.partner-pair:nth-child(2)) .partner-portrait { width:64px; height:64px; }
 .partner-story:has(.partner-pair:nth-child(2)) .partner-pair { padding-bottom:65px; }
@@ -25,7 +25,7 @@
  .partner-them { padding-top:24px; }
  .partner-pair { padding-bottom:62px; gap:18px; }
  .partner-payoff strong { font-size:62px; }
- .partner-person h3 { font-size:16px; }
+ .partner-person h3 { font-family:var(--font-body); font-size:16px; }
  .partner-payoff > span { margin-top:7px; }
 }
 @media(prefers-reduced-motion:no-preference) {
@@ -53,7 +53,7 @@
  .partner-heading .headline { font-size:30px; }
  .partner-portrait { width:60px; height:60px; }
  .partner-them { padding-top:24px; }
- .partner-person h3 { font-size:15px; }
+ .partner-person h3 { font-family:var(--font-body); font-size:15px; }
  .partner-role { margin-top:7px; font-size:11px; }
  .partner-pair { padding-bottom:64px; gap:18px; }
  .partner-payoff strong { font-size:58px; }
@@ -64,7 +64,7 @@
  .partner-heading .headline { font-size:26px; }
  .partner-portrait { width:48px; height:48px; }
  .partner-pair { padding-bottom:52px; }
- .partner-person h3 { font-size:13px; }
+ .partner-person h3 { font-family:var(--font-body); font-size:13px; }
  .partner-role { margin:5px 0 2px; }
  .partner-payoff strong { font-size:46px; }
 }

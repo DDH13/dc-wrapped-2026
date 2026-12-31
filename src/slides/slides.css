@@ -120,7 +120,7 @@
 }
 .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .card-export, .card-export *, .card-export::before, .card-export::after { animation:none !important; }
-.card-export .stat-row[data-field="average"] .card-stat-copy { flex-wrap:nowrap; }
+.card-export .card-stat-copy { flex-wrap:nowrap; }
 .card-links { display: flex; justify-content: space-between; }
 
 @media (max-height: 700px) {

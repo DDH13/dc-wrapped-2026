@@ -4,3 +4,9 @@
 @font-face { font-family:"Inter"; font-style:normal; font-weight:500; font-display:swap; src:url(/fonts/inter-latin-500-normal.woff2) format("woff2"); }
 @font-face { font-family:"Inter"; font-style:normal; font-weight:600; font-display:swap; src:url(/fonts/inter-latin-600-normal.woff2) format("woff2"); }
 @font-face { font-family:"Inter"; font-style:normal; font-weight:700; font-display:swap; src:url(/fonts/inter-latin-700-normal.woff2) format("woff2"); }
+
+/* Jersey 15 characters that stand in for the ones Pixelify Sans draws ambiguously. Listed before
+   the main font in --font-display (digits, % and C) and in the slides' --font-body (digits only).
+   The 400 700 range stops browsers from faking a bold. */
+@font-face { font-family:"Pixel Figures"; font-style:normal; font-weight:400 700; font-display:swap; size-adjust:118%; src:url(/fonts/jersey-15-latin.woff2) format("woff2"); unicode-range:U+25,U+30-39,U+43; }
+@font-face { font-family:"Jersey Digits"; font-style:normal; font-weight:400 700; font-display:swap; size-adjust:130%; src:url(/fonts/jersey-15-latin.woff2) format("woff2"); unicode-range:U+25,U+30-39; }

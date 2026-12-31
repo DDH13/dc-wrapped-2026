@@ -196,7 +196,7 @@ export function StepChart({ onInspect, points, min, max, height = 200, label, fo
                 stroke="var(--black)" strokeWidth="4" paintOrder="stroke" style={{ font: "400 18px 'Jersey 15', monospace" }}>
                 {format(p.value)}
               </text>}
-              {labels.has(i) && <text className="tournament-label" x={x(i)} y={H - 12} textAnchor={anchor} fill="var(--dim)" style={{ font: '500 14px var(--font-display)' }}>
+              {labels.has(i) && <text className="tournament-label" x={x(i)} y={H - 12} textAnchor={anchor} fill="var(--dim)" style={{ font: '500 13px var(--font-body)' }}>
                 {p.label.length > 7 ? p.label.slice(0, 6) + '…' : p.label}
               </text>}
             </g>

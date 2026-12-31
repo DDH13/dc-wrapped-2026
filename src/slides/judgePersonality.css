@@ -20,7 +20,7 @@
 .judging-scale {width:100%;max-width:280px;height:150px;align-self:center;margin-top:12px}
 .judging-beam {transform-origin:140px 48px;transform:rotate(var(--scale-tilt))}
 .judging-sentiment-value {font-family:'Jersey 15',sans-serif;font-size:82px;line-height:1;color:#B53324}
-.judging-personality {font-size:23px;margin-top:8px}
+.judging-personality {font-family:var(--font-display);font-weight:700;font-size:23px;margin-top:8px}
 @media(max-height:650px){.judging-story .headline{font-size:36px}.judging-base{margin-top:12px;font-size:12px}.judging-ballot{height:90px;width:165px}.judging-mark>span{font-size:76px}.judging-count{margin-top:14px;font-size:18px}.judging-reference{font-size:13px}.judging-scale{height:115px;margin-top:4px}.judging-sentiment-value{font-size:70px}.judging-personality{font-size:21px}}
 @media(max-height:650px) {
  .judging-magnitude .judging-count {margin-top:8px;font-size:17px}

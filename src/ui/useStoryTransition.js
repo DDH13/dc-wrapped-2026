@@ -10,11 +10,11 @@ import { handoffs, movePiece } from './slideHandoffs';
 
 function effectFor(from, to) {
   const pair = [from, to];
-  if (pair.includes('closing') || pair.includes('welcome') || pair.includes('judge-welcome')) return 'travel';
-  if (pair.includes('debater-card') || pair.includes('judge-card')) return 'tiles';
-  if (pair.includes('edge') || pair.includes('judge-decides')) return 'iris';
+  if (pair.includes('closing') || pair.includes('welcome') || pair.some(type => type.startsWith('judge-'))) return 'travel';
+  if (pair.includes('debater-card')) return 'tiles';
+  if (pair.includes('edge')) return 'iris';
   if (pair.includes('furthest') && pair.includes('rank')) return 'travel';
-  if (pair.includes('scoresheet') || pair.includes('judge-categories') || pair.includes('league')) return 'dither';
+  if (pair.includes('scoresheet') || pair.includes('league')) return 'dither';
   return 'shutter';
 }
 
@@ -325,6 +325,12 @@ export function useStoryTransition(slides, startAt, setIndex, story, manuallyPau
       .map(el => {
         const node = el.cloneNode(true);
         const rect = el.getBoundingClientRect();
+        if (el.matches('.seat, .stack i')) {
+          const piece = document.createElement('span');
+          piece.className = 'judge-flyer';
+          piece.style.background = el.dataset.ink ?? '#FBF0DF';
+          return { node: piece, rect };
+        }
         if (el.matches('.skill-icon')) {
           node.style.backgroundColor = getComputedStyle(el).backgroundColor;
         } else if (el.matches('.evolved-skill')) {

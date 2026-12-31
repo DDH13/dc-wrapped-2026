@@ -2,6 +2,7 @@ import { SkillRadar } from '../ui/SkillRadar';
 import { useRef, useState } from 'react';
 import { HASHTAG, ORG_NAME, SEASON } from '../constants';
 import { Student, PixelScene } from '../ui/Arcade';
+import { NumberText } from '../ui/NumberText';
 import { PixelLogo } from '../ui/Pixel';
 import { FINISH_LABEL, fmt1, ordinal } from '../utils/format';
 import { shareCard } from '../utils/shareCard';
@@ -32,7 +33,6 @@ function CardShell({ cardRef, role, children }) {
         <span className="px">DC Wrapped {SEASON}</span>
         <PixelLogo size={30} circle="var(--white)" slash="var(--red)" />
       </div>
-      {role === "Adjudicator" && <div className="portrait"><Student/></div>}
       {children}
       <div className="card-foot"><span>{ORG_NAME} · {role}</span><span>{HASHTAG}</span></div>
     </div>
@@ -136,31 +136,31 @@ export function DebaterCardSlide({ slide, actions }) {
 
 export function JudgeCardSlide({ slide, actions }) {
   const c = slide.data;
-  const share = useShare(`dc-wrapped-${SEASON}-${c.firstName.toLowerCase()}-judge.png`, `${c.firstName}'s DC Wrapped ${SEASON}`, actions.toast);
-  const harshPct = c.sentiment ? Math.round((100 * c.sentiment.harsh) / c.sentiment.total) : null;
-  const rows = [
-    ['Rounds judged', c.rounds],
-    c.chaired ? ['Rounds chaired', c.chaired] : null,
-    c.activityRank ? ['Activity rank', `${ordinal(c.activityRank)} of ${c.judges}`, true] : null,
-    c.average != null ? ['Average speaker score given', fmt1(c.average)] : null,
-    harshPct != null ? ['Harsh calls', `${harshPct}%`] : null,
-    c.decider ? ['Your ballots turn on', c.decider.label] : null,
+  const { ref, busy, run } = useShare(`dc-wrapped-${SEASON}-${c.firstName.toLowerCase()}-judge.png`, `${c.firstName}'s DC Wrapped ${SEASON}`, actions.toast);
+  const facts = [
+    [c.rounds, c.rounds === 1 ? 'round judged' : 'rounds judged'],
+    c.listening && [c.listening, 'of listening'],
+    c.rank ? [ordinal(c.rank), `most active of ${c.judges}`] : [c.tournaments, c.tournaments === 1 ? 'tournament' : 'tournaments'],
+    c.average != null && [fmt1(c.average), 'average mark given'],
   ].filter(Boolean);
   return (
-    <div className="s" style={{ paddingTop: 12 }}>
-      <CardShell cardRef={share.ref} role="Adjudicator">
-        <div className="card-body">
-          <p className="card-name">{c.name}</p>
-          <div className="card-sub">{c.tournaments} {c.tournaments === 1 ? 'tournament' : 'tournaments'} · 2026</div>
-          {c.percentile != null && <span className="card-tag">Top {Math.max(1, Math.round(100 - c.percentile))}% most active</span>}
-          <div className="stat-rows" style={{ marginTop: 8, marginBottom: 8 }}>
-            {rows.map(([k, v, hot]) => (
-              <div key={k} className="stat-row"><span className="k">{k}</span><span className="v" style={hot ? { color: 'var(--red)' } : undefined}>{v}</span></div>
-            ))}
-          </div>
+    <div className="s jw jw-card">
+      <div className="strap" aria-hidden="true" />
+      <div className="badge" ref={ref}>
+        <div className="badge-head"><i aria-hidden="true" /><span>DC Wrapped <b>{SEASON}</b></span><PixelLogo size={26} circle="#F5E2CE" slash="#B53324" /></div>
+        <div className="badge-id">
+          <div className="badge-face"><Student /></div>
+          <div><h2>{c.name}</h2><p>Adjudicator</p></div>
         </div>
-      </CardShell>
-      <Actions share={share} replayIndex={0} actions={actions} />
+        <dl>
+          {facts.map(([value, label]) => <div key={label}><dt><NumberText>{label}</NumberText></dt><dd>{value}</dd></div>)}
+        </dl>
+        <div className="badge-foot">
+          <div className="stamp"><span>{c.stamp}</span></div>
+          <span className="org">{HASHTAG}</span>
+        </div>
+      </div>
+      <Actions share={{ busy, run }} replayIndex={0} actions={actions} />
     </div>
   );
 }

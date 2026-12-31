@@ -1,5 +1,3 @@
-import { JudgeTendenciesSlide, JudgeMagnitudeSlide, JudgeSentimentSlide } from './JudgePersonalitySlides';
-import { JudgeActivityRanksSlide } from './JudgeActivityRanksSlide';
 import { TopTournamentsSlide } from './TopTournamentsSlide';
 import { RivalsSlide } from './RivalsSlide';
 import { PeopleTab } from './PeopleTab';
@@ -12,8 +10,8 @@ import {
   ThemeSlide, EdgeSlide, LeagueSlide, ScoresheetSlide, SeatSlide, WinsSlide,
 } from './insights';
 import {
-  JudgeActivitySlide, JudgeCategoriesSlide, JudgeDecidesSlide, JudgeFavouriteSlide,
-  JudgePanelSlide, JudgePositionsSlide, JudgeRoundsSlide, JudgeWelcomeSlide,
+  JudgeHoursSlide, JudgeLeaningSlide, JudgeMarkingSlide, JudgeRoundsSlide, JudgeScoresSlide,
+  JudgeTournamentsSlide, JudgeVotesSlide, JudgeWelcomeSlide,
 } from './judge';
 
 // Patterns follow slide types because the available statistics vary by debater.
@@ -38,16 +36,13 @@ export const SLIDES = {
   'debater-card': { Component: DebaterCardSlide, pattern: 'dither' },
   closing: { Component: ClosingSlide, pattern: 'dots' },
   'judge-welcome': { Component: JudgeWelcomeSlide, pattern: 'dots' },
-  'judge-rounds': { Component: JudgeRoundsSlide },
-  'judge-activity-ranks': { Component: JudgeActivityRanksSlide, pattern: 'scanlines' },
-  'judge-activity': { Component: JudgeActivitySlide },
-  'judge-favourite': { Component: JudgeFavouriteSlide },
-  'judge-positions': { Component: JudgePositionsSlide },
-  'judge-harshness': { Component: JudgeTendenciesSlide },
-  'judge-magnitude': { Component: JudgeMagnitudeSlide, pattern: 'dots' },
-  'judge-sentiment': { Component: JudgeSentimentSlide, pattern: 'scanlines' },
-  'judge-categories': { Component: JudgeCategoriesSlide },
-  'judge-decides': { Component: JudgeDecidesSlide, pattern: 'dots' },
-  'judge-panel': { Component: JudgePanelSlide },
-  'judge-card': { Component: JudgeCardSlide },
+  // Judge slides set a `ground`, the full-bleed backdrop in judge.css, on top of the plain dots.
+  'judge-rounds': { Component: JudgeRoundsSlide, pattern: 'dots', ground: 'hall' },
+  'judge-hours': { Component: JudgeHoursSlide, pattern: 'dots', ground: 'night' },
+  'judge-tournaments': { Component: JudgeTournamentsSlide, pattern: 'dots', ground: 'hall' },
+  'judge-scores': { Component: JudgeScoresSlide, pattern: 'dots', ground: 'paper' },
+  'judge-marking': { Component: JudgeMarkingSlide, pattern: 'dots', ground: 'paper' },
+  'judge-leaning': { Component: JudgeLeaningSlide, pattern: 'dots', ground: 'desk' },
+  'judge-votes': { Component: JudgeVotesSlide, pattern: 'dots', ground: 'hall' },
+  'judge-card': { Component: JudgeCardSlide, pattern: 'dots', ground: 'honey' },
 };

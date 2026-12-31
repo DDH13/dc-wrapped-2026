@@ -9,6 +9,9 @@ export const HASHTAG = '#DCWrapped2026';
 export const SUBSTANTIVE_MINUTES = 7;
 export const REPLY_MINUTES = 4;
 
+// Speeches a judge hears in one debate: six of 8 minutes and two replies of 4.
+export const JUDGE_ROUND_MINUTES = 56;
+
 export const CATEGORIES = [
   { key: 'content', label: 'Content', scale: 40, blurb: 'what you argue' },
   { key: 'style', label: 'Style', scale: 40, blurb: 'how you say it' },

@@ -12,6 +12,10 @@ export const handoffs = {
   'growth/league': ['.growth-row .arrow-tip', '.league-stamp .pin'],
   'league/debater-card': ['.league-stamp', '.card'],
   'debater-card/closing': ['.card', '.pixel-scene'],
+  // Every seat they filled becomes an hour on the dial.
+  'judge-rounds/judge-hours': ['.seat', '.tick:not(.lap)'],
+  // The top sheet of the leading pile becomes the marking sheet.
+  'judge-marking/judge-leaning': ['.stack[data-top] i:last-child', '.msheet'],
 };
 
 export function movePiece(pair, node, rect, target, i, targetCount) {
@@ -108,6 +112,19 @@ export function movePiece(pair, node, rect, target, i, targetCount) {
         y + target.height * 65 / 88 - rect.height / 2, .04) + ' rotate(-9deg)';
       return play([{ transform: 'none' }, { transform: door, opacity: 1, offset: .9 },
         { transform: door, opacity: 0 }], 600);
+    }
+    case 'judge-rounds/judge-hours':
+      return play([
+        { transform: 'none' },
+        { transform: end, background: '#E5A657', opacity: 1, offset: .92 },
+        { transform: end, background: '#E5A657', opacity: 0 },
+      ], 560, i * 14);
+    case 'judge-marking/judge-leaning': {
+      // Resize instead of scaling, so the thin sheet's outline stays thin.
+      const size = (r) => ({ width: `${r.width}px`, height: `${r.height}px` });
+      const landed = { transform: place(x, y), ...size(target) };
+      return play([{ transform: 'none', ...size(rect) }, { ...landed, opacity: 1, offset: .9 }, { ...landed, opacity: 0 }],
+        520, 0, 'cubic-bezier(.45,0,.2,1)');
     }
     default:
       return play([{ transform: 'none' }, { transform: end, opacity: 1, offset: .85 },

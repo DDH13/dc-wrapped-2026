@@ -3,8 +3,6 @@ import { NumberText } from '../ui/NumberText';
 import { CellGrid } from '../ui/Charts';
 import { RankNumber, RankTrack } from '../ui/RankNumber';
 import { ClassroomScene } from '../ui/ClassroomScene';
-import { RedPen } from '../ui/JudgeArt';
-import { JUDGE_ROUND_MINUTES } from '../constants';
 import { fmt1, plural, signed, topShare } from '../utils/format';
 
 export function JudgeWelcomeSlide({ slide }) {
@@ -80,7 +78,7 @@ function HourBlock({ x, y, size, fill, color }) {
 }
 
 export function JudgeHoursSlide({ slide }) {
-  const { rounds, minutes, text } = slide.data;
+  const { minutes, text } = slide.data;
   const dial = useRef(null);
   const [elapsed, setElapsed] = useState(null);
   const shown = elapsed ?? minutes;
@@ -129,9 +127,7 @@ export function JudgeHoursSlide({ slide }) {
           <span>{String(shownMinutes).padStart(2, '0')}<small>m</small></span>
         </strong>
       </div>
-      <p className="note">24h per ring{minutes > dialLimit && ' · First 72h shown'}</p>
       <h2 className="say in late">{line}</h2>
-      <p className="note"><NumberText>{plural(rounds, 'round')}</NumberText> at <NumberText>{JUDGE_ROUND_MINUTES}</NumberText> minutes of speeches each</p>
     </div>
   );
 }
@@ -238,10 +234,8 @@ export function JudgeLeaningSlide({ slide }) {
         ))}
         <div className="msheet-foot">
           <div className="stamp"><span>{stamp}</span></div>
-          <RedPen className="pen" />
         </div>
       </div>
-      <p className="note">Points above or below other judges for the same speakers, after accounting for your overall scoring level.</p>
     </div>
   );
 }
@@ -268,7 +262,6 @@ export function JudgeVotesSlide({ slide }) {
           </div>
         ))}
       </div>
-      <p className="note">One card for every ballot you cast</p>
     </div>
   );
 }

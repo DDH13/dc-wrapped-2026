@@ -359,7 +359,8 @@ function Slideshow({ wrapped, startAt = 0, onHome, onStartQuiz }) {
     setHolding(false);
   };
 
-  const actions = { onInspect: () => setPauseReason(reason => reason ?? 'inspect'), onStartQuiz, onHome, onJump: jump, toast: setToast, total: slides.length };
+  const cardIndex = slides.findIndex(item => item.type === 'debater-card' || item.type === 'judge-card');
+  const actions = { onInspect: () => setPauseReason(reason => reason ?? 'inspect'), onStartQuiz, onHome, onJump: jump, toast: setToast, total: slides.length, cardIndex };
   const Component = entry?.Component;
   const previousPattern = SLIDES[transition.from]?.pattern;
   const changePattern = wrapped.role === 'debater' && !transition.static &&

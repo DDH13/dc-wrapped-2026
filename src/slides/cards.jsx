@@ -1,8 +1,8 @@
 import { SkillRadar } from '../ui/SkillRadar';
 import { SkillIcon } from '../ui/SkillIcon';
+import { CardPortrait, PortraitPicker } from '../ui/CardPortrait';
 import { useEffect, useRef, useState } from 'react';
 import { HASHTAG, ORG_NAME, SEASON } from '../constants';
-import { Student } from '../ui/Arcade';
 import { ClassroomScene } from '../ui/ClassroomScene';
 import { NumberText } from '../ui/NumberText';
 import { PixelLogo } from '../ui/Pixel';
@@ -12,15 +12,17 @@ import { prepareCard, shareCard } from '../utils/shareCard';
 function useShare(filename, toast) {
   const ref = useRef(null);
   const [file, setFile] = useState(null);
-  const [preparing, setPreparing] = useState(true);
   const [busy, setBusy] = useState(false);
+  const preparing = file?.filename !== filename;
   // Prepare the PNG before the tap so the native share call keeps user activation.
   useEffect(() => {
     let active = true;
     prepareCard(ref.current, filename)
-      .then(image => { if (active) setFile(image); })
-      .catch(console.error)
-      .finally(() => { if (active) setPreparing(false); });
+      .then(image => { if (active) setFile({ filename, image }); })
+      .catch(error => {
+        console.error(error);
+        if (active) setFile({ filename, image: null });
+      });
     return () => { active = false; };
   }, [filename]);
 
@@ -28,7 +30,7 @@ function useShare(filename, toast) {
     if (!ref.current || busy || preparing) return;
     setBusy(true);
     try {
-      const image = file ?? await prepareCard(ref.current, filename);
+      const image = file?.image ?? await prepareCard(ref.current, filename);
       const msg = await shareCard(image, mode);
       if (msg) toast(msg);
     } catch (err) {
@@ -86,7 +88,8 @@ function CardStatIcon({ field }) {
 
 export function DebaterCardSlide({ slide, actions }) {
   const c = slide.data;
-  const share = useShare('dc-wrapped-' + SEASON + '-' + c.firstName.toLowerCase() + '.png', actions.toast);
+  const [portrait, setPortrait] = useState(0);
+  const share = useShare('dc-wrapped-' + SEASON + '-' + c.firstName.toLowerCase() + '-portrait-' + (portrait + 1) + '.png', actions.toast);
   const finishBadges = { champion: 'Champion', finalist: 'Finalist', semi: 'Semifinalist', quarter: 'Quarterfinalist', octo: 'Octofinalist', broke: 'Break qualifier' };
   const badge = finishBadges[c.furthest] ?? (c.breaks ? 'Break qualifier' : 'Circuit Debater');
   const selected = ['rounds', 'tournaments', 'average'];
@@ -103,7 +106,7 @@ export function DebaterCardSlide({ slide, actions }) {
       <CardShell cardRef={share.ref} role="Debater">
         <div className="card-body">
           <div className="card-identity">
-            <div className="portrait"><img src="/art/debater-portrait.png" alt="Illustrated student avatar"/></div>
+            <div className="portrait"><CardPortrait index={portrait}/></div>
             <div>
               <p className="card-name">{c.name}</p>
               {c.school && <div className="card-sub">{c.school}</div>}
@@ -144,6 +147,7 @@ export function DebaterCardSlide({ slide, actions }) {
           </div>}
         </div>
       </CardShell>
+      <PortraitPicker value={portrait} onChange={setPortrait}/>
       <Actions share={share} replayIndex={0} actions={actions}/>
     </div>
   );
@@ -153,7 +157,8 @@ const JUDGE_MARKING_BADGES = { harsh: 'The Red Pen', lenient: 'The Golden Pen', 
 
 export function JudgeCardSlide({ slide, actions }) {
   const c = slide.data;
-  const { ref, busy, run } = useShare(`dc-wrapped-${SEASON}-${c.firstName.toLowerCase()}-judge.png`, actions.toast);
+  const [portrait, setPortrait] = useState(0);
+  const { ref, busy, run } = useShare(`dc-wrapped-${SEASON}-${c.firstName.toLowerCase()}-judge-portrait-${portrait + 1}.png`, actions.toast);
   const facts = [
     [c.rounds, c.rounds === 1 ? 'round judged' : 'rounds judged'],
     c.listening && [c.listening, 'of listening'],
@@ -166,7 +171,7 @@ export function JudgeCardSlide({ slide, actions }) {
       <div className="badge" ref={ref}>
         <div className="badge-head"><i aria-hidden="true" /><span>DC Wrapped <b>{SEASON}</b></span><PixelLogo size={26} circle="#F5E2CE" slash="#B53324" /></div>
         <div className="badge-id">
-          <div className="badge-face"><Student /></div>
+          <div className="badge-face"><CardPortrait index={portrait} role="judge"/></div>
           <div className="badge-person">
             <h2>{c.name}</h2><p>Adjudicator</p>
           </div>
@@ -187,6 +192,7 @@ export function JudgeCardSlide({ slide, actions }) {
           <span className="org">{HASHTAG}</span>
         </div>
       </div>
+      <PortraitPicker value={portrait} onChange={setPortrait} role="judge"/>
       <Actions share={{ busy, run }} replayIndex={0} actions={actions} />
     </div>
   );
@@ -205,7 +211,7 @@ export function ClosingSlide({ slide, actions }) {
       </p>
       <div className="s-foot rise d2" style={{ display: 'flex', flexDirection: 'column', gap: 14, paddingBottom: 4 }}>
         <button type="button" className="cta" onClick={actions.onStartQuiz}>Take the quiz <span aria-hidden="true">▸</span></button>
-        <button type="button" className="ghost" onClick={() => actions.onJump(actions.total - 2)}>View my card <span aria-hidden="true">▸</span></button>
+        <button type="button" className="ghost" onClick={() => actions.onJump(actions.cardIndex)}>View my card <span aria-hidden="true">▸</span></button>
         <button type="button" className="link-btn" style={{ alignSelf: 'flex-start' }} onClick={actions.onHome}>Start over</button>
       </div>
     </div>

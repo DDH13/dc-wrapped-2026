@@ -38,8 +38,8 @@ function Thread({ count }) {
   </svg>;
 }
 
-export function PeopleTab({ slide }) {
-  const { speaker, rows, g } = slide.data;
+export function PeopleTab({ slide, actions }) {
+  const { speaker, rows } = slide.data;
   const count = rows[0].count;
   const leaders = rows.filter(row => row.count === count);
   const ref = useRef(null);
@@ -66,7 +66,7 @@ export function PeopleTab({ slide }) {
     <div className="partner-connections">
       {leaders.map(row => <div className="partner-pair" key={row.id}>
         <div className="partner-person partner-you">
-          <div className="partner-portrait"><Portrait g={g}/></div>
+          <div className="partner-portrait"><Portrait g={actions.g}/></div>
           <span className="partner-role">You</span>
           <h3>{speaker}</h3>
         </div>

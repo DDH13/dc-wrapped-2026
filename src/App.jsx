@@ -18,6 +18,7 @@ import './slides/palette.css';
 import './slides/paperPalette.css';
 import './slides/paprikaPalette.css';
 import './slides/judge.css';
+import { assignedPortrait, loadPortrait, portraitCode, savePortrait } from './utils/portraits';
 import { NavBar, ProgressSegments, SlideMeta } from './ui/Chrome';
 
 const previewParams = new URLSearchParams(window.location.search);
@@ -384,8 +385,18 @@ function Slideshow({ wrapped, startAt = 0, onHome, onStartQuiz }) {
     setHolding(false);
   };
 
+  // The portrait is assigned until the person picks one. "You" on the partner slide follows it.
+  const { role, card } = wrapped;
+  const [chosen, setChosen] = useState(() => loadPortrait(role, card.name));
+  const portrait = chosen ?? assignedPortrait(card.name, card.g);
+  const g = chosen === null ? card.g : portraitCode(chosen);
+  const onPortrait = (choice) => {
+    savePortrait(role, card.name, choice);
+    setChosen(choice);
+  };
+
   const cardIndex = slides.findIndex(item => item.type === 'debater-card' || item.type === 'judge-card');
-  const actions = { onInspect: () => setPauseReason(reason => reason ?? 'inspect'), onStartQuiz, onHome, onJump: jump, toast: setToast, total: slides.length, cardIndex };
+  const actions = { onInspect: () => setPauseReason(reason => reason ?? 'inspect'), onStartQuiz, onHome, onJump: jump, toast: setToast, total: slides.length, cardIndex, portrait, g, onPortrait };
   const Component = entry?.Component;
   const previousPattern = SLIDES[transition.from]?.pattern;
   const changePattern = wrapped.role === 'debater' && !transition.static &&

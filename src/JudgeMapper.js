@@ -146,14 +146,17 @@ export function mapJudgeToWrapped(payload) {
     });
     add('judge-hours', 'Listening time', time);
     const validRank = value => Number.isInteger(value) && value > 0 ? value : null;
-    add('judge-activity-ranks', 'Activity by round', {
-      prelimRank: validRank(stats.prelims_activity_rank),
-      outRoundRank: validRank(stats.breaks_activity_rank),
-      prelimAverage: stats.prelims_average ?? null,
-      outRoundAverage: stats.breaks_average ?? null,
-      prelims: stats.prelims_judged,
-      outRounds: stats.elims_judged,
-    });
+    // A judge without a stats profile (a trainee, say) has a total but no prelim and out-round counts.
+    if (stats.prelims_judged + stats.elims_judged > 0) {
+      add('judge-activity-ranks', 'Activity by round', {
+        prelimRank: validRank(stats.prelims_activity_rank),
+        outRoundRank: validRank(stats.breaks_activity_rank),
+        prelimAverage: stats.prelims_average ?? null,
+        outRoundAverage: stats.breaks_average ?? null,
+        prelims: stats.prelims_judged,
+        outRounds: stats.elims_judged,
+      });
+    }
     if (validRank(stats.activity_rank) && stats.judges_total > 0) {
       add('judge-activity', 'Activity', { rank: stats.activity_rank, judges: stats.judges_total, percentile: stats.activity_percentile });
     }

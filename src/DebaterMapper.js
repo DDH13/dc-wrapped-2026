@@ -27,15 +27,26 @@ const DEBATER_TEASERS = {
 
 const share = (v, scale) => (v == null ? null : v / scale);
 
-function minutesSpoken(speeches) {
+function minutesSpoken(speeches, outRounds) {
   let prelim = 0;
   let elim = 0;
+  const recordedOutRounds = new Set();
+  let unidentifiedOutRounds = 0;
   for (const s of speeches) {
     const m = s.position === 4 ? REPLY_MINUTES : SUBSTANTIVE_MINUTES;
-    if (s.round?.is_elimination) elim += m;
-    else prelim += m;
+    if (s.round?.is_elimination) {
+      elim += m;
+      const key = s.debate_id ?? (s.round.id != null ? `${s.tournament?.id ?? ''}/${s.round.id}` : null);
+      if (key != null) recordedOutRounds.add(key);
+      else if (s.position !== 4) unidentifiedOutRounds++;
+    } else prelim += m;
   }
-  return { prelim, elim, total: prelim + elim, speeches: speeches.length };
+  // Out-round results can exist without scored speech records. Estimate only the missing debates.
+  const estimatedRounds = Number.isInteger(outRounds) && outRounds > 0
+    ? Math.max(0, outRounds - recordedOutRounds.size - unidentifiedOutRounds) : 0;
+  const estimatedMinutes = estimatedRounds * SUBSTANTIVE_MINUTES;
+  elim += estimatedMinutes;
+  return { prelim, elim, total: prelim + elim, speeches: speeches.length, estimatedRounds, estimatedMinutes };
 }
 
 function categoryFacts(categories) {
@@ -189,7 +200,9 @@ export function mapDebaterToWrapped(payload) {
     percentile: stats.activity_percentile,
     field: stats.debaters_total,
   });
-  if (page.speeches.length) add('minutes', 'Time on the floor', minutesSpoken(page.speeches));
+  if (page.speeches.length || stats.elims_debated > 0) {
+    add('minutes', 'Time on the floor', minutesSpoken(page.speeches, stats.elims_debated));
+  }
   if (summary.prelim.wins + summary.prelim.losses > 0) {
     add('win-rate', 'Results', {
       prelim: summary.prelim,

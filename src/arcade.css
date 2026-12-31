@@ -859,6 +859,21 @@
 .arcade-rounds .legend .sw, .arcade-minutes .legend .sw { margin-right: 5px; }
 .minute-grid { margin: 20px auto 0; width: min(100%, 43vh); }
 .arcade-minutes .legend { justify-content: space-between; }
+.slide-area.arcade-minutes .s { min-height:0; flex:1; }
+.arcade-minutes .minute-grid {
+ flex:1 1 0;
+ min-height:0;
+ width:100%;
+ container-type:size;
+ display:flex;
+ align-items:flex-end;
+ justify-content:center;
+}
+.arcade-minutes .minute-grid [role=img] {
+ flex:none;
+ width:min(100%,calc((100cqh - 4px) * 14 / var(--minute-rows) - 1px));
+}
+.arcade-minutes .legend.s-foot { flex:none; margin-top:8px; padding-top:8px; }
 .ballot header { font-weight: 700; font-size: 19px; }
 .impression { font-weight: 700; font-size: clamp(15px, 4.6vw, 19px); }
 .ballot-strips div { font-weight: 700; }

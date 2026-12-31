@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { RankNumber, RankTrack } from '../ui/RankNumber';
 import { CellGrid, PercentileStrip, StepChart } from '../ui/Charts';
 import { Medal } from '../ui/Arcade';
+import { SUBSTANTIVE_MINUTES } from '../constants';
 import './alternates.css';
 
 import {
@@ -113,7 +114,7 @@ export function RoundsSlide({ slide }) {
   );
 }
 
-function MinuteDrums({ total, prelim }) {
+function MinuteDrums({ total }) {
   const ref = useRef(null);
   const digits = String(total);
   useLayoutEffect(() => {
@@ -156,17 +157,20 @@ function MinuteDrums({ total, prelim }) {
         for (const group of band) if (group[i]) pieces.push(group[i]);
       }
     }
-    cells.forEach((cell, index) => {
-      cell.dataset.minuteKind = index < prelim ? 'prelim' : 'elim';
-    });
     if (paused() || section.dataset.motion !== 'true') return;
 
+    // Land out-round pieces first, then build the prelim stack above them.
+    const orderedPieces = pieces.flatMap(piece => [
+      piece.filter(cell => cell.dataset.minuteKind === 'elim'),
+      piece.filter(cell => cell.dataset.minuteKind === 'prelim'),
+    ]).filter(piece => piece.length);
+    orderedPieces.sort((a, b) => Number(b[0].dataset.minuteKind === 'elim') - Number(a[0].dataset.minuteKind === 'elim'));
     const startDelay = section.dataset.effect === 'melt' ? 680 : section.dataset.effect === 'handoff' ? 430 : 120;
-    const drops = pieces.flatMap((piece, index) => {
+    const drops = orderedPieces.flatMap((piece, index) => {
       const bottom = Math.max(...piece.map(cell => cell.getBoundingClientRect().bottom));
-      const last = index === pieces.length - 1;
+      const last = index === orderedPieces.length - 1;
       const beat = index < 2 ? index * 440
-        : last ? 2630 : 850 + (index - 2) * 1520 / Math.max(1, pieces.length - 3);
+        : last ? 2630 : 850 + (index - 2) * 1520 / Math.max(1, orderedPieces.length - 3);
       const delay = startDelay + beat;
       const duration = index < 2 ? 420 : last ? 420 : 340;
       const fall = 'translateY(' + (top - bottom - 2) + 'px)';
@@ -207,7 +211,7 @@ function MinuteDrums({ total, prelim }) {
       while (landed < drops.length && drops[landed].landing <= time) landed++;
       const next = drops[landed]?.landing ?? time;
       const size = drops.slice(landed, landed + 4).filter(drop => drop.landing === next).length;
-      const progress = Math.min(total, landed + Math.max(0, 1 - (next - time) / 50) * size);
+      const progress = Math.min(total, (landed + Math.max(0, 1 - (next - time) / 50) * size) * total / cells.length);
       reels.forEach((reel, i) => {
         const place = 10 ** (reels.length - i - 1);
         const digit = Math.floor(progress / place) % 10;
@@ -224,7 +228,7 @@ function MinuteDrums({ total, prelim }) {
       lock.cancel();
       settle.cancel();
     };
-  }, [total, prelim]);
+  }, [total]);
 
   return <span className="big-num minute-drums" ref={ref} aria-label={total + ' minutes'}>
     {Array.from(digits, (digit, i) => <span className="minute-slot" key={i} aria-hidden="true">
@@ -235,25 +239,32 @@ function MinuteDrums({ total, prelim }) {
   </span>;
 }
 export function MinutesSlide({ slide }) {
-  const { prelim, elim, total, speeches } = slide.data;
+  const { prelim, elim, total, speeches, estimatedRounds = 0, estimatedMinutes = 0 } = slide.data;
   const hours = Math.floor(total / 60);
   const mins = total % 60;
+  // Keep the stack to ten rows. Larger seasons group minutes into each brick.
+  let minutesPerBrick = Math.max(1, Math.ceil(total / 140));
+  while (Math.ceil(prelim / minutesPerBrick) + Math.ceil(elim / minutesPerBrick) > 140) minutesPerBrick++;
+  const prelimBricks = Math.ceil(prelim / minutesPerBrick);
+  const outRoundBricks = Math.ceil(elim / minutesPerBrick);
   return (
     <div className="s">
-      <p className="eyebrow rise">At the podium you spoke for</p>
+      <p className="eyebrow rise">{estimatedRounds ? 'Your estimated time on the floor' : 'At the podium you spoke for'}</p>
       <div className="hero-num rise d1">
-        <MinuteDrums total={total} prelim={prelim}/>
+        <MinuteDrums total={total}/>
         <span className="unit">min</span>
       </div>
       <p className="body minute-total" style={{ marginTop: 8 }}>
-        That’s <NumberText>{hours > 0 ? `${plural(hours, 'hour')} ${mins ? `${mins} min` : ''}` : `${mins} min`}</NumberText> across <NumberText>{plural(speeches, 'speech', 'speeches')}</NumberText>.
+        That’s <NumberText>{hours > 0 ? `${plural(hours, 'hour')} ${mins ? `${mins} min` : ''}` : `${mins} min`}</NumberText>
+        {estimatedRounds ? <>, including <NumberText>{estimatedMinutes}</NumberText> min estimated at <NumberText>{SUBSTANTIVE_MINUTES}</NumberText> min per unscored out-round.</>
+          : <> across <NumberText>{plural(speeches, 'speech', 'speeches')}</NumberText>.</>}
       </p>
-      <div className="minute-grid">
+      <div className="minute-grid" style={{ '--minute-rows': Math.max(1, Math.ceil((prelimBricks + outRoundBricks) / 14)) }}>
         <CellGrid
           columns={14}
           gap={1}
-          groups={[{ count: prelim, color: '#fffdff' }, { count: elim, color: '#fe546f' }]}
-          label={`${prelim} minutes in prelims, ${elim} in out-rounds`}
+          groups={[{ count: prelimBricks, color: '#fffdff', kind: 'prelim' }, { count: outRoundBricks, color: '#fe546f', kind: 'elim' }]}
+          label={`${prelim} minutes in prelims, ${elim} in out-rounds. Each brick represents up to ${minutesPerBrick} minutes.`}
         />
       </div>
       <div className="legend s-foot">

@@ -126,6 +126,9 @@ function MinuteDrums({ total }) {
     const reels = [...counter.querySelectorAll('.minute-reel')];
     const rows = Math.ceil(cells.length / 14);
     const grid = cells[0].parentElement;
+    const cellsByPosition = new Map(cells.map(cell => [
+      (Number(cell.style.gridRow) - 1) * 14 + Number(cell.style.gridColumn) - 1, cell,
+    ]));
     const top = grid.getBoundingClientRect().top;
     // Each letter marks one piece. Play the patterns from the bottom up.
     const patterns = [
@@ -144,7 +147,7 @@ function MinuteDrums({ total }) {
           const row = bottom - 4 + y;
           if (row < 0) return;
           Array.from(line).forEach((letter, x) => {
-            const cell = cells[row * 14 + col + x];
+            const cell = cellsByPosition.get(row * 14 + col + x);
             if (!cell) return;
             if (!groups.has(letter)) groups.set(letter, []);
             groups.get(letter).push(cell);
@@ -261,6 +264,7 @@ export function MinutesSlide({ slide }) {
       </p>
       <div className="minute-grid" style={{ '--minute-rows': Math.max(1, Math.ceil((prelimBricks + outRoundBricks) / 14)) }}>
         <CellGrid
+          bottomUp
           columns={14}
           gap={1}
           groups={[{ count: prelimBricks, color: '#fffdff', kind: 'prelim' }, { count: outRoundBricks, color: '#fe546f', kind: 'elim' }]}

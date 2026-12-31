@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 // Small, data-honest charts in the Council Red style: square cells, flat bars, stepped lines.
 
 /** A grid of squares: `groups` = [{count, color, label}], drawn in order. */
-export function CellGrid({ groups, columns = 12, gap = 4, label, animate = true }) {
+export function CellGrid({ groups, columns = 12, gap = 4, label, animate = true, bottomUp = false }) {
   const cells = groups.flatMap((g, gi) => Array.from({ length: g.count }, (_, i) => ({ color: g.color, kind: g.kind, key: `${gi}-${i}` })));
   return (
     <div
@@ -15,7 +15,12 @@ export function CellGrid({ groups, columns = 12, gap = 4, label, animate = true 
           key={c.key}
           className={animate ? 'pop' : undefined}
           data-minute-kind={c.kind}
-          style={{ aspectRatio: '1', background: c.color, animationDelay: animate ? `${0.2 + i * 0.03}s` : undefined }}
+          style={{
+            aspectRatio: '1', background: c.color,
+            gridRow: bottomUp ? Math.ceil(cells.length / columns) - Math.floor((cells.length - 1 - i) / columns) : undefined,
+            gridColumn: bottomUp ? (cells.length - 1 - i) % columns + 1 : undefined,
+            animationDelay: animate ? `${0.2 + i * 0.03}s` : undefined,
+          }}
         />
       ))}
     </div>

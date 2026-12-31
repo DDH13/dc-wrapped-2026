@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "dc-wrapped",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "dc-wrapped.debaterscouncil.lk", "custom_domain": true },
+    // Outranks the main website's *.debaterscouncil.lk/* route, which would otherwise take over
+    { "pattern": "dc-wrapped.debaterscouncil.lk/*", "zone_name": "debaterscouncil.lk" }
+  ]
+}

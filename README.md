@@ -36,14 +36,17 @@ These are read at build time and are visible in the browser, so don't put secret
 ## Deploying
 
 The site runs at https://dc-wrapped.debaterscouncil.lk as a static Cloudflare Worker named
-`dc-wrapped`, in the account that owns `debaterscouncil.lk`. Merging doesn't deploy it. Build it:
+`dc-wrapped`, in the account that owns `debaterscouncil.lk`. `wrangler.jsonc` holds its settings.
+
+To deploy merges to `main` automatically, connect this repo in the Worker's build settings, with
+`npx wrangler deploy` as the deploy command and this build command:
 
 ```bash
 VITE_API_DOMAIN=https://debate-tracker-v2.vercel.app npm run build
 ```
 
-Then upload the contents of `dist` with **New deployment** on the Worker's page. `public/_headers`
-sets browser caching.
+Until it's connected, run that build and upload the contents of `dist` with **New deployment** on the
+Worker's page. `public/_headers` sets browser caching.
 
 The Worker needs both the custom domain and the route `dc-wrapped.debaterscouncil.lk/*`. Without the
 route, the main website's `*.debaterscouncil.lk/*` route takes over the subdomain.

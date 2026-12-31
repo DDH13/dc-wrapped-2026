@@ -1,4 +1,21 @@
 import { useLayoutEffect, useRef } from 'react';
+import frameSources from './classroomFrames.json';
+
+let decodedFrames;
+function loadFrames() {
+  if (!decodedFrames) {
+    decodedFrames = Promise.all(frameSources.map(async ({ src }) => {
+      const image = new Image();
+      image.src = src;
+      await image.decode();
+      return image;
+    })).catch(error => {
+      decodedFrames = null;
+      throw error;
+    });
+  }
+  return decodedFrames;
+}
 
 function warmLighting(context, width, height) {
   const frame = context.getImageData(0, 0, width, height);
@@ -24,16 +41,18 @@ export function ClassroomScene() {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const warm = document.documentElement.dataset.theme === 'paprika';
     let frozen = false, last = 0, frame;
+    let frames, index = 0, elapsed = 0, disposed = false;
     const context = canvas.getContext('2d', { willReadFrequently: warm });
     function draw() {
-      if (!image.complete || !image.naturalWidth) return;
-      const width = warm ? 544 : image.naturalWidth;
-      const height = warm ? 256 : image.naturalHeight;
+      const source = frames?.[index] ?? image;
+      if (!source.complete || !source.naturalWidth) return;
+      const width = warm ? 544 : source.naturalWidth;
+      const height = warm ? 256 : source.naturalHeight;
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width; canvas.height = height;
       }
       context.imageSmoothingEnabled = false;
-      context.drawImage(image, 0, 0, width, height);
+      context.drawImage(source, 0, 0, width, height);
       if (warm) warmLighting(context, width, height);
       canvas.dataset.ready = 'true';
     }
@@ -44,10 +63,20 @@ export function ClassroomScene() {
       frozen = Boolean(next);
       scene.dataset.frozen = String(frozen);
       scene.dataset.warm = String(warm);
-      if (warm && !frozen) draw();
+      draw();
     }
     function render(now) {
-      if (!frozen && !document.hidden && now - last >= 100) { draw(); last = now; }
+      const delta = last ? now - last : 0;
+      last = now;
+      if (frames && !frozen && !document.hidden) {
+        elapsed += delta;
+        while (elapsed >= frameSources[index].duration) {
+          elapsed -= frameSources[index].duration;
+          index = (index + 1) % frames.length;
+        }
+        if (canvas.dataset.frame !== String(index)) draw();
+      }
+      canvas.dataset.frame = String(index);
       frame = requestAnimationFrame(render);
     }
     const observer = new MutationObserver(update);
@@ -55,8 +84,14 @@ export function ClassroomScene() {
     image.addEventListener('load', update);
     reduced.addEventListener('change', update);
     update();
-    if (warm) frame = requestAnimationFrame(render);
+    loadFrames().then(images => {
+      if (disposed) return;
+      frames = images;
+      draw();
+      frame = requestAnimationFrame(render);
+    }).catch(console.error);
     return () => {
+      disposed = true;
       cancelAnimationFrame(frame); observer.disconnect();
       image.removeEventListener('load', update);
       reduced.removeEventListener('change', update);

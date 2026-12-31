@@ -27,10 +27,13 @@ export function Landing({ onSelectRole, onStartQuiz, quizStatus, onViewPersonali
       </div>
       <div className="landing-hero">
         <h1 className="rise d1"><span className="landing-title">
-          DC<br />Wrapped<br /><span className="red">{SEASON}</span>
+          My DC<br />Wrapped<br /><span className="red">{SEASON}</span>
         </span></h1>
         <div className="landing-logo pop"><PixelLogo size={144} className="landing-logo-art" /></div>
       </div>
+      <p className="body rise d2" style={{ marginTop: 20, maxWidth: 300 }}>
+        You made your mark. Here’s your year.
+      </p>
       <div className="rise d3" style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: 12, paddingTop: 20 }}>
         <button type="button" className="cta" onClick={() => onSelectRole('debater')}><span>I debated</span><Arrow /></button>
         <button type="button" className="ghost" onClick={() => onSelectRole('judge')}><span>I judged</span><Arrow /></button>

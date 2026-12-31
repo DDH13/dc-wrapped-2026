@@ -64,7 +64,7 @@ function categoryLeaning(categories) {
   if (CATEGORIES.some((c) => byKey[c.key]?.tilt == null)) return null;
   const rows = CATEGORIES.map((c) => ({ key: c.key, label: c.label, value: byKey[c.key].tilt }));
   const top = [...rows].sort((a, b) => b.value - a.value)[0];
-  return { rows, speeches: categories.tilt_speeches, lead: top.value >= LEANING_THRESHOLD ? top.key : null, stamp: top.value >= LEANING_THRESHOLD ? `${top.label} first` : 'No favourites' };
+  return { rows, speeches: categories.tilt_speeches, lead: top.value >= LEANING_THRESHOLD ? top.key : null, stamp: top.value >= LEANING_THRESHOLD ? `${top.label} first` : 'Equal measure' };
 }
 
 // Reuse the previous judge story's 12-speech floor and clear 1.5x tilt.
@@ -120,6 +120,7 @@ export function mapJudgeToWrapped(payload) {
     judges: stats.judges_total,
     average: average.value,
     skillFan: leaning?.lead ? leaning.rows.find(row => row.key === leaning.lead).label : null,
+    balancedSkills: Boolean(leaning && !leaning.lead),
     markingBadge: markingBadge(page.summary.marking_split),
   };
 

@@ -23,11 +23,46 @@ export function JudgeWelcomeSlide({ slide }) {
 
 export function JudgeRoundsSlide({ slide }) {
   const { prelims, outRounds: elims, total, tournaments, chaired } = slide.data;
+  const root = useRef(null);
+  useLayoutEffect(() => {
+    const container = root.current;
+    const section = container.closest('.slide-area');
+    if (section.dataset.motion !== 'true' || section.parentElement.querySelector('.progress.paused') || !total) return;
+    const counter = container.querySelector('.big-num');
+    const cells = [...container.querySelectorAll('.pop')];
+    const duration = Math.min(1100, total * 48);
+    const delay = 100;
+    const animations = cells.map((cell, i) => cell.animate([
+      { transform: 'scale(.32)', opacity: 0 },
+      { transform: 'none', opacity: 1 },
+    ], { delay: delay + i * duration / total, duration: 300, fill: 'backwards', easing: 'ease-out' }));
+    counter.textContent = '0';
+    let frame;
+    let elapsed = 0;
+    let last = performance.now();
+    function count(now) {
+      const paused = section.parentElement.querySelector('.progress.paused') || document.hidden;
+      for (const animation of animations) {
+        if (paused && animation.playState === 'running') animation.pause();
+        if (!paused && animation.playState === 'paused') animation.play();
+      }
+      if (!paused) elapsed += now - last;
+      last = now;
+      counter.textContent = Math.min(total, Math.max(0, Math.floor((elapsed - delay - 140) * total / duration) + 1));
+      if (elapsed < delay + duration + 300) frame = requestAnimationFrame(count);
+    }
+    frame = requestAnimationFrame(count);
+    return () => {
+      cancelAnimationFrame(frame);
+      animations.forEach(animation => animation.cancel());
+      counter.textContent = total;
+    };
+  }, [total]);
   return (
-    <div className="s">
+    <div className="s" ref={root}>
       <p className="eyebrow rise">This season you judged</p>
       <div className="hero-num rise d1">
-        <span className="big-num">{total}</span>
+        <span className="big-num" style={{ minWidth: String(total).length * .48 + 'em', textAlign: 'center' }}>{total}</span>
         <span className="unit">{total === 1 ? 'round' : 'rounds'}</span>
       </div>
       <div style={{ marginTop: 28 }}>

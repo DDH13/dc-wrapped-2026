@@ -129,13 +129,16 @@ export function JudgeCardSlide({ slide, actions }) {
             <h2>{c.name}</h2><p>Adjudicator</p>
           </div>
         </div>
-        {(c.markingBadge || c.skillFan) && <div className="judge-card-badges">
+        {(c.markingBadge || c.skillFan || c.balancedSkills) && <div className="judge-card-badges">
           {c.markingBadge && <span className="judge-marking-badge" data-tone={c.markingBadge}>
               <svg viewBox="0 0 16 16" fill="currentColor" shapeRendering="crispEdges" aria-hidden="true"><path d="M12 0h3v1h1v3h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v1H5v1H4v1H0v-4h1v-1h1v-1h1V9h1V8h1V7h1V6h1V5h1V4h1V3h1V2h1V1h1zM1 13h2v2H1z"/></svg>
               {JUDGE_MARKING_BADGES[c.markingBadge]}
           </span>}
           {c.skillFan && <span className="judge-marking-badge judge-fan-badge">
             <SkillIcon skill={c.skillFan.toLowerCase()}/>{c.skillFan}
+          </span>}
+          {c.balancedSkills && <span className="judge-marking-badge judge-fan-badge">
+            <SkillIcon skill="content"/><SkillIcon skill="style"/><SkillIcon skill="strategy"/>Equal measure
           </span>}
         </div>}
         <dl>

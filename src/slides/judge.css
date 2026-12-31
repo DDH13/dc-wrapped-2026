@@ -89,24 +89,6 @@ html .stage[data-ground=night] {
   .jw-hours .say { max-width:300px; font-size:clamp(21px,6.4vw,28px); }
   .jw-hours .note { color:#E4CDB2; max-width:280px; }
 
-  /* piles */
-  .jw-marking { gap:clamp(8px,1.6vh,14px); }
-  .desk { flex:1; min-height:0; display:flex; flex-direction:column; margin-inline:calc(var(--pad-x)*-1); }
-  .stacks { flex:1; min-height:0; container-type:size; display:grid; grid-template-columns:repeat(3,1fr); align-items:end; padding-inline:14px; }
-  .stack { position:relative; --h:min(11px,calc(94cqh/var(--max))); display:flex; flex-direction:column-reverse; align-items:center; }
-  .stack i { flex:none; width:min(76%,92px); height:var(--h); background:var(--sheet); border:solid var(--cocoa); border-width:1px 1px 0; box-shadow:inset -8px 0 #E8CFB0; transform:translateX(var(--x)); }
-  .stack[data-kind=lower] i:nth-child(4n) { background:var(--paprika); }
-  .stack[data-kind=higher] i:nth-child(3n) { background:var(--honey); }
-  .stack[data-kind=par] i:nth-child(3n) { background:var(--biscuit); }
-  .stack .average { position:absolute; z-index:1; inset-inline:2px; bottom:calc(var(--h)*var(--at) - 2px); height:4px; background:repeating-linear-gradient(90deg,var(--petrol) 0 8px,transparent 8px 12px); }
-  .desk-front { display:grid; grid-template-columns:repeat(3,1fr); background:var(--cocoa); color:var(--crumpet); border-top:10px solid var(--toffee); box-shadow:inset 0 3px #3F1710; padding:14px 14px 12px; text-align:center; }
-  .desk-front > div { display:flex; flex-direction:column; align-items:center; gap:3px; }
-  .desk-front strong { font:400 40px/.8 var(--num); }
-  .desk-front [data-top] strong { font-size:74px; line-height:.44; color:var(--honey); }
-  .desk-front small { font-size:.62em; }
-  .desk-front span:not(.inline-number) { font:700 17px/1.2 var(--txt); }
-  .desk-front em { font:500 13px/1.25 var(--txt); color:#EBCFAF; white-space:nowrap; }
-
   /* leaning */
   .jw-leaning { justify-content:space-between; gap:12px; }
   .msheet { position:relative; flex:1; min-height:0; max-height:470px; margin-block:auto; display:flex; flex-direction:column; background:var(--sheet); border:2px solid var(--cocoa); box-shadow:6px 6px var(--toffee); padding:0 16px 10px; }
@@ -208,8 +190,6 @@ html .stage[data-ground=night] {
     .jw .note { font-size:14px; line-height:1.3; }
     .jw .note.big { font-size:17px; }
     .clock .hero { font-size:66px; }
-    .desk-front { padding:11px 8px 8px; }
-    .desk-front strong { font-size:34px; } .desk-front [data-top] strong { font-size:58px; line-height:.47; }
     .ribbon { font-size:15px; padding-block:6px 7px; }
     .key { font-size:15px; gap:5px 14px; }
     .badge-head { padding-top:18px; padding-bottom:7px; }
@@ -244,9 +224,6 @@ html .stage[data-ground=night] {
     .tick { animation:jw-show .1s steps(1,end) calc(.62s + var(--i)*14ms) backwards; }
     .tick.lap { animation-delay:calc(1.25s + var(--i)*70ms); }
     .clock .hero { animation:jw-in .32s steps(4,end) 1s backwards; }
-    .stack i { animation:jw-fall .2s steps(3,end) calc(.45s + var(--i)*30ms) backwards; }
-    .average { animation:jw-show .1s steps(1,end) 1.6s backwards; }
-    .desk-front strong { animation:jw-in .3s steps(3,end) 1.6s backwards; }
     .stroke { animation:jw-draw-r .5s steps(9,end) calc(.95s + var(--i)*.4s) backwards; }
     .stroke[data-dir=less] { animation-name:jw-draw-l; }
     .trait strong { animation:jw-in .25s steps(3,end) calc(1.35s + var(--i)*.4s) backwards; }
@@ -260,13 +237,10 @@ html .stage[data-ground=night] {
     .scale .you { animation:jw-shift .7s steps(12,end) calc(.7s + var(--i)*.3s) backwards; }
     .votes i { animation:jw-drop .2s steps(3,end) calc(.6s + var(--i)*50ms) backwards; }
   }
-  /* Wait for the picked-up sheet to land. */
-  html:not(.still) .slide-area[data-effect=handoff] .msheet { animation:jw-show .1s steps(1,end) .45s backwards; }
 }
 @keyframes jw-in { from { opacity:0; transform:translateY(8px); } }
 @keyframes jw-show { from { opacity:0; } }
 @keyframes jw-drop { from { opacity:0; transform:translateY(-12px); } }
-@keyframes jw-fall { from { opacity:0; transform:translate(var(--x,0),-34px); } }
 @keyframes jw-draw-r { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
 @keyframes jw-draw-l { from { clip-path:inset(0 0 0 100%); } to { clip-path:inset(0); } }
 @keyframes jw-pen { from { transform:translateX(-90px); } }
@@ -276,3 +250,27 @@ html .stage[data-ground=night] {
 @keyframes jw-shift { from { left:var(--from); } }
 @keyframes jw-wipe { from { clip-path:inset(0); } to { clip-path:inset(0 100% 0 0); } }
 @keyframes jw-wipe-back { from { clip-path:inset(0); } to { clip-path:inset(0 0 0 100%); } }
+
+/* PR #1's rounds grid, presented inside the PR #3 judge story. */
+.arcade-judge-rounds .s { justify-content:center; }
+.arcade-judge-rounds .s .hero-num { justify-content:center; }
+.arcade-judge-rounds .s .eyebrow { text-align:center; }
+.arcade-judge-rounds .s .s-foot { margin-block:clamp(28px,7vh,68px) 0; }
+.arcade-judge-rounds .s [role=img] > .pop {
+ clip-path:polygon(0 16%,16% 16%,16% 0,84% 0,84% 16%,100% 16%,100% 84%,84% 84%,84% 100%,16% 100%,16% 84%,0 84%);
+ background:#dfbc94 !important;outline:1px solid #956340;
+ box-shadow:inset 0 2px #fff3e0,inset 0 -3px #b08a61;
+}
+.arcade-judge-rounds .s [role=img] > .pop[style*="--red"] {
+ background:#b53324 !important;box-shadow:inset 0 2px #d86641,inset 0 -3px #7e291e;
+}
+.arcade-judge-rounds .big-num { color:#b53324; }
+.arcade-judge-rounds .legend .sw { background:#dfbc94 !important;border:1px solid #956340; }
+.arcade-judge-rounds .legend span+span .sw { background:#b53324 !important; }
+
+/* PR #1's overall activity rank, following the per-round bars. */
+.arcade-judge-activity .s { justify-content:center; }
+.arcade-judge-activity .s .hero-num { justify-content:center; }
+.arcade-judge-activity .s :is(.eyebrow,.body) { text-align:center; }
+.arcade-judge-activity .s .s-foot { margin-block:clamp(28px,7vh,68px) 0; }
+.arcade-judge-activity .big-num { color:#b53324; }

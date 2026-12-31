@@ -1,8 +1,10 @@
 import { NumberText } from '../ui/NumberText';
+import { CellGrid, PercentileStrip } from '../ui/Charts';
+import { RankNumber } from '../ui/RankNumber';
 import { ClassroomScene } from '../ui/ClassroomScene';
-import { RedPen, Seat } from '../ui/JudgeArt';
+import { RedPen } from '../ui/JudgeArt';
 import { JUDGE_ROUND_MINUTES } from '../constants';
-import { fmt1, ordinal, plural, signed } from '../utils/format';
+import { fmt1, plural, signed, topShare } from '../utils/format';
 
 export function JudgeWelcomeSlide({ slide }) {
   const { firstName, rounds, tournaments } = slide.data;
@@ -20,39 +22,28 @@ export function JudgeWelcomeSlide({ slide }) {
   );
 }
 
-const SEAT_INK = { prelim: '#DFBC94', out: '#B53324', deep: '#E5A657' };
-
-/** One seat per round, filled in order: prelims, out-rounds, then the furthest stage they judged. */
 export function JudgeRoundsSlide({ slide }) {
-  const { total, prelims, outRounds, deepest, rank, judges } = slide.data;
-  const deep = deepest?.count ?? 0;
-  const kindOf = (i) => (i >= total - deep ? 'deep' : i >= prelims ? 'out' : 'prelim');
-  const key = [
-    ['prelim', prelims, 'prelim'],
-    ['out', outRounds - deep, deep ? 'other out-round' : 'out-round'],
-    ['deep', deep, deepest?.name],
-  ].filter(([, n]) => n > 0);
-  const cols = total <= 5 ? total : total <= 30 ? 6 : total <= 42 ? 7 : 9;
-  const rows = [];
-  for (let i = 0; i < total; i += cols) rows.push(Array.from({ length: Math.min(cols, total - i) }, (_, k) => i + k));
+  const { prelims, outRounds: elims, total, tournaments, chaired } = slide.data;
   return (
-    <div className="s jw jw-rounds">
-      <h2 className="lead">
-        <span className="hero in">{total}</span>
-        <span className="lead-text in">{total === 1 ? 'round' : 'rounds'}<br />judged</span>
-      </h2>
-      {rank && <p className="ribbon in late"><b>{ordinal(rank)}</b> most active of <NumberText>{judges}</NumberText> judges</p>}
-      <div className="gallery" data-few={total <= 5 || undefined} data-many={rows.length > 5 || undefined} role="img" aria-label={`One seat per round: ${key.map(([, n, name]) => plural(n, name)).join(', ')}`}>
-        {rows.map((row, r) => (
-          <div className="tier" key={r} style={{ '--cols': cols, '--inset': rows.length - 1 - r }}>
-            {row.map((i) => (
-              <span className="seat" key={i} data-ink={SEAT_INK[kindOf(i)]} style={{ '--i': i }}><Seat kind={kindOf(i)} /></span>
-            ))}
-          </div>
-        ))}
+    <div className="s">
+      <p className="eyebrow rise">This season you judged</p>
+      <div className="hero-num rise d1">
+        <span className="big-num">{total}</span>
+        <span className="unit">rounds</span>
       </div>
-      <div className="key">
-        {key.map(([kind, n, name]) => <span key={kind}><Seat kind={kind} /><NumberText>{plural(n, name)}</NumberText></span>)}
+      <div style={{ marginTop: 28 }}>
+        <CellGrid
+          groups={[{ count: prelims, color: 'var(--white)' }, { count: elims, color: 'var(--red)' }]}
+          label={`${prelims} prelims in white and ${elims} out-rounds in red`}
+        />
+      </div>
+      <div className="legend" style={{ marginTop: 12 }}>
+        <span><span className="sw" style={{ background: 'var(--white)' }} /><NumberText>{prelims}</NumberText> prelims</span>
+        <span><span className="sw" style={{ background: 'var(--red)' }} /><NumberText>{plural(elims, 'out-round')}</NumberText></span>
+      </div>
+      <div className="stat-rows s-foot rise d4">
+        <div className="stat-row"><span className="k">Tournaments</span><span className="v">{tournaments}</span></div>
+        {chaired > 0 && <div className="stat-row"><span className="k">Rounds you chaired</span><span className="v red">{chaired}</span></div>}
       </div>
     </div>
   );
@@ -102,6 +93,24 @@ export function JudgeHoursSlide({ slide }) {
       </div>
       <h2 className="say in late">{line}</h2>
       <p className="note"><NumberText>{plural(rounds, 'round')}</NumberText> at <NumberText>{JUDGE_ROUND_MINUTES}</NumberText> minutes of speeches each</p>
+    </div>
+  );
+}
+
+export function JudgeActivitySlide({ slide }) {
+  const { rank, judges, percentile } = slide.data;
+  const pct = percentile ?? 100 * (1 - (rank - 1) / judges);
+  return (
+    <div className="s">
+      <p className="eyebrow rise">Of <NumberText>{judges}</NumberText> adjudicators, you were the</p>
+      <div className="hero-num rise d1"><span className="big-num"><RankNumber value={rank}/></span></div>
+      <p className="body rise d2" style={{ marginTop: 8 }}>most active this season · <b className="red-ink">top <NumberText>{topShare(pct) + '%'}</NumberText></b></p>
+      <div className="rise d3" style={{ marginTop: 28 }}>
+        <PercentileStrip value={pct} label={`More active than ${Math.round(pct)}% of adjudicators`} />
+      </div>
+      <p className="body s-foot rise d4">
+        {pct >= 90 ? 'Tournaments run on judges like you. Thank you.' : pct >= 60 ? 'A regular on the circuit. Thank you for showing up.' : 'Every round needs a panel. Thanks for being on it.'}
+      </p>
     </div>
   );
 }
@@ -166,43 +175,6 @@ export function JudgeScoresSlide({ slide }) {
         <div className="slip-ends" aria-hidden="true"><NumberText>{lo}</NumberText><NumberText>{hi}</NumberText></div>
       </div>
       <p className="key"><span><i className="you" />You</span><span><i className="them" />Circuit average</span></p>
-    </div>
-  );
-}
-
-const SHEET_NUDGE = [0, 2, -2, 1, -1, 3, 0, -3];
-
-export function JudgeMarkingSlide({ slide }) {
-  const { piles, total, lead, line } = slide.data;
-  // One sheet per speech up to 40, then each sheet stands for several.
-  const per = Math.max(1, Math.ceil(Math.max(...piles.map((p) => p.n)) / 40));
-  const circuitSheets = (p) => (p.circuit * total) / 100 / per;
-  const max = Math.max(...piles.map((p) => Math.max(p.n / per, circuitSheets(p))));
-  return (
-    <div className="s jw jw-marking">
-      <h2 className="say in">Tough or generous?<br /><span className="answer">{line}</span></h2>
-      <p className="note">On par is within half a point of what other judges gave the same speaker. Dashed lines show the average judge.</p>
-      <div className="desk">
-        <div className="stacks" role="img" aria-label={piles.map((p) => `${p.label}: ${Math.round(p.rate)}%, average judge ${Math.round(p.circuit)}%`).join('. ')} style={{ '--max': max }}>
-          {piles.map((p) => (
-            <div className="stack" data-kind={p.key} data-top={p.key === lead || undefined} key={p.key}>
-              <b className="average" style={{ '--at': circuitSheets(p) }} />
-              {Array.from({ length: Math.ceil(p.n / per) }, (_, i) => (
-                <i key={i} style={{ '--i': i, '--x': `${SHEET_NUDGE[(i * 5 + p.n) % 8]}px` }} />
-              ))}
-            </div>
-          ))}
-        </div>
-        <div className="desk-front">
-          {piles.map((p) => (
-            <div key={p.key} data-top={p.key === lead || undefined}>
-              <strong>{Math.round(p.rate)}<small>%</small></strong>
-              <span>{p.label}</span>
-              <em><NumberText>{`average ${Math.round(p.circuit)}%`}</NumberText></em>
-            </div>
-          ))}
-        </div>
-      </div>
     </div>
   );
 }

@@ -4,10 +4,8 @@ import { CATEGORIES, DENSE_SLIDE_DURATION, JUDGE_ROUND_MINUTES } from './constan
 import { tournamentShort } from './utils/format';
 
 const MIN_SCORED_SPEECHES = 12; // two ballots' worth of substantive speeches
-const MIN_COMPARED_SPEECHES = 12; // speeches other judges also marked
 const MIN_VOTES = 5;
 const MAX_NOTICES = 9;
-const STANDS_OUT = 5; // percentage points above the average judge before the headline says so
 const LEANING_THRESHOLD = 0.3; // the tracker's own threshold for naming a speaker type
 const STAGE_NAMES = { double_octo: 'double octo', octo: 'octo', quarter: 'quarter', semi: 'semi', final: 'final' };
 
@@ -53,21 +51,6 @@ function speakerScores(positions, average) {
   return { rows, average: average.value, fieldAverage: average.field_mean, lo: Math.floor(Math.min(...marks)) - 1, hi: Math.ceil(Math.max(...marks)) + 1 };
 }
 
-function markingPiles(split) {
-  if (!split || split.speeches < MIN_COMPARED_SPEECHES) return null;
-  const piles = [
-    { key: 'lower', label: 'Lower', n: split.harsh, circuit: split.harsh_rate.field_mean },
-    { key: 'par', label: 'On par', n: split.neutral, circuit: split.neutral_rate.field_mean },
-    { key: 'higher', label: 'Higher', n: split.lenient, circuit: split.lenient_rate.field_mean },
-  ].map((p) => ({ ...p, rate: (100 * p.n) / split.speeches }));
-  if (piles.some((p) => p.circuit == null)) return null;
-  // Lead with the pile furthest above the average judge's, if one clearly is.
-  const furthest = [...piles].sort((a, b) => (b.rate - b.circuit) - (a.rate - a.circuit))[0];
-  const standsOut = furthest.rate - furthest.circuit >= STANDS_OUT;
-  const biggest = [...piles].sort((a, b) => b.n - a.n)[0];
-  return { piles, total: split.speeches, lead: (standsOut ? furthest : biggest).key, line: standsOut ? `Often ${furthest.label.toLowerCase()}.` : 'Close to average.' };
-}
-
 function categoryLeaning(categories) {
   const byKey = Object.fromEntries((categories?.categories ?? []).map((c) => [c.category, c]));
   // The tracker only fills `tilt` once there are enough speeches to compare.
@@ -93,7 +76,6 @@ export function mapJudgeToWrapped(payload) {
   const time = listeningTime(total);
   const notices = tournamentNotices(page.tournaments);
   const scores = speakerScores(page.positions, average);
-  const marking = markingPiles(page.summary.marking_split);
   const leaning = categoryLeaning(page.categories);
   const votes = benchVotes(page.decisions);
 
@@ -114,19 +96,32 @@ export function mapJudgeToWrapped(payload) {
 
   add('judge-welcome', 'Welcome', { firstName, rounds: total, tournaments: stats.tournaments_judged });
   if (total > 0) {
-    add('judge-rounds', 'On the bench', {
+    add('judge-rounds', 'Rounds judged', {
       total,
       prelims: stats.prelims_judged,
       outRounds: stats.elims_judged,
+      tournaments: stats.tournaments_judged,
+      chaired: page.summary?.chaired ?? 0,
       deepest: deepestStage(page.rounds_judged, stats.elims_judged),
       rank,
       judges: stats.judges_total,
     });
     add('judge-hours', 'Listening time', time);
+    const validRank = value => Number.isInteger(value) && value > 0 ? value : null;
+    add('judge-activity-ranks', 'Activity by round', {
+      prelimRank: validRank(stats.prelims_activity_rank),
+      outRoundRank: validRank(stats.breaks_activity_rank),
+      prelimAverage: page.summary.prelims_judged?.field_mean ?? null,
+      outRoundAverage: page.summary.elims_judged?.field_mean ?? null,
+      prelims: stats.prelims_judged,
+      outRounds: stats.elims_judged,
+    });
+    if (validRank(stats.activity_rank) && stats.judges_total > 0) {
+      add('judge-activity', 'Activity', { rank: stats.activity_rank, judges: stats.judges_total, percentile: stats.activity_percentile });
+    }
   }
   if (notices) add('judge-tournaments', 'Noticeboard', notices);
   if (scores) add('judge-scores', 'Your average mark', scores);
-  if (marking) add('judge-marking', 'How you mark', marking, { duration: DENSE_SLIDE_DURATION });
   if (leaning) add('judge-leaning', 'What you reward', leaning, { duration: DENSE_SLIDE_DURATION });
   if (votes) add('judge-votes', 'Two benches', votes);
   add('judge-card', 'Your card', card, { hold: true });

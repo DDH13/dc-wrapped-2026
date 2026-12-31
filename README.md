@@ -22,7 +22,7 @@ A local tracker (`make dev` in debate-tracker-v2) accepts requests from any orig
 
 | Variable | What it does |
 |---|---|
-| `VITE_API_DOMAIN` | The tracker's origin, without a trailing slash. The Cloudflare build command sets it for deployed builds. |
+| `VITE_API_DOMAIN` | The tracker's origin, without a trailing slash. Set it when building for production. |
 | `VITE_QUIZ_API_DOMAIN` | The 2025 API, which saves quiz results. Without it, results stay on the device. |
 | `VITE_DEMO` | `1` turns on the sample data links below. Always on in `npm run dev` and preview deployments, off in production. |
 
@@ -35,15 +35,20 @@ These are read at build time and are visible in the browser, so don't put secret
 
 ## Deploying
 
-The site runs on Cloudflare Pages at https://dc-wrapped.debaterscouncil.lk. The production branch
-is `main`, the output directory is `dist`, and the build command, set in the Pages project, is:
+The site runs at https://dc-wrapped.debaterscouncil.lk as a static Cloudflare Worker named
+`dc-wrapped`, in the account that owns `debaterscouncil.lk`. Merging doesn't deploy it. Build it:
 
 ```bash
-if [ "$CF_PAGES_BRANCH" != main ]; then export VITE_DEMO=1; fi; VITE_API_DOMAIN=https://debate-tracker-v2.vercel.app npm run build
+VITE_API_DOMAIN=https://debate-tracker-v2.vercel.app npm run build
 ```
 
-`vercel.json` does the same for the older Vercel deployment. `public/_headers` sets browser caching
-on Cloudflare.
+Then upload the contents of `dist` with **New deployment** on the Worker's page. `public/_headers`
+sets browser caching.
+
+The Worker needs both the custom domain and the route `dc-wrapped.debaterscouncil.lk/*`. Without the
+route, the main website's `*.debaterscouncil.lk/*` route takes over the subdomain.
+
+`vercel.json` configures the older Vercel deployment.
 
 The browser calls the tracker directly, so the tracker's `CORS_ORIGINS` must list this site's
 origin. If it doesn't, every lookup ends on the "Something went wrong" screen. Preview deployments

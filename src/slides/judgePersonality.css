@@ -8,13 +8,26 @@
 .judging-mark small {font-size:19px}
 .judging-paper>p {text-align:center;margin:2px 0 0;font-size:15px}
 .judging-gold .judging-mark {color:#8a5114}
-.judging-count {font-size:20px;margin-top:20px}
+.judging-magnitude {text-align:center}
+.judging-magnitude .eyebrow {line-height:1.4;text-wrap:balance}
+.judging-magnitude .headline {color:var(--judging-red)}
+.judging-count {font-size:22px;line-height:1.3;margin:8px 0 0}
+.judging-count strong {color:var(--judging-red);font-size:1.2em}
+.judging-gold :is(.headline,.judging-count strong) {color:#8a5114}
+.judging-magnitude .judging-paper p {text-wrap:balance}
+.judging-magnitude .judging-base {margin-bottom:0}
 .judging-reference {font-size:15px;line-height:1.5;margin-top:10px;max-width:340px}
 .judging-scale {width:100%;max-width:280px;height:150px;align-self:center;margin-top:12px}
 .judging-beam {transform-origin:140px 48px;transform:rotate(var(--scale-tilt))}
 .judging-sentiment-value {font-family:'Jersey 15',sans-serif;font-size:82px;line-height:1;color:#B53324}
 .judging-personality {font-size:23px;margin-top:8px}
 @media(max-height:650px){.judging-story .headline{font-size:36px}.judging-base{margin-top:12px;font-size:12px}.judging-ballot{height:90px;width:165px}.judging-mark>span{font-size:76px}.judging-count{margin-top:14px;font-size:18px}.judging-reference{font-size:13px}.judging-scale{height:115px;margin-top:4px}.judging-sentiment-value{font-size:70px}.judging-personality{font-size:21px}}
+@media(max-height:650px) {
+ .judging-magnitude .judging-count {margin-top:8px;font-size:17px}
+ .judging-magnitude .judging-paper {margin-top:10px;padding-bottom:6px}
+ .judging-magnitude .judging-ballot {height:76px;width:152px}
+ .judging-magnitude .judging-mark>span {font-size:68px}
+}
 @media(prefers-reduced-motion:no-preference){
 html:not(.still) .slide-area[data-motion=true] .judging-pen{animation:judging-write 1.4s steps(10) backwards}
 html:not(.still) .slide-area[data-motion=true] .judging-ink{stroke-dasharray:1;animation:judging-ink .65s .5s linear backwards}

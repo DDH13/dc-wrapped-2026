@@ -1,21 +1,35 @@
 import { SkillRadar } from '../ui/SkillRadar';
-import { useRef, useState } from 'react';
+import { SkillIcon } from '../ui/SkillIcon';
+import { useEffect, useRef, useState } from 'react';
 import { HASHTAG, ORG_NAME, SEASON } from '../constants';
 import { Student } from '../ui/Arcade';
 import { ClassroomScene } from '../ui/ClassroomScene';
 import { NumberText } from '../ui/NumberText';
 import { PixelLogo } from '../ui/Pixel';
 import { FINISH_LABEL, fmt1, ordinal } from '../utils/format';
-import { shareCard } from '../utils/shareCard';
+import { prepareCard, shareCard } from '../utils/shareCard';
 
-function useShare(filename, title, toast) {
+function useShare(filename, toast) {
   const ref = useRef(null);
+  const [file, setFile] = useState(null);
+  const [preparing, setPreparing] = useState(true);
   const [busy, setBusy] = useState(false);
+  // Prepare the PNG before the tap so the native share call keeps user activation.
+  useEffect(() => {
+    let active = true;
+    prepareCard(ref.current, filename)
+      .then(image => { if (active) setFile(image); })
+      .catch(console.error)
+      .finally(() => { if (active) setPreparing(false); });
+    return () => { active = false; };
+  }, [filename]);
+
   const run = async (mode) => {
-    if (!ref.current || busy) return;
+    if (!ref.current || busy || preparing) return;
     setBusy(true);
     try {
-      const msg = await shareCard(ref.current, { filename, title, mode });
+      const image = file ?? await prepareCard(ref.current, filename);
+      const msg = await shareCard(image, mode);
       if (msg) toast(msg);
     } catch (err) {
       console.error(err);
@@ -24,7 +38,7 @@ function useShare(filename, title, toast) {
       setBusy(false);
     }
   };
-  return { ref, busy, run };
+  return { ref, busy: busy || preparing, run };
 }
 
 function CardShell({ cardRef, role, children }) {
@@ -72,7 +86,7 @@ function CardStatIcon({ field }) {
 
 export function DebaterCardSlide({ slide, actions }) {
   const c = slide.data;
-  const share = useShare('dc-wrapped-' + SEASON + '-' + c.firstName.toLowerCase() + '.png', c.firstName + "'s DC Wrapped " + SEASON, actions.toast);
+  const share = useShare('dc-wrapped-' + SEASON + '-' + c.firstName.toLowerCase() + '.png', actions.toast);
   const finishBadges = { champion: 'Champion', finalist: 'Finalist', semi: 'Semifinalist', quarter: 'Quarterfinalist', octo: 'Octofinalist', broke: 'Break qualifier' };
   const badge = finishBadges[c.furthest] ?? (c.breaks ? 'Break qualifier' : 'Circuit Debater');
   const selected = ['rounds', 'tournaments', 'average'];
@@ -139,12 +153,12 @@ const JUDGE_MARKING_BADGES = { harsh: 'The Red Pen', lenient: 'The Golden Pen', 
 
 export function JudgeCardSlide({ slide, actions }) {
   const c = slide.data;
-  const { ref, busy, run } = useShare(`dc-wrapped-${SEASON}-${c.firstName.toLowerCase()}-judge.png`, `${c.firstName}'s DC Wrapped ${SEASON}`, actions.toast);
+  const { ref, busy, run } = useShare(`dc-wrapped-${SEASON}-${c.firstName.toLowerCase()}-judge.png`, actions.toast);
   const facts = [
     [c.rounds, c.rounds === 1 ? 'round judged' : 'rounds judged'],
     c.listening && [c.listening, 'of listening'],
     c.rank ? [ordinal(c.rank), `most active of ${c.judges}`] : [c.tournaments, c.tournaments === 1 ? 'tournament' : 'tournaments'],
-    c.average != null && [fmt1(c.average), 'average mark given'],
+    c.average != null && [fmt1(c.average), 'average score given'],
   ].filter(Boolean);
   return (
     <div className="s jw jw-card">
@@ -155,17 +169,21 @@ export function JudgeCardSlide({ slide, actions }) {
           <div className="badge-face"><Student /></div>
           <div className="badge-person">
             <h2>{c.name}</h2><p>Adjudicator</p>
-            {c.markingBadge && <span className="judge-marking-badge" data-tone={c.markingBadge}>
-              <svg viewBox="0 0 16 16" fill="currentColor" shapeRendering="crispEdges" aria-hidden="true"><path d="M12 0h3v1h1v3h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v1H5v1H4v1H0v-4h1v-1h1v-1h1V9h1V8h1V7h1V6h1V5h1V4h1V3h1V2h1V1h1zM1 13h2v2H1z"/></svg>
-              {JUDGE_MARKING_BADGES[c.markingBadge]}
-            </span>}
           </div>
         </div>
+        {(c.markingBadge || c.skillFan) && <div className="judge-card-badges">
+          {c.markingBadge && <span className="judge-marking-badge" data-tone={c.markingBadge}>
+              <svg viewBox="0 0 16 16" fill="currentColor" shapeRendering="crispEdges" aria-hidden="true"><path d="M12 0h3v1h1v3h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v1H5v1H4v1H0v-4h1v-1h1v-1h1V9h1V8h1V7h1V6h1V5h1V4h1V3h1V2h1V1h1zM1 13h2v2H1z"/></svg>
+              {JUDGE_MARKING_BADGES[c.markingBadge]}
+          </span>}
+          {c.skillFan && <span className="judge-marking-badge judge-fan-badge">
+            <SkillIcon skill={c.skillFan.toLowerCase()}/>{c.skillFan}
+          </span>}
+        </div>}
         <dl>
           {facts.map(([value, label]) => <div key={label}><dt><NumberText>{label}</NumberText></dt><dd>{value}</dd></div>)}
         </dl>
         <div className="badge-foot">
-          <div className="stamp"><span>{c.stamp}</span></div>
           <span className="org">{HASHTAG}</span>
         </div>
       </div>

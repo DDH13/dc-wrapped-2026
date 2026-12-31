@@ -491,7 +491,7 @@
 .arcade-rank .big-num { font-size:clamp(72px,25vw,124px); }
 @media(prefers-reduced-motion:no-preference) {
   .slide-area[data-motion="true"] .stairs .block:not(.ahead) { animation:stack-step .24s var(--step-delay) steps(6) backwards !important; transform-origin:bottom; }
-  .arcade-rank[data-motion="true"] .rank-number { animation:rank-flash .32s 1.91s backwards; }
+  :is(.arcade-rank,.arcade-judge-activity)[data-motion="true"] .rank-number { animation:rank-flash .32s 1.91s backwards; }
   .arcade-rank[data-effect="track"] [role=img],.arcade-progress[data-effect="track"] svg line { animation:ink-in .15s .28s backwards; }
   .arcade-progress[data-motion="true"] .step-line { stroke-dasharray:1; animation:trace 1.55s .42s linear backwards; }
   .arcade-progress[data-motion="true"] .step-point { animation:reveal-score .1s backwards; }

@@ -1,4 +1,5 @@
 import { fmt1 } from '../utils/format';
+import { SkillIcon } from './SkillIcon';
 import './skillRadar.css';
 
 const axes = [
@@ -6,11 +7,6 @@ const axes = [
   { key: 'style', label: 'Style', x: 87, y: 151, labelX: 50, labelY: 158, color: '#fe546f' },
   { key: 'strategy', label: 'Strategy', x: 213, y: 151, labelX: 250, labelY: 158, color: '#ffd080' },
 ];
-const skillIcons = {
-  content: 'M0 2h6v1h4V2h6v11h-6v1H6v-1H0zM2 4v7h4V4zM10 4v7h4V4zM7 5v7h2V5z',
-  style: 'M6 0h4v1h1v7h-1v1H6V8H5V1h1zM3 6h1v3h1v1h6V9h1V6h1v4h-1v1H9v3h3v2H4v-2h3v-3H4v-1H3z',
-  strategy: 'M5 0h2v1h3v1h2v2h1v5h-2V6H8v2H6v1H3V6h1V4h1zM8 8h3v4h2v2H3v-2h2v-2h2zM2 14h12v2H2z',
-};
 
 const center = { x: 150, y: 114 };
 const position = (axis, fraction) => ({
@@ -35,7 +31,7 @@ export function SkillRadar({ categories }) {
       {axes.map(axis => <g key={axis.key}
         transform={'translate(' + (axis.labelX - 16) + ' ' + (axis.labelY - 8) + ') scale(2)'}
         fill={axis.color} shapeRendering="crispEdges" aria-hidden="true">
-        <path d={skillIcons[axis.key]}/>
+        <SkillIcon skill={axis.key} width="16" height="16" style={{ color: axis.color }}/>
       </g>)}
     </svg>
   );

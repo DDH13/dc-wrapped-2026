@@ -1,5 +1,24 @@
 import { useLayoutEffect, useRef } from 'react';
 import { ordinal } from '../utils/format';
+import { NumberText } from './NumberText';
+
+export function RankTrack({ rank, total }) {
+  const position = 100 * (total - rank) / Math.max(1, total - 1);
+  return (
+    <>
+      <div className="rank-track" role="img" aria-label={`Ranked ${ordinal(rank)} of ${total}`}
+        style={{ '--position': position + '%' }}>
+        <div className="track-segments" aria-hidden="true">
+          {Array.from({ length: 20 }, (_, i) => <i key={i}/>)}
+        </div>
+        <span className="finish-line" aria-hidden="true"/>
+      </div>
+      <div className="legend" style={{ marginTop: 8, justifyContent: 'space-between' }}>
+        <span><NumberText>{ordinal(total)}</NumberText></span><span><NumberText>1st</NumberText></span>
+      </div>
+    </>
+  );
+}
 
 export function RankNumber({ value, start }) {
   const ref = useRef(null);

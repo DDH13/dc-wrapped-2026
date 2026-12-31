@@ -13,7 +13,7 @@ export const handoffs = {
   'league/debater-card': ['.league-stamp', '.card'],
   'debater-card/closing': ['.card', '.classroom-scene'],
   // Every seat they filled becomes an hour on the dial.
-  'judge-rounds/judge-hours': ['.s [role="img"] > .pop', '.tick:not(.lap)'],
+  'judge-rounds/judge-hours': ['.s [role="img"] > .pop', '[data-clock-ring="1"] .clock-slot'],
 };
 
 export function movePiece(pair, node, rect, target, i, targetCount) {

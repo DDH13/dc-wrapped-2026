@@ -1,13 +1,13 @@
 import { NumberText } from '../ui/NumberText';
 import { ClassroomScene } from '../ui/ClassroomScene';
 import { useLayoutEffect, useRef } from 'react';
-import { RankNumber } from '../ui/RankNumber';
+import { RankNumber, RankTrack } from '../ui/RankNumber';
 import { CellGrid, PercentileStrip, StepChart } from '../ui/Charts';
 import { Medal } from '../ui/Arcade';
 import './alternates.css';
 
 import {
-  FINISH_LABEL, fmt1, lowerHalf, ordinal, plural, roundLabel, signed, topShare, tournamentShort,
+  FINISH_LABEL, fmt1, lowerHalf, plural, roundLabel, signed, topShare, tournamentShort,
 } from '../utils/format';
 
 export function WelcomeSlide({ slide }) {
@@ -509,14 +509,7 @@ export function RankSlide({ slide }) {
       </p>
       {pct != null && (
         <div className="rise d3" style={{ marginTop: 28 }}>
-          <div className="rank-track" role="img" aria-label={`Ranked ${ordinal(rank)} of ${ranked}`}
-            style={{ '--position': (100 * (ranked - rank) / Math.max(1, ranked - 1)) + '%' }}>
-            <div className="track-segments" aria-hidden="true">
-              {Array.from({ length: 20 }, (_, i) => <i key={i}/>)}
-            </div>
-            <span className="finish-line" aria-hidden="true"/>
-          </div>
-          <div className="legend" style={{ marginTop: 8, justifyContent: 'space-between' }}><span><NumberText>{ordinal(ranked)}</NumberText></span><span><NumberText>1st</NumberText></span></div>
+          <RankTrack rank={rank} total={ranked}/>
         </div>
       )}
       <div className="stat-rows s-foot rise d4">

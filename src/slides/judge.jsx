@@ -1,10 +1,21 @@
+import { useLayoutEffect, useRef, useState } from 'react';
 import { NumberText } from '../ui/NumberText';
-import { CellGrid, PercentileStrip } from '../ui/Charts';
-import { RankNumber } from '../ui/RankNumber';
+import { CellGrid } from '../ui/Charts';
+import { RankNumber, RankTrack } from '../ui/RankNumber';
 import { ClassroomScene } from '../ui/ClassroomScene';
 import { RedPen } from '../ui/JudgeArt';
 import { JUDGE_ROUND_MINUTES } from '../constants';
 import { fmt1, plural, signed, topShare } from '../utils/format';
+
+export function JudgeTeaserSlide({ slide }) {
+  const { setup, line } = slide.data;
+  return (
+    <div className="s jw judge-teaser">
+      <p className="judge-teaser-setup">{setup}</p>
+      <h2 className="judge-teaser-line">{line}</h2>
+    </div>
+  );
+}
 
 export function JudgeWelcomeSlide({ slide }) {
   const { firstName, rounds, tournaments } = slide.data;
@@ -41,56 +52,94 @@ export function JudgeRoundsSlide({ slide }) {
         <span><span className="sw" style={{ background: 'var(--white)' }} /><NumberText>{prelims}</NumberText> prelims</span>
         <span><span className="sw" style={{ background: 'var(--red)' }} /><NumberText>{plural(elims, 'out-round')}</NumberText></span>
       </div>
-      <div className="stat-rows s-foot rise d4">
-        <div className="stat-row"><span className="k">Tournaments</span><span className="v">{tournaments}</span></div>
-        {chaired > 0 && <div className="stat-row"><span className="k">Rounds you chaired</span><span className="v red">{chaired}</span></div>}
-      </div>
+      <dl className="s-foot judge-round-pills">
+        <div className="judge-round-pill"><dt>Tournaments</dt><dd>{tournaments}</dd></div>
+        {chaired > 0 && <div className="judge-round-pill"><dt>Chaired rounds</dt><dd>{chaired}</dd></div>}
+      </dl>
     </div>
   );
 }
 
-// 24 blocks on a circle, snapped to a 2px grid. Block 0 is just past twelve o'clock.
-const HOUR_BLOCKS = Array.from({ length: 24 }, (_, i) => {
-  const a = ((i + 0.5) / 24) * 2 * Math.PI;
-  const snap = (v) => Math.round(v / 2) * 2;
-  return { x: snap(130 + Math.sin(a) * 112 - 11), y: snap(130 - Math.cos(a) * 112 - 11) };
-});
+const MINUTES_PER_DAY = 24 * 60;
+const CLOCK_RINGS = [
+  { radius: 114, size: 20, color: 'var(--honey)' },
+  { radius: 87, size: 16, color: 'var(--paprika)' },
+  { radius: 62, size: 12, color: 'var(--petrol-2)' },
+].map(({ radius, size, color }) => ({
+  size,
+  color,
+  blocks: Array.from({ length: 24 }, (_, hour) => {
+    const angle = ((hour + 0.5) / 24) * 2 * Math.PI;
+    const snap = value => Math.round(value / 2) * 2;
+    return {
+      x: snap(130 + Math.sin(angle) * radius - size / 2),
+      y: snap(130 - Math.cos(angle) * radius - size / 2),
+    };
+  }),
+}));
 
-function HourBlock({ className, i, x, y, fill, color }) {
-  const h = Math.max(2, Math.round(22 * fill));
+function HourBlock({ x, y, size, fill, color }) {
+  const height = Math.round(size * fill);
   return (
-    <g className={className} style={{ '--i': i }}>
-      <rect x={x} y={y + 22 - h} width="22" height={h} fill={color} />
-      {fill === 1 && <path d={`M${x} ${y}h22v3h-19v19h-3z`} fill="#F5E2CE" opacity=".55" />}
+    <g>
+      <rect className="clock-slot" x={x} y={y} width={size} height={size} fill="var(--biscuit)" opacity=".55" />
+      {height > 0 && <rect x={x} y={y + size - height} width={size} height={height} fill={color} />}
+      {height === size && <path d={`M${x} ${y}h${size}v2h${2 - size}v${size - 2}h-2z`} fill="var(--crumpet)" opacity=".55" />}
     </g>
   );
 }
 
 export function JudgeHoursSlide({ slide }) {
-  const { rounds, minutes, h, m, text } = slide.data;
-  const lap = Math.floor(h / 24);
-  const inLap = (minutes % 1440) / 60;
+  const { rounds, minutes, text } = slide.data;
+  const dial = useRef(null);
+  const [elapsed, setElapsed] = useState(null);
+  const shown = elapsed ?? minutes;
+  const dialLimit = CLOCK_RINGS.length * MINUTES_PER_DAY;
+  const ringCount = Math.min(CLOCK_RINGS.length, Math.max(1, Math.ceil(minutes / MINUTES_PER_DAY)));
+  const shownHours = Math.floor(shown / 60);
+  const shownMinutes = shown % 60;
+
+  useLayoutEffect(() => {
+    const animation = dial.current.getAnimations().find(item => item.animationName === 'judge-clock-sweep');
+    if (!animation) return;
+    let frame;
+    function updateDial() {
+      // The same CSS clock drives the dial and readout and follows the slideshow's pause state.
+      const progress = animation.effect.getComputedTiming().progress;
+      if (progress == null && animation.playState === 'idle') {
+        setElapsed(null);
+        return;
+      }
+      setElapsed(Math.floor(minutes * (progress ?? 0)));
+      if ((progress ?? 0) < 1) frame = requestAnimationFrame(updateDial);
+    }
+    updateDial();
+    return () => cancelAnimationFrame(frame);
+  }, [minutes]);
+
   const line = minutes >= 1440 ? 'More than a full day of other people’s speeches.'
     : minutes >= 1440 * 0.8 ? 'Almost a whole day of other people’s speeches.'
       : 'All of it other people’s speeches.';
   return (
     <div className="s jw jw-hours">
       <p className="ask in">You sat and listened for</p>
-      <div className="clock" role="img" aria-label={`${text} of speeches, drawn on a 24 hour dial`}>
-        <svg viewBox="0 0 260 260" shapeRendering="crispEdges" aria-hidden="true">
-          {HOUR_BLOCKS.map(({ x, y }, i) => {
-            const fill = Math.max(0, Math.min(1, inLap - i));
-            return (
-              <g key={i}>
-                <rect x={x} y={y} width="22" height="22" fill="#1F4E5A" />
-                {lap > 0 && <HourBlock className="tick" i={i} x={x} y={y} fill={1} color="#E5A657" />}
-                {fill > 0 && <HourBlock className={lap ? 'tick lap' : 'tick'} i={i} x={x} y={y} fill={fill} color={lap ? '#B53324' : '#E5A657'} />}
-              </g>
-            );
-          })}
+      <div className="clock" data-ring-count={ringCount} role="img" aria-label={`${text} of speeches. Each ring represents 24 hours.${minutes > dialLimit ? ' The dial shows the first 72 hours.' : ''}`}>
+        <svg ref={dial} viewBox="0 0 260 260" shapeRendering="crispEdges" aria-hidden="true">
+          {CLOCK_RINGS.slice(0, ringCount).map(({ size, color, blocks }, ring) => (
+            <g key={color} data-clock-ring={ring + 1}>
+              {blocks.map(({ x, y }, hour) => (
+                <HourBlock key={hour} x={x} y={y} size={size} color={color}
+                  fill={Math.min(1, Math.max(0, (shown - ring * MINUTES_PER_DAY) / 60 - hour))} />
+              ))}
+            </g>
+          ))}
         </svg>
-        <strong className="hero">{h > 0 && <span>{h}<small>h</small></span>}{m > 0 && <span>{m}<small>m</small></span>}</strong>
+        <strong className="hero" aria-hidden="true">
+          <span>{shownHours}<small>h</small></span>
+          <span>{String(shownMinutes).padStart(2, '0')}<small>m</small></span>
+        </strong>
       </div>
+      <p className="note">24h per ring{minutes > dialLimit && ' · First 72h shown'}</p>
       <h2 className="say in late">{line}</h2>
       <p className="note"><NumberText>{plural(rounds, 'round')}</NumberText> at <NumberText>{JUDGE_ROUND_MINUTES}</NumberText> minutes of speeches each</p>
     </div>
@@ -103,10 +152,10 @@ export function JudgeActivitySlide({ slide }) {
   return (
     <div className="s">
       <p className="eyebrow rise">Of <NumberText>{judges}</NumberText> adjudicators, you were the</p>
-      <div className="hero-num rise d1"><span className="big-num"><RankNumber value={rank}/></span></div>
+      <div className="hero-num rise d1"><span className="big-num"><RankNumber value={rank} start={judges}/></span></div>
       <p className="body rise d2" style={{ marginTop: 8 }}>most active this season · <b className="red-ink">top <NumberText>{topShare(pct) + '%'}</NumberText></b></p>
       <div className="rise d3" style={{ marginTop: 28 }}>
-        <PercentileStrip value={pct} label={`More active than ${Math.round(pct)}% of adjudicators`} />
+        <RankTrack rank={rank} total={judges}/>
       </div>
       <p className="body s-foot rise d4">
         {pct >= 90 ? 'Tournaments run on judges like you. Thank you.' : pct >= 60 ? 'A regular on the circuit. Thank you for showing up.' : 'Every round needs a panel. Thanks for being on it.'}
@@ -186,7 +235,7 @@ export function JudgeLeaningSlide({ slide }) {
     <div className="s jw jw-leaning">
       <h2 className="say in">What earns a little extra from you?</h2>
       <div className="msheet">
-        <div className="msheet-head"><span>Marking sheet</span><span><NumberText>{speeches}</NumberText> speeches</span></div>
+        <div className="msheet-head"><span>Scoring sheet</span><span><NumberText>{speeches}</NumberText> speeches</span></div>
         <div className="msheet-scale" aria-hidden="true"><span>You give less</span><span>You give more</span></div>
         {rows.map((r, i) => (
           <div className="trait" key={r.key} data-lead={r.key === lead || undefined} style={{ '--i': i }}>
@@ -202,7 +251,7 @@ export function JudgeLeaningSlide({ slide }) {
           <RedPen className="pen" />
         </div>
       </div>
-      <p className="note">Points above or below other judges for the same speakers, once your overall marking level is set aside.</p>
+      <p className="note">Points above or below other judges for the same speakers, after accounting for your overall scoring level.</p>
     </div>
   );
 }
@@ -230,6 +279,60 @@ export function JudgeVotesSlide({ slide }) {
         ))}
       </div>
       <p className="note">One card for every ballot you cast</p>
+    </div>
+  );
+}
+
+const dissentPercent = new Intl.NumberFormat('en', { style: 'percent', maximumFractionDigits: 1 });
+
+function SealedEnvelope() {
+  return (
+    <div className="dissent-envelope" aria-hidden="true">
+      <svg className="dissent-pocket" viewBox="0 0 100 60" shapeRendering="crispEdges">
+        <path fill="#A9764A" d="M0 0h100v60H0z"/>
+        <path fill="#DFBC94" d="M0 0l50 36L100 0v60H0z"/>
+        <path fill="#eac89e" stroke="#A9764A" d="M0 60l45-35h10l45 35"/>
+        <path fill="none" stroke="#60271C" strokeWidth="2" d="M1 1h98v58H1z"/>
+      </svg>
+      <svg className="dissent-flap" viewBox="0 0 100 60" shapeRendering="crispEdges">
+        <path fill="#A9764A" d="M2 3h96v4L54 40h-8L2 7z"/>
+        <path fill="#f2d5ab" stroke="#60271C" strokeWidth="1.5" d="M1 1h98v3L54 36h-8L1 4z"/>
+      </svg>
+      {['left', 'right'].map(side => (
+        <svg className={'dissent-wax ' + side} key={side} viewBox="0 0 24 24" shapeRendering="crispEdges">
+          <path fill="#762319" d="M7 1h10v2h4v4h2v10h-2v4h-4v2H7v-2H3v-4H1V7h2V3h4z"/>
+          <path fill="#B53324" d="M7 1h10v2h3v3h2v10h-2v3h-3v2H7v-2H4v-3H2V6h2V3h3z"/>
+          <path fill="none" stroke="#ed8152" d="M5 12V8h2V6h2V5h7v2h2v2"/>
+          <path fill="#F5E2CE" d="M7 11h2v2h2v-2h2V9h2V7h2v4h-2v2h-2v2h-2v2H9v-2H7z"/>
+        </svg>
+      ))}
+    </div>
+  );
+}
+
+export function JudgeDissentSlide({ slide }) {
+  const { percent, minority, total } = slide.data;
+  const rate = percent > 0 && percent < 0.1 ? '<0.1%' : dissentPercent.format(percent / 100);
+  return (
+    <div className="s jw jw-dissent">
+      <h2 className="say in">The sealed decision</h2>
+      <div className="dissent-scene">
+        <div className="dissent-ballot">
+          <div className="dissent-heading">Confidential ballot</div>
+          <p className="dissent-label">Your dissent rate</p>
+          <strong className="hero dissent-figure">{rate}</strong>
+          <div className="dissent-fold">
+            {total != null ? <><NumberText>{minority}</NumberText> of <NumberText>{plural(total, 'vote')}</NumberText> in the minority</>
+              : 'Votes in the minority'}
+          </div>
+        </div>
+        <SealedEnvelope />
+      </div>
+      <p className="dissent-caption">
+        {percent === 0 ? 'You voted with the majority every time.'
+          : minority != null ? <>{minority === 1 ? 'Once' : minority + ' times'} you saw the round differently.</>
+            : 'Some calls went the other way.'}
+      </p>
     </div>
   );
 }

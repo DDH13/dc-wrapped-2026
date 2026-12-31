@@ -8,6 +8,13 @@ const MIN_VOTES = 5;
 const MAX_NOTICES = 9;
 const LEANING_THRESHOLD = 0.3; // the tracker's own threshold for naming a speaker type
 const STAGE_NAMES = { double_octo: 'double octo', octo: 'octo', quarter: 'quarter', semi: 'semi', final: 'final' };
+const JUDGE_TEASERS = {
+  'judge-activity': { setup: 'Nobody forced you to do this.', line: 'So where did you rank?' },
+  'judge-scores': { setup: 'You spent all year scoring speeches.', line: 'Time to score your scoring.' },
+  'judge-magnitude': { setup: 'You handed in the ballot.', line: 'How did your scores compare?' },
+  'judge-leaning': { setup: 'A good speech can win you over.', line: 'What drove your scores?' },
+  'judge-votes': { setup: 'Prop has a theory. So does Opp.', line: 'Where did your votes go?' },
+};
 
 /** The furthest main-bracket stage they judged. `rounds_judged` lists the earliest stage first. */
 function deepestStage(roundsJudged, outRounds) {
@@ -77,6 +84,17 @@ function benchVotes(decisions) {
   return prop + opp >= MIN_VOTES ? { prop, opp } : null;
 }
 
+function dissentFacts(decisions, rate) {
+  const { minority, with_majority: majority } = decisions ?? {};
+  const hasCounts = [minority, majority].every(count => Number.isInteger(count) && count >= 0) && minority + majority > 0;
+  const total = hasCounts ? minority + majority : null;
+  const countRate = total ? 100 * minority / total : null;
+  const percent = Number.isFinite(rate) && rate >= 0 && rate <= 100 ? rate : countRate;
+  if (percent == null) return null;
+  const countsMatch = countRate != null && Math.round(countRate * 10) === Math.round(percent * 10);
+  return { percent, minority: countsMatch ? minority : null, total: countsMatch ? total : null };
+}
+
 export function mapJudgeToWrapped(payload) {
   const { page, stats } = payload;
   const firstName = payload.first_name || page.judge.name.split(' ')[0];
@@ -89,6 +107,7 @@ export function mapJudgeToWrapped(payload) {
   const scores = speakerScores(page.positions, average);
   const leaning = categoryLeaning(page.categories);
   const votes = benchVotes(page.decisions);
+  const dissent = dissentFacts(page.decisions, page.summary.dissent_rate?.value);
 
   const card = {
     name: page.judge.name,
@@ -99,12 +118,19 @@ export function mapJudgeToWrapped(payload) {
     rank,
     judges: stats.judges_total,
     average: average.value,
-    stamp: leaning?.lead ? leaning.stamp : 'On the panel',
+    skillFan: leaning?.lead ? leaning.rows.find(row => row.key === leaning.lead).label : null,
     markingBadge: markingBadge(page.summary.marking_split),
   };
 
   const slides = [];
-  const add = (type, label, data, extra = {}) => slides.push({ id: `${type}-${slides.length}`, type, label, data, ...extra });
+  const add = (type, label, data, extra = {}) => {
+    const teaser = JUDGE_TEASERS[type];
+    // One teaser leads into the pair of marking slides, even when only one is available.
+    if (teaser && slides.at(-1)?.type !== type) {
+      slides.push({ id: `teaser-${type}`, type: 'judge-teaser', label: 'Up next', data: teaser, duration: 4000 });
+    }
+    slides.push({ id: `${type}-${slides.length}`, type, label, data, ...extra });
+  };
 
   add('judge-welcome', 'Welcome', { firstName, rounds: total, tournaments: stats.tournaments_judged });
   if (total > 0) {
@@ -133,14 +159,19 @@ export function mapJudgeToWrapped(payload) {
     }
   }
   if (notices) add('judge-tournaments', 'Noticeboard', notices);
-  if (scores) add('judge-scores', 'Your average mark', scores);
+  if (scores) add('judge-scores', 'Your average score', scores);
+  const markingSplit = page.summary.marking_split;
   for (const [kind, metric, count] of [
     ['harsh', page.summary.harshness, stats.harshness_count],
     ['lenient', page.summary.leniency, stats.leniency_count],
   ]) {
     if (count > 0 && Number.isFinite(metric?.value)) {
+      const validTotal = total => Number.isInteger(total) && total >= count;
+      const considered = validTotal(stats.speeches_considered) ? stats.speeches_considered
+        : markingSplit?.[kind] === count && validTotal(markingSplit.speeches) ? markingSplit.speeches
+          : null;
       add('judge-magnitude', kind === 'harsh' ? 'The red pen' : 'Feeling generous', {
-        kind, value: metric.value, count, field: metric.field_mean ?? null,
+        kind, value: metric.value, count, considered,
       });
     }
   }
@@ -152,6 +183,7 @@ export function mapJudgeToWrapped(payload) {
   }
   if (leaning) add('judge-leaning', 'What you reward', leaning, { duration: DENSE_SLIDE_DURATION });
   if (votes) add('judge-votes', 'Two benches', votes);
+  if (dissent) add('judge-dissent', 'Dissenting votes', dissent);
   add('judge-card', 'Your card', card, { hold: true });
   add('closing', 'That’s a wrap', { firstName, judge: true }, { hold: true });
 

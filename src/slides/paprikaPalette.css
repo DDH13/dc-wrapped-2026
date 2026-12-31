@@ -350,19 +350,19 @@ html[data-theme="paprika"] .arcade-furthest .stairs .ahead::before { background:
 html[data-theme="paprika"] .arcade-furthest .stage-token .prize { filter:drop-shadow(0 3px #a9764a); }
 
 /* Ranking track and season comparisons use the same warm paper and inset edges. */
-html[data-theme="paprika"] .arcade-rank .rank-track {
+html[data-theme="paprika"] .rank-track {
  outline:1px solid #a9764a;
  box-shadow:0 2px #fff6e6,inset 0 2px #a9764a;
 }
-html[data-theme="paprika"] .arcade-rank .track-segments { background:#f5e2ce; }
-html[data-theme="paprika"] .arcade-rank .track-segments i {
+html[data-theme="paprika"] .track-segments { background:#f5e2ce; }
+html[data-theme="paprika"] .track-segments i {
  background:#dfbc94;box-shadow:inset 0 2px #c99f77,inset 0 -3px #b58b65;
 }
-html[data-theme="paprika"] .arcade-rank .track-segments::after {
+html[data-theme="paprika"] .track-segments::after {
  background:#1f4e5a;box-shadow:inset 0 2px #4f8582,inset 0 -3px #143740;
 }
-html[data-theme="paprika"] .arcade-rank .rank-track::after { background:#b53324; }
-html[data-theme="paprika"] .arcade-rank .finish-line {
+html[data-theme="paprika"] .rank-track::after { background:#b53324; }
+html[data-theme="paprika"] .rank-track .finish-line {
  background:repeating-conic-gradient(#fff6e6 0 25%,#60271c 0 50%) 0 0 / 12px 12px;
  border:1px solid #a9764a;
 }

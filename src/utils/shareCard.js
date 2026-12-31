@@ -1,46 +1,61 @@
-import { toPng } from 'html-to-image';
+import { toBlob } from 'html-to-image';
 
-const SITE = 'https://dc-wrapped-ui.pages.dev';
+export async function prepareCard(node, filename) {
+  await document.fonts.ready;
+  if (!node.isConnected) return null;
 
-/** PNG data URL of `node` at 2x, using the exact dimensions of the card. */
-export function captureCard(node) {
-  return toPng(node, {
-    pixelRatio: 2,
-    backgroundColor: getComputedStyle(node).backgroundColor,
-    style: { margin: '0', maxWidth: 'none', boxSizing: 'border-box' },
-    width: node.offsetWidth,
-    height: node.offsetHeight,
-    cacheBust: true,
+  // Capture a settled copy while the visible card plays its entrance animation.
+  const copy = node.cloneNode(true);
+  // cloneNode copies canvas elements without their pixels, including the judge portrait.
+  const canvases = copy.querySelectorAll('canvas');
+  node.querySelectorAll('canvas').forEach((canvas, index) => {
+    canvases[index].getContext('2d').drawImage(canvas, 0, 0);
   });
+  copy.classList.add('card-export');
+  copy.setAttribute('aria-hidden', 'true');
+  Object.assign(copy.style, {
+    position: 'fixed', left: '0', top: '0', margin: '0', transform: 'translateX(-10000px)',
+    width: node.offsetWidth + 'px', height: node.offsetHeight + 'px',
+  });
+  node.after(copy);
+  try {
+    const blob = await toBlob(copy, {
+      pixelRatio: 2,
+      backgroundColor: getComputedStyle(copy).backgroundColor,
+      style: { position: 'relative', transform: 'none', maxWidth: 'none', boxSizing: 'border-box' },
+      width: copy.offsetWidth,
+      height: copy.offsetHeight,
+    });
+    if (!blob) throw new Error('Card export failed');
+    return new File([blob], filename, { type: 'image/png' });
+  } finally {
+    copy.remove();
+  }
 }
 
-function download(dataUrl, filename) {
-  const a = document.createElement('a');
-  a.href = dataUrl;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+function download(file) {
+  const link = document.createElement('a');
+  const url = URL.createObjectURL(file);
+  link.href = url;
+  link.download = file.name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
-/**
- * mode 'share' uses the share sheet when the browser can share files, else downloads.
- * mode 'save' always downloads. Returns a short message for the toast.
- */
-export async function shareCard(node, { filename, title, mode = 'share' }) {
-  const dataUrl = await captureCard(node);
-  if (mode === 'share' && navigator.canShare) {
-    const blob = await (await fetch(dataUrl)).blob();
-    const file = new File([blob], filename, { type: 'image/png' });
-    if (navigator.canShare({ files: [file] })) {
-      try {
-        await navigator.share({ files: [file], title, text: `${title} · ${SITE}` });
+export async function shareCard(file, mode = 'share') {
+  const payload = { files: [file] };
+  if (mode === 'share' && navigator.share) {
+    try {
+      if (!navigator.canShare || navigator.canShare(payload)) {
+        await navigator.share(payload);
         return null;
-      } catch (err) {
-        if (err.name === 'AbortError') return null;
       }
+    } catch (err) {
+      if (err.name === 'AbortError') return null;
     }
   }
-  download(dataUrl, filename);
-  return mode === 'share' ? 'Image saved. Post it with #DCWrapped2026.' : 'Image saved.';
+  download(file);
+  return mode === 'share' ? 'Sharing unavailable. Card downloaded.' : 'Image saved.';
 }

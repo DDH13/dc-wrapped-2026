@@ -68,9 +68,9 @@ export const questions = [
     text: 'With limited time, it\'s more important to cover logical gaps than to craft strong rhetoric.',
     options: [
       { value: 1, label: 'Strongly Disagree', scores: { manner: 50 } },
-      { value: 2, label: 'Disagree', scores: { manner: -25 } },
+      { value: 2, label: 'Disagree', scores: { manner: 25 } },
       { value: 3, label: 'Neutral', scores: { manner: 0 } },
-      { value: 4, label: 'Agree', scores: { manner: 25 } },
+      { value: 4, label: 'Agree', scores: { manner: -25 } },
       { value: 5, label: 'Strongly Agree', scores: { manner: -50 } }
     ]
   },
@@ -553,8 +553,6 @@ export const personalityTypes = {
     traits: ['Energetic', 'Creative', 'Adaptive', 'High-Pressure'],
     strengths: ['Quick reframing', 'High-energy delivery', 'Adaptability', 'Pressure'],
     advice: 'Your spontaneity is your strength. Ensure your creative reframes are grounded in solid logic.',
-    icon: '⚡',
-    color: '#F59E0B',
     code: 'FCAO'
   },
   'visionary': {
@@ -564,8 +562,6 @@ export const personalityTypes = {
     traits: ['Vivid', 'Compelling', 'Focused', 'Creative'],
     strengths: ['Vivid case painting', 'Compelling narrative', 'Focus control', 'Vision maintenance'],
     advice: 'Your vision is captivating. Be ready to defend the core of your narrative against technical nitpicking.',
-    icon: '🎨',
-    color: '#EC4899',
     code: 'FCRD'
   },
   'maverick': {
@@ -575,8 +571,6 @@ export const personalityTypes = {
     traits: ['Chaotic', 'Witty', 'High-Energy', 'Defensive Framing'],
     strengths: ['Narrative protection', 'Witty reframing', 'Chaos management', 'Unique perspective'],
     advice: 'Your chaos is a shield. Channel it strategically so judges understand the intent behind the subversion.',
-    icon: '🌪️',
-    color: '#F97316',
     code: 'FCAD'
   },
   'showrunner': {
@@ -586,8 +580,6 @@ export const personalityTypes = {
     traits: ['Polished', 'Bold', 'Memorable', 'Aggressive Narrative'],
     strengths: ['Compelling construction', 'Memorable delivery', 'Strong case design', 'Offensive flair'],
     advice: 'Your polished cases are impressive. Use your flair to not just build your world, but actively dismantle theirs.',
-    icon: '🎭',
-    color: '#D946EF',
     code: 'FCRO'
   },
   'strategist': {
@@ -597,8 +589,6 @@ export const personalityTypes = {
     traits: ['Strategic', 'Engaging', 'Methodical', 'Adaptive'],
     strengths: ['Balanced structure', 'Smooth adaptations', 'Aggressive offense', 'Audience engagement'],
     advice: 'You have the best of both worlds. Use your strategic foundation to make bold moves with confidence.',
-    icon: '🎯',
-    color: '#3B82F6',
     code: 'FMAO'
   },
   'duelist': {
@@ -608,8 +598,6 @@ export const personalityTypes = {
     traits: ['Sharp', 'Commanding', 'Technical', 'Protective'],
     strengths: ['Sharp rebuttals', 'Commanding presence', 'Logical shielding', 'High-stakes handling'],
     advice: 'Your dueling skills are formidable. Use your presence to shield your case from the opponents\' best attacks.',
-    icon: '⚔️',
-    color: '#DC2626',
     code: 'FMAD'
   },
   'mercenary': {
@@ -619,8 +607,6 @@ export const personalityTypes = {
     traits: ['Clinical', 'Rhetorical', 'Precise', 'Aggressive'],
     strengths: ['Strategic argument dismantling', 'Systematic offense', 'Persuasive logic', 'Clean execution'],
     advice: 'Your precision is strong. Pair your systematic attacks with a clear narrative so judges understand the strategic intent.',
-    icon: '🏹',
-    color: '#B91C1C',
     code: 'FMRO'
   },
   'sentinel': {
@@ -630,8 +616,6 @@ export const personalityTypes = {
     traits: ['Polished', 'Rhetorical', 'Moral', 'Rigid'],
     strengths: ['Gold-standard case', 'Strong rhetoric', 'Moral positioning', 'Polished delivery'],
     advice: 'Your rhetorical power is undeniable. Ensure your logical substance is as heavy as your moral weight.',
-    icon: '👑',
-    color: '#EAB308',
     code: 'FMRD'
   },
 
@@ -643,8 +627,6 @@ export const personalityTypes = {
     traits: ['Unconventional', 'Undermining', 'Technical', 'Adaptive'],
     strengths: ['Premise undermining', 'Unconventional angles', 'Redirection', 'Technical disruption'],
     advice: 'Your weird angles are powerful. Explain them clearly so judges see the brilliance, not just the complexity.',
-    icon: '💥',
-    color: '#A855F7',
     code: 'TCAO'
   },
   'innovator': {
@@ -654,8 +636,6 @@ export const personalityTypes = {
     traits: ['Technical', 'Creative', 'Seamless', 'Protective'],
     strengths: ['Clever argument angles', 'Seamless integration', 'Adaptive defense', 'Nuanced logic'],
     advice: 'Your technical creativity is a great shield. Don\'t let the novelty of your defense distract from the main clash.',
-    icon: '💡',
-    color: '#06B6D4',
     code: 'TCAD'
   },
   'hunter': {
@@ -665,8 +645,6 @@ export const personalityTypes = {
     traits: ['Novel', 'Technical', 'Rigid Offense', 'Incisive'],
     strengths: ['Unique attacks', 'Logical persistence', 'Deep analysis', 'Predatory logic'],
     advice: 'You are great at finding the gap. Just remember to check if the opponent has moved before you strike.',
-    icon: '🦅',
-    color: '#7C3AED',
     code: 'TCRO'
   },
   'architect': {
@@ -676,8 +654,6 @@ export const personalityTypes = {
     traits: ['Elegant', 'Novel', 'Technical', 'Structural'],
     strengths: ['Elegant design', 'Novel approaches', 'Complex analysis', 'Airtight construction'],
     advice: 'Your designs are masterful. Ensure they aren\'t so complex that the judge loses the "why" behind the "how".',
-    icon: '🏗️',
-    color: '#10B981',
     code: 'TCRD'
   },
   'analyst': {
@@ -687,8 +663,6 @@ export const personalityTypes = {
     traits: ['Analytical', 'Methodical', 'Precise', 'Adaptive'],
     strengths: ['Clash tracking', 'Efficient restructuring', 'Logical adaptation', 'Lethal precision'],
     advice: 'Your analytical mind is a weapon. Use it to dominate clash rounds and surgically remove the opponent\'s case.',
-    icon: '🔬',
-    color: '#0891B2',
     code: 'TMAO'
   },
   'guardian': {
@@ -698,8 +672,6 @@ export const personalityTypes = {
     traits: ['Protective', 'Logical', 'Methodical', 'Adaptive'],
     strengths: ['Logical shielding', 'Real-time defense', 'Burden shifting', 'Case maintenance'],
     advice: 'Your defensive shields are impressive. Balance them with offensive pressure so you aren\'t just reacting.',
-    icon: '🛡️',
-    color: '#059669',
     code: 'TMAD'
   },
   'assassin': {
@@ -709,8 +681,6 @@ export const personalityTypes = {
     traits: ['Clinical', 'Systematic', 'Precise', 'Cold'],
     strengths: ['Gap detection', 'Systematic approach', 'Cold logic', 'Efficiency'],
     advice: 'Your precision is devastating. Remember to make your logic "human" enough for the judge to want to vote for it.',
-    icon: '🗡️',
-    color: '#475569',
     code: 'TMRO'
   },
   'fortress': {
@@ -720,8 +690,6 @@ export const personalityTypes = {
     traits: ['Impenetrable', 'Logical', 'Systematic', 'Bulletproof'],
     strengths: ['Airtight logic', 'No gaps', 'Repeatable systems', 'Consistency'],
     advice: 'Your fortress is strong. Consider adding some "counter-attacks" so you don\'t win by default.',
-    icon: '🏰',
-    color: '#1E293B',
     code: 'TMRD'
   }
 };

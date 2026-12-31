@@ -16,7 +16,9 @@ function BackLink({ onClick, children = '◂ Back' }) {
   );
 }
 
-export function Landing({ onSelectRole, onStartQuiz, onViewSavedResults, hasSavedQuiz, onViewPersonalities }) {
+const QUIZ_LINK = { new: 'Personality quiz', started: 'Continue the quiz', finished: 'My quiz result' };
+
+export function Landing({ onSelectRole, onStartQuiz, quizStatus, onViewPersonalities }) {
   return (
     <div className="screen">
       <div className="screen-top" style={{ fontSize: 13, color: 'var(--dim)' }}>
@@ -33,8 +35,8 @@ export function Landing({ onSelectRole, onStartQuiz, onViewSavedResults, hasSave
         <button type="button" className="cta" onClick={() => onSelectRole('debater')}><span>I debated</span><Arrow /></button>
         <button type="button" className="ghost" onClick={() => onSelectRole('judge')}><span>I judged</span><Arrow /></button>
         <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
-          <button type="button" className="link-btn" onClick={hasSavedQuiz ? onViewSavedResults : onStartQuiz}>
-            {hasSavedQuiz ? 'My quiz result' : 'Personality quiz'}
+          <button type="button" className="link-btn" onClick={onStartQuiz}>
+            {QUIZ_LINK[quizStatus]}
           </button>
           <button type="button" className="link-btn" onClick={onViewPersonalities}>All 16 speaker types</button>
         </div>

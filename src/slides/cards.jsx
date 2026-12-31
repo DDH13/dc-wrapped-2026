@@ -1,60 +1,14 @@
 import { SkillRadar } from '../ui/SkillRadar';
 import { SkillIcon } from '../ui/SkillIcon';
 import { CardPortrait, PortraitPicker } from '../ui/CardPortrait';
-import { useEffect, useRef, useState } from 'react';
-import { HASHTAG, ORG_NAME, SEASON } from '../constants';
+import { useState } from 'react';
+import { HASHTAG, SEASON } from '../constants';
 import { ClassroomScene } from '../ui/ClassroomScene';
 import { NumberText } from '../ui/NumberText';
 import { PixelLogo } from '../ui/Pixel';
 import { FINISH_LABEL, fmt1, ordinal } from '../utils/format';
-import { prepareCard, shareCard } from '../utils/shareCard';
-
-function useShare(filename, toast) {
-  const ref = useRef(null);
-  const [file, setFile] = useState(null);
-  const [busy, setBusy] = useState(false);
-  const preparing = file?.filename !== filename;
-  // Prepare the PNG before the tap so the native share call keeps user activation.
-  useEffect(() => {
-    let active = true;
-    prepareCard(ref.current, filename)
-      .then(image => { if (active) setFile({ filename, image }); })
-      .catch(error => {
-        console.error(error);
-        if (active) setFile({ filename, image: null });
-      });
-    return () => { active = false; };
-  }, [filename]);
-
-  const run = async (mode) => {
-    if (!ref.current || busy || preparing) return;
-    setBusy(true);
-    try {
-      const image = file?.image ?? await prepareCard(ref.current, filename);
-      const msg = await shareCard(image, mode);
-      if (msg) toast(msg);
-    } catch (err) {
-      console.error(err);
-      toast('Couldn’t make the image. Try a screenshot instead.');
-    } finally {
-      setBusy(false);
-    }
-  };
-  return { ref, busy: busy || preparing, run };
-}
-
-function CardShell({ cardRef, role, children }) {
-  return (
-    <div ref={cardRef} className="card">
-      <div className="card-head">
-        <span className="px">DC Wrapped {SEASON}</span>
-        <PixelLogo size={30} circle="var(--white)" slash="var(--red)" />
-      </div>
-      {children}
-      <div className="card-foot"><span>{ORG_NAME} · {role}</span><span>{HASHTAG}</span></div>
-    </div>
-  );
-}
+import { CardShell } from '../ui/CardShell';
+import { useShare } from '../utils/useShare';
 
 function Actions({ share, replayIndex, actions }) {
   return (

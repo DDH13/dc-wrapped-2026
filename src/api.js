@@ -1,15 +1,13 @@
 // Wrapped data comes from debate-tracker-v2 (GET /api/v1/wrapped/{debater|judge}?email=).
-// The personality quiz still saves to the 2025 API, under its own env var; without it the
-// quiz keeps results on this device only.
+// Quiz results are saved there too; without an API the quiz keeps them on this device only.
 
 export class NotFoundError extends Error {}
 export class NetworkError extends Error {}
 export class RateLimitError extends Error {}
 
 const apiDomain = () => import.meta.env.VITE_API_DOMAIN;
-const quizDomain = () => import.meta.env.VITE_QUIZ_API_DOMAIN;
 
-export const quizSavingEnabled = Boolean(import.meta.env.VITE_QUIZ_API_DOMAIN);
+export const quizSavingEnabled = Boolean(import.meta.env.VITE_API_DOMAIN);
 
 const LOOKUP_TIMEOUT = 60000; // ms: the first request after a quiet spell can take about 30 s
 
@@ -34,52 +32,21 @@ export async function fetchWrapped(role, email) {
   }
 }
 
-/**
- * Save quiz results for a user
- * @param {string} identifier - Email
- * @param {string} userType - 'debater' or 'judge'
- * @param {object} quizData - Quiz results data
- */
-export async function saveQuizResults(identifier, userType, quizData) {
-  const domain = quizDomain();
-  if (!domain) throw new Error('Saving quiz results is not available right now.');
-
-  const endpoint = userType === 'judge'
-    ? `/api/v1/judges/personality/${encodeURIComponent(identifier)}`
-    : `/api/v1/debaters/personality/${encodeURIComponent(identifier)}`;
-
-  const response = await fetch(`${domain}${endpoint}`, {
-    method: 'POST',
+/** Save a quiz result under the email someone registered with. role: 'debater' | 'judge'. */
+export async function saveQuizResult(email, role, personality) {
+  const response = await fetch(`${apiDomain()}/api/v1/wrapped/personality`, {
+    method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      attitude: quizData.dimensionScores.attitude,
-      manner: quizData.dimensionScores.manner,
-      matter: quizData.dimensionScores.matter,
-      method: quizData.dimensionScores.method,
-      personality: quizData.personalityType?.code,
-    }),
+    body: JSON.stringify({ role, email, personality }),
   });
-
-  if (!response.ok) {
-    let errorMessage = `Failed to save quiz results: ${response.statusText}`;
-    try {
-      const errorData = await response.json();
-      errorMessage = errorData.message || errorMessage;
-    } catch {
-      // not JSON: keep the status text
-    }
-    const error = new Error(errorMessage);
-    error.status = response.status;
-    throw error;
-  }
-  return response.json();
+  if (response.status === 404) throw new NotFoundError(`No ${role} with that email`);
+  if (response.status === 429) throw new RateLimitError('Too many saves');
+  if (!response.ok) throw new NetworkError(`API error ${response.status}`);
 }
 
-/** Debaters with the same personality type (2025 API). Empty when quiz saving is off. */
-export async function fetchDebatersByPersonality(personalityCode) {
-  const domain = quizDomain();
-  if (!domain) return [];
-  const response = await fetch(`${domain}/api/v1/debaters/personality/find/${encodeURIComponent(personalityCode)}`);
-  if (!response.ok) throw new Error(`API error: ${response.statusText}`);
+/** Names of the people who got a type: {debaters, judges}. */
+export async function fetchPeopleByPersonality(personality) {
+  const response = await fetch(`${apiDomain()}/api/v1/wrapped/personality/${personality}`);
+  if (!response.ok) throw new NetworkError(`API error ${response.status}`);
   return response.json();
 }

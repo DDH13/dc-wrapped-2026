@@ -35,8 +35,8 @@ These are read at build time and are visible in the browser, so don't put secret
 
 ## Music
 
-The debater and judge stories each loop a track from `src/assets/music/`. To change one, replace
-`debater.m4a` or `judge.m4a` and update `CREDITS.md` there. The site is public, so only use music whose
+The debater and judge stories loop the same track, `src/assets/music/story.m4a`. To change it, replace
+that file and update `CREDITS.md` there. The site is public, so only use music whose
 licence allows it. `npm test` checks the player.
 
 ## Deploying

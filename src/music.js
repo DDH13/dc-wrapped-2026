@@ -6,15 +6,15 @@ export const FADE_IN = 1.5; // s, when the story opens
 export const FADE_OUT = 0.3; // s, also used when resuming
 const MUTED_KEY = 'musicMuted';
 
-export function createMusic({ tracks, createContext, fetchTrack, storage, doc }) {
+export function createMusic({ track, createContext, fetchTrack, storage, doc }) {
   let ctx = null;
   let gain = null;
   let source = null;
-  let role = null; // the story on screen, or null
+  let active = false; // whether a story is on screen
   let paused = false;
   let suspendTimer = null;
   let muted = readMuted();
-  const buffers = {}; // role -> promise of a decoded track
+  let loading = null; // promise of the decoded track
 
   function readMuted() {
     try {
@@ -41,14 +41,14 @@ export function createMusic({ tracks, createContext, fetchTrack, storage, doc })
   const resume = () => ctx.resume().catch(() => {});
   const suspend = () => ctx.suspend().catch(() => {});
 
-  function load(which) {
-    buffers[which] ??= fetchTrack(tracks[which])
+  function load() {
+    loading ??= fetchTrack(track)
       .then((data) => ctx.decodeAudioData(data))
       .catch(() => {
-        delete buffers[which]; // try again next time
+        loading = null; // try again next time
         return null;
       });
-    return buffers[which];
+    return loading;
   }
 
   function fadeTo(value, seconds) {
@@ -58,7 +58,7 @@ export function createMusic({ tracks, createContext, fetchTrack, storage, doc })
     gain.gain.linearRampToValueAtTime(value, now + seconds);
   }
 
-  const wanted = () => role !== null && !paused && !muted && !doc.hidden;
+  const wanted = () => active && !paused && !muted && !doc.hidden;
 
   function endSource() {
     if (!source) return;
@@ -74,9 +74,8 @@ export function createMusic({ tracks, createContext, fetchTrack, storage, doc })
       fadeTo(VOLUME, FADE_OUT);
       return;
     }
-    const opening = role;
-    const buffer = await load(opening);
-    if (!buffer || source || role !== opening || !wanted()) return;
+    const buffer = await load();
+    if (!buffer || source || !wanted()) return;
     source = ctx.createBufferSource();
     source.buffer = buffer;
     source.loop = true;
@@ -88,7 +87,7 @@ export function createMusic({ tracks, createContext, fetchTrack, storage, doc })
   function silence() {
     clearTimeout(suspendTimer);
     const finish = () => {
-      if (role === null) endSource();
+      if (!active) endSource();
       suspend();
     };
     // A hidden tab can be frozen before a fade ends.
@@ -113,22 +112,21 @@ export function createMusic({ tracks, createContext, fetchTrack, storage, doc })
 
   return {
     /** Call inside a tap: unlocks sound and starts the download. */
-    prepare(which) {
+    prepare() {
       if (muted || !ensureContext()) return;
       clearTimeout(suspendTimer);
       resume();
-      load(which);
+      load();
     },
-    start(which) {
-      if (role !== which && source) endSource();
+    start() {
       // Reopened before the last fade finished: begin the track again.
-      if (role === null) endSource();
-      role = which;
+      if (!active) endSource();
+      active = true;
       paused = false;
       sync();
     },
     stop() {
-      role = null;
+      active = false;
       sync();
     },
     setPaused(value) {

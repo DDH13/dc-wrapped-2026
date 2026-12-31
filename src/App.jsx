@@ -157,7 +157,7 @@ export default function App() {
   }, [view]);
 
   const submitEmail = async () => {
-    music.prepare(role); // before any await, while the tap still counts
+    music.prepare(); // before any await, while the tap still counts
     const lookup = ++lookupRef.current;
     setLoading(true);
     setFormError('');
@@ -322,9 +322,9 @@ function Slideshow({ wrapped, startAt = 0, onHome, onStartQuiz }) {
 
   // Music runs across slides. Inspecting a chart leaves it on; Pause and a long press stop it.
   useEffect(() => {
-    music.start(wrapped.role);
+    music.start();
     return () => music.stop();
-  }, [wrapped.role]);
+  }, []);
   const pausedByHand = pauseReason === 'manual';
   useEffect(() => {
     if (pausedByHand || !holding) {

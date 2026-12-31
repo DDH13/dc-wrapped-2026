@@ -115,7 +115,7 @@ export function JudgeCardSlide({ slide, actions }) {
   const facts = [
     [c.rounds, c.rounds === 1 ? 'round judged' : 'rounds judged'],
     c.listening && [c.listening, 'of listening'],
-    c.rank ? [ordinal(c.rank), `most active of ${c.judges}`] : [c.tournaments, c.tournaments === 1 ? 'tournament' : 'tournaments'],
+    c.rank ? [ordinal(c.rank), 'most active'] : [c.tournaments, c.tournaments === 1 ? 'tournament' : 'tournaments'],
     c.average != null && [fmt1(c.average), 'average score given'],
   ].filter(Boolean);
   return (

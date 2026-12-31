@@ -4,7 +4,6 @@ import { useLayoutEffect, useRef } from 'react';
 import { RankNumber, RankTrack } from '../ui/RankNumber';
 import { CellGrid, PercentileStrip, StepChart } from '../ui/Charts';
 import { Medal } from '../ui/Arcade';
-import { SUBSTANTIVE_MINUTES } from '../constants';
 import './alternates.css';
 
 import {
@@ -242,7 +241,7 @@ function MinuteDrums({ total }) {
   </span>;
 }
 export function MinutesSlide({ slide }) {
-  const { prelim, elim, total, speeches, estimatedRounds = 0, estimatedMinutes = 0 } = slide.data;
+  const { prelim, elim, total, estimatedRounds = 0 } = slide.data;
   const hours = Math.floor(total / 60);
   const mins = total % 60;
   // Keep the stack to ten rows. Larger seasons group minutes into each brick.
@@ -258,9 +257,7 @@ export function MinutesSlide({ slide }) {
         <span className="unit">min</span>
       </div>
       <p className="body minute-total" style={{ marginTop: 8 }}>
-        That’s <NumberText>{hours > 0 ? `${plural(hours, 'hour')} ${mins ? `${mins} min` : ''}` : `${mins} min`}</NumberText>
-        {estimatedRounds ? <>, including <NumberText>{estimatedMinutes}</NumberText> min estimated at <NumberText>{SUBSTANTIVE_MINUTES}</NumberText> min per unscored out-round.</>
-          : <> across <NumberText>{plural(speeches, 'speech', 'speeches')}</NumberText>.</>}
+        <NumberText>{hours > 0 ? `${hours}h ${mins} mins` : `${mins} mins`}</NumberText>
       </p>
       <div className="minute-grid" style={{ '--minute-rows': Math.max(1, Math.ceil((prelimBricks + outRoundBricks) / 14)) }}>
         <CellGrid

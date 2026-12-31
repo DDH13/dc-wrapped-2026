@@ -42,7 +42,7 @@ export function JudgeRoundsSlide({ slide }) {
         <span className="big-num">{total}</span>
         <span className="unit">rounds</span>
       </div>
-      {prelims + elims > 0 && <><div style={{ marginTop: 28 }}>
+      <div style={{ marginTop: 28 }}>
         <CellGrid
           groups={[{ count: prelims, color: 'var(--white)' }, { count: elims, color: 'var(--red)' }]}
           label={`${prelims} prelims in white and ${elims} out-rounds in red`}
@@ -51,7 +51,7 @@ export function JudgeRoundsSlide({ slide }) {
       <div className="legend" style={{ marginTop: 12 }}>
         <span><span className="sw" style={{ background: 'var(--white)' }} /><NumberText>{prelims}</NumberText> prelims</span>
         <span><span className="sw" style={{ background: 'var(--red)' }} /><NumberText>{plural(elims, 'out-round')}</NumberText></span>
-      </div></>}
+      </div>
       <dl className="s-foot judge-round-pills">
         <div className="judge-round-pill"><dt>Tournaments</dt><dd>{tournaments}</dd></div>
         {chaired > 0 && <div className="judge-round-pill"><dt>Chaired rounds</dt><dd>{chaired}</dd></div>}

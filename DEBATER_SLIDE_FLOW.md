@@ -20,7 +20,7 @@ A lower percentile threshold in this guide means a supplied percentile strictly 
 | 18 | Your best tournaments | Ranks up to three tournaments by speaker average. Skipped if there are no named tournaments with a finite average. |
 | 19 | Your seat | Highlights the strongest speaking position when at least two positions have scored speeches. Hides the circuit comparison when that position is at least 0.05 points below the circuit average. |
 | 21 | Growth | **Growth** highlights improvement in at least one skill between the first and last eligible tournaments. **Holding your ground** appears when all three skills are steady to one decimal place. **Your strongest showing** features the best tournament when no skill improves and at least one declines. **Your starting point** appears with one eligible tournament. Skipped when there are no eligible tournaments. |
-| 23 | Your partner in crime | Shows the most frequent teammate by tournament count. Skipped when there are no named teammates with positive counts. |
+| 23 | Your partner in crime | Shows the most frequent teammate by tournament count. Each drawing's hair follows the API's `g` / `partner_g`. Skipped when there are no named teammates with positive counts. |
 | 24 | Across the floor | Shows the opponent or opponents tied for most debates. Up to three names are shown, with an additional count for any others. Each displayed rival gets a bar if their recorded wins and losses form a valid record. A zero-win record gives a 0%–100% bar when losses are recorded. If there are no usable results for a rival, the slide shows the encounter count. Skipped if no named opponent has a positive debate count. |
 | 26 | Schools League | Shows points and tournament results when the league record has positive points. |
 | 27 | Your card | Shows the collectible share card. The speaker average stays on the card even when it is below the circuit average. |
@@ -102,4 +102,4 @@ Share card prepares a settled PNG before the tap and opens the phone's native fi
 
 The export includes the card artwork and canvas portrait. Physical phone verification of the native share menu is still pending.
 
-Both cards offer six portraits through an expandable chooser. Debaters use the school portrait set, and adjudicators use the adult portrait set. Selecting a portrait closes the chooser and prepares a new PNG for saving or sharing. Replay and quiz links are hidden on short debater card layouts to keep the share buttons accessible.
+Both cards offer six portraits through an expandable chooser. Debaters use the school portrait set, and adjudicators use the adult portrait set. The card opens on a portrait matching the API's `g` (`M` or `F`), or the first one when it is missing. Selecting a portrait closes the chooser and prepares a new PNG for saving or sharing. Replay and quiz links are hidden on short debater card layouts to keep the share buttons accessible.

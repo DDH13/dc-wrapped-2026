@@ -112,6 +112,7 @@ export function mapJudgeToWrapped(payload) {
   const card = {
     name: page.judge.name,
     firstName,
+    g: payload.g,
     rounds: total,
     listening: time.text,
     tournaments: stats.tournaments_judged,

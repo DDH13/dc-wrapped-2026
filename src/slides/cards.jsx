@@ -3,6 +3,7 @@ import { SkillIcon } from '../ui/SkillIcon';
 import { CardPortrait, PortraitPicker } from '../ui/CardPortrait';
 import { useState } from 'react';
 import { HASHTAG, SEASON } from '../constants';
+import { startingPortrait } from '../utils/portraits';
 import { ClassroomScene } from '../ui/ClassroomScene';
 import { NumberText } from '../ui/NumberText';
 import { PixelLogo } from '../ui/Pixel';
@@ -42,7 +43,7 @@ function CardStatIcon({ field }) {
 
 export function DebaterCardSlide({ slide, actions }) {
   const c = slide.data;
-  const [portrait, setPortrait] = useState(0);
+  const [portrait, setPortrait] = useState(() => startingPortrait(c.g));
   const share = useShare('dc-wrapped-' + SEASON + '-' + c.firstName.toLowerCase() + '-portrait-' + (portrait + 1) + '.png', actions.toast);
   const finishBadges = { champion: 'Champion', finalist: 'Finalist', semi: 'Semifinalist', quarter: 'Quarterfinalist', octo: 'Octofinalist', broke: 'Break qualifier' };
   const badge = finishBadges[c.furthest] ?? (c.breaks ? 'Break qualifier' : 'Circuit Debater');
@@ -111,7 +112,7 @@ const JUDGE_MARKING_BADGES = { harsh: 'The Red Pen', lenient: 'The Golden Pen', 
 
 export function JudgeCardSlide({ slide, actions }) {
   const c = slide.data;
-  const [portrait, setPortrait] = useState(0);
+  const [portrait, setPortrait] = useState(() => startingPortrait(c.g));
   const { ref, busy, run } = useShare(`dc-wrapped-${SEASON}-${c.firstName.toLowerCase()}-judge-portrait-${portrait + 1}.png`, actions.toast);
   const facts = [
     [c.rounds, c.rounds === 1 ? 'round judged' : 'rounds judged'],

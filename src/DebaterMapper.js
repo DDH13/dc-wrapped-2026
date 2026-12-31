@@ -170,6 +170,7 @@ export function mapDebaterToWrapped(payload) {
   const card = {
     name: page.debater.name,
     firstName,
+    g: payload.g,
     school: page.institution?.name ?? null,
     rounds: stats.total_rounds,
     tournaments: stats.tournaments_debated,
@@ -261,9 +262,9 @@ export function mapDebaterToWrapped(payload) {
   if (growth) add('growth', ({growth:'Growth',steady:'Holding your ground',best:'Your strongest showing',starting:'Your starting point'})[growth.mode], growth, { duration: DENSE_SLIDE_DURATION });
   const partners = (Array.isArray(page.partners) ? page.partners : [])
     .filter((p) => p?.debater?.name && Number.isInteger(p.tournaments) && p.tournaments > 0)
-    .map((p) => ({ name: p.debater.name, id: p.debater.id ?? p.debater.name, count: p.tournaments }))
+    .map((p) => ({ name: p.debater.name, id: p.debater.id ?? p.debater.name, count: p.tournaments, g: payload.partner_g?.[p.debater.id] }))
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-  if (partners.length) add('partners', 'Your partner in crime', { rows: partners, speaker: page.debater.name });
+  if (partners.length) add('partners', 'Your partner in crime', { rows: partners, speaker: page.debater.name, g: payload.g });
   const rivals = rivalFacts(page.opponents);
   if (rivals) add('opponents', 'Across the floor', { ...rivals, speaker: page.debater.name, demo: page.opponents_demo === true });
   if (league && league.points > 0) {

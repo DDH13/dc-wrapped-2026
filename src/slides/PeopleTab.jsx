@@ -1,14 +1,16 @@
 import { useLayoutEffect, useRef } from 'react';
+import { longHair } from '../utils/portraits';
 import './peopleTab.css';
 
-function Portrait({ partner = false }) {
+function Portrait({ partner = false, g }) {
+  const long = longHair(g, partner);
   return <svg viewBox="0 0 32 32" shapeRendering="crispEdges" aria-hidden="true">
     <path fill={partner ? '#663353' : '#264e66'} d="M0 0h32v32H0z"/>
     <path fill={partner ? '#945269' : '#326c7d'} d="M2 3h2v2H2zM26 5h3v2h-3zM5 25h2v2H5zM27 23h2v3h-2z"/>
-    <path fill="#251b38" d={partner ? 'M9 5h14v2h3v20H6V9h3z' : 'M9 4h13v2h3v5h-2v10H9v-3H7V8h2z'}/>
+    <path fill="#251b38" d={long ? 'M9 5h14v2h3v20H6V9h3z' : 'M9 4h13v2h3v5h-2v10H9v-3H7V8h2z'}/>
     <path fill={partner ? '#bb7658' : '#ecad7a'} d="M10 10h12v10h-2v3h-8v-3h-2z"/>
     <path fill={partner ? '#96523e' : '#cc825c'} d="M10 17h3v3h7v-3h2v3h-2v3h-8v-3h-2z"/>
-    <path fill="#251b38" d={partner ? 'M10 8h12v2h2v5h-2v-4h-4V9h-4v3h-4z' : 'M9 7h14v4h-5V9h-3v3h-5z'}/>
+    <path fill="#251b38" d={long ? 'M10 8h12v2h2v5h-2v-4h-4V9h-4v3h-4z' : 'M9 7h14v4h-5V9h-3v3h-5z'}/>
     <path fill="#251b38" d="M12 14h2v2h-2zM19 14h2v2h-2z"/>
     <path fill="#ffeac2" d="M13 14h1v1h-1zM20 14h1v1h-1zM14 19h5v1h-5z"/>
     <path fill="#e5def1" d="M10 23h4v2h4v-2h4v2h4v7H6v-7h4z"/>
@@ -37,7 +39,7 @@ function Thread({ count }) {
 }
 
 export function PeopleTab({ slide }) {
-  const { speaker, rows } = slide.data;
+  const { speaker, rows, g } = slide.data;
   const count = rows[0].count;
   const leaders = rows.filter(row => row.count === count);
   const ref = useRef(null);
@@ -64,13 +66,13 @@ export function PeopleTab({ slide }) {
     <div className="partner-connections">
       {leaders.map(row => <div className="partner-pair" key={row.id}>
         <div className="partner-person partner-you">
-          <div className="partner-portrait"><Portrait/></div>
+          <div className="partner-portrait"><Portrait g={g}/></div>
           <span className="partner-role">You</span>
           <h3>{speaker}</h3>
         </div>
         <Thread count={count}/>
         <div className="partner-person partner-them">
-          <div className="partner-portrait"><Portrait partner/></div>
+          <div className="partner-portrait"><Portrait partner g={row.g}/></div>
           <span className="partner-role">Your partner</span>
           <h3>{row.name}</h3>
         </div>

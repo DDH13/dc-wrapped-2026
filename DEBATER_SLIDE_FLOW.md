@@ -102,4 +102,4 @@ Share card prepares a settled PNG before the tap and opens the phone's native fi
 
 The export includes the card artwork and canvas portrait. Physical phone verification of the native share menu is still pending.
 
-Both cards offer six portraits through an expandable chooser. Debaters use the school portrait set, and adjudicators use the adult portrait set. The card opens on a portrait matching the API's `g` (`M` or `F`), or the first one when it is missing. Selecting a portrait closes the chooser and prepares a new PNG for saving or sharing. Replay and quiz links are hidden on short debater card layouts to keep the share buttons accessible.
+Each card is assigned one of six portraits; there is no chooser. Debaters use the school portrait set, and adjudicators use the adult portrait set. The API's `g` (`M` or `F`) limits it to the three matching portraits, or any of the six when it is missing. The pick is derived from the person's name, so it looks random but stays the same every time they open Wrapped. Replay and quiz links are hidden on short debater card layouts to keep the share buttons accessible.

@@ -1,9 +1,8 @@
 import { SkillRadar } from '../ui/SkillRadar';
 import { SkillIcon } from '../ui/SkillIcon';
-import { CardPortrait, PortraitPicker } from '../ui/CardPortrait';
-import { useState } from 'react';
+import { CardPortrait } from '../ui/CardPortrait';
 import { HASHTAG, SEASON } from '../constants';
-import { startingPortrait } from '../utils/portraits';
+import { assignedPortrait } from '../utils/portraits';
 import { ClassroomScene } from '../ui/ClassroomScene';
 import { NumberText } from '../ui/NumberText';
 import { PixelLogo } from '../ui/Pixel';
@@ -43,8 +42,8 @@ function CardStatIcon({ field }) {
 
 export function DebaterCardSlide({ slide, actions }) {
   const c = slide.data;
-  const [portrait, setPortrait] = useState(() => startingPortrait(c.g));
-  const share = useShare('dc-wrapped-' + SEASON + '-' + c.firstName.toLowerCase() + '-portrait-' + (portrait + 1) + '.png', actions.toast);
+  const portrait = assignedPortrait(c.name, c.g);
+  const share = useShare('dc-wrapped-' + SEASON + '-' + c.firstName.toLowerCase() + '.png', actions.toast);
   const finishBadges = { champion: 'Champion', finalist: 'Finalist', semi: 'Semifinalist', quarter: 'Quarterfinalist', octo: 'Octofinalist', broke: 'Break qualifier' };
   const badge = finishBadges[c.furthest] ?? (c.breaks ? 'Break qualifier' : 'Circuit Debater');
   const selected = ['rounds', 'tournaments', 'average'];
@@ -102,7 +101,6 @@ export function DebaterCardSlide({ slide, actions }) {
           </div>}
         </div>
       </CardShell>
-      <PortraitPicker value={portrait} onChange={setPortrait}/>
       <Actions share={share} replayIndex={0} actions={actions}/>
     </div>
   );
@@ -112,8 +110,8 @@ const JUDGE_MARKING_BADGES = { harsh: 'The Red Pen', lenient: 'The Golden Pen', 
 
 export function JudgeCardSlide({ slide, actions }) {
   const c = slide.data;
-  const [portrait, setPortrait] = useState(() => startingPortrait(c.g));
-  const { ref, busy, run } = useShare(`dc-wrapped-${SEASON}-${c.firstName.toLowerCase()}-judge-portrait-${portrait + 1}.png`, actions.toast);
+  const portrait = assignedPortrait(c.name, c.g);
+  const { ref, busy, run } = useShare(`dc-wrapped-${SEASON}-${c.firstName.toLowerCase()}-judge.png`, actions.toast);
   const facts = [
     [c.rounds, c.rounds === 1 ? 'round judged' : 'rounds judged'],
     c.listening && [c.listening, 'of listening'],
@@ -147,7 +145,6 @@ export function JudgeCardSlide({ slide, actions }) {
           <span className="org">{HASHTAG}</span>
         </div>
       </div>
-      <PortraitPicker value={portrait} onChange={setPortrait} role="judge"/>
       <Actions share={{ busy, run }} replayIndex={0} actions={actions} />
     </div>
   );

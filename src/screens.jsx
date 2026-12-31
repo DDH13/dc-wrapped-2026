@@ -21,17 +21,13 @@ export function Landing({ onSelectRole, onStartQuiz, onViewSavedResults, hasSave
         <span style={{ fontWeight: 500, color: 'var(--white)' }}>{ORG_NAME}</span>
         <span>Season {SEASON}</span>
       </div>
-      <div style={{ position: 'relative', marginTop: 'clamp(24px, 6vh, 56px)', height: 'clamp(240px, 36vh, 300px)' }}>
-        <PixelLogo size={300} className="pop" style={{ position: 'absolute', right: -40, top: 0, width: 'min(300px, 76vw)', height: 'auto' }} />
-        <h1 className="px rise d1" style={{ position: 'absolute', left: 0, bottom: 0, margin: 0, fontSize: 'clamp(52px, 17vw, 64px)', lineHeight: 0.95 }}>
+      <div className="landing-hero">
+        <h1 className="rise d1">
           DC<br />Wrapped<br /><span className="red">{SEASON}</span>
         </h1>
+        <PixelLogo size={144} className="landing-logo pop" />
       </div>
-      <p className="body rise d2" style={{ marginTop: 24, fontSize: 17, maxWidth: 320 }}>
-        Your season in rounds, speeches and scores. Pick how you played this year.
-      </p>
       <div className="rise d3" style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: 12, paddingTop: 20 }}>
-        <p className="small" style={{ margin: 0 }}>Preview with sample tournament data</p>
         <button type="button" className="cta" onClick={() => onSelectRole('debater')}><span>I debated</span><Arrow /></button>
         <button type="button" className="ghost" onClick={() => onSelectRole('judge')}><span>I judged</span><Arrow /></button>
         <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>

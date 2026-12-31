@@ -125,6 +125,20 @@ button { font-family: inherit; }
 
 .screen { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .screen-top { display: flex; align-items: center; justify-content: space-between; }
+.landing-hero {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 33%);
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(24px, 6vh, 56px);
+  min-height: clamp(148px, 28vh, 240px);
+}
+.landing-hero h1 {
+  margin: 0;
+  font: 400 clamp(36px, 15cqi, 72px)/.9 'Jersey 15', monospace;
+}
+.landing-logo { width: 100%; height: auto; justify-self: end; }
 .field-label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
 .field {
   width: 100%;

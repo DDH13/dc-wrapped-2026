@@ -260,11 +260,10 @@ html[data-theme="paprika"] .ballot-story .rubber-stamp::after { background:#b533
 @media(max-height:650px) { html[data-theme="paprika"] .ballot-story .ballot-strips { padding:3px 0; } }
 
 
-/* Speaker scores: graph paper stays quieter around the headline. */
+/* Draw the graph paper inside the SVG so it scales with the plot. */
 .score-paper-grid,.score-area { display:none; }
 html[data-theme="paprika"] .stage:has(.arcade-progress) {
- background-image:linear-gradient(#f5e2ce 0 160px,#f5e2cedd 220px,transparent 300px),linear-gradient(90deg,#d7b99255 1px,transparent 1px),linear-gradient(#d7b99255 1px,transparent 1px),linear-gradient(90deg,#cba77f66 1px,transparent 1px),linear-gradient(#cba77f66 1px,transparent 1px);
- background-size:100% 100%,20px 20px,20px 20px,100px 100px,100px 100px;
+ background-image:none;
 }
 html[data-theme="paprika"] .arcade-progress .score-paper-grid { display:inline; }
 html[data-theme="paprika"] .arcade-progress .score-paper-grid .minor { stroke:#dfc49f;stroke-width:.5; }

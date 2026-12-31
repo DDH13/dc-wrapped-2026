@@ -6,7 +6,8 @@ import { SLIDE_DURATION } from './constants';
 import { mapDebaterToWrapped } from './DebaterMapper';
 import { mapJudgeToWrapped } from './JudgeMapper';
 import { PersonalitiesGallery } from './PersonalitiesGallery';
-import { QuizContainer } from './quiz';
+import { QuizContainer } from './quiz/QuizContainer';
+import { loadDraft, loadResult } from './quiz/quizStore';
 import { music } from './tracks';
 import { ErrorScreen, Landing, NotEligible, SignIn } from './screens';
 import { SLIDES } from './slides/registry';
@@ -25,14 +26,6 @@ document.documentElement.dataset.theme = previewParams.get('theme') || 'paprika'
 const VIEWS = ['home', 'email', 'slideshow', 'not-eligible', 'error', 'quiz', 'personalities'];
 const DEMO_ENABLED = import.meta.env.DEV || import.meta.env.VITE_DEMO === '1';
 
-function readSavedQuiz() {
-  try {
-    return JSON.parse(localStorage.getItem('quizResults') || 'null');
-  } catch {
-    return null;
-  }
-}
-
 export default function App() {
   // The quiz and the gallery need no lookup, so links straight to them work.
   const [view, setView] = useState(() => {
@@ -45,7 +38,7 @@ export default function App() {
   const [formError, setFormError] = useState('');
   const [problem, setProblem] = useState(null); // {reason, rounds} | {rateLimited}
   const [wrapped, setWrapped] = useState(null);
-  const [savedQuiz, setSavedQuiz] = useState(null);
+  const [galleryFromQuiz, setGalleryFromQuiz] = useState(false);
   const [startAt, setStartAt] = useState(0);
   const wrappedRef = useRef(null);
   wrappedRef.current = wrapped;
@@ -93,7 +86,6 @@ export default function App() {
     setRole(null);
     setEmail('');
     setFormError('');
-    setSavedQuiz(null);
     go('home');
   }, [go, cancelLookup]);
 
@@ -201,9 +193,9 @@ export default function App() {
   };
 
   const startQuiz = () => go('quiz');
-  const viewSavedQuiz = () => {
-    setSavedQuiz(readSavedQuiz());
-    go('quiz');
+  const openGallery = (fromQuiz) => {
+    setGalleryFromQuiz(fromQuiz);
+    go('personalities');
   };
 
   if (view === 'quiz') {
@@ -211,14 +203,20 @@ export default function App() {
       <QuizContainer
         email={wrapped ? email.trim() : ''}
         userType={wrapped ? role : null}
-        existingQuizData={savedQuiz}
         onReturnToWrapped={wrapped ? () => go('slideshow') : null}
         onReturnToHome={restart}
-        onViewPersonalities={() => go('personalities')}
+        onViewPersonalities={() => openGallery(true)}
       />
     );
   }
-  if (view === 'personalities') return <PersonalitiesGallery onBack={() => (wrapped ? go('slideshow') : restart())} />;
+  if (view === 'personalities') {
+    return (
+      <PersonalitiesGallery
+        backLabel={galleryFromQuiz ? 'Back to my result' : 'Back to start'}
+        onBack={galleryFromQuiz ? startQuiz : restart}
+      />
+    );
+  }
 
   if (view === 'slideshow' && wrapped) {
     return <Slideshow wrapped={wrapped} startAt={startAt} onHome={restart} onStartQuiz={startQuiz} />;
@@ -247,9 +245,8 @@ export default function App() {
       <Landing
         onSelectRole={chooseRole}
         onStartQuiz={startQuiz}
-        onViewSavedResults={viewSavedQuiz}
-        hasSavedQuiz={Boolean(readSavedQuiz())}
-        onViewPersonalities={() => go('personalities')}
+        quizStatus={loadDraft() ? 'started' : loadResult() ? 'finished' : 'new'}
+        onViewPersonalities={() => openGallery(false)}
       />
     );
   }

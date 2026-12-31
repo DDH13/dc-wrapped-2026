@@ -22,8 +22,7 @@ A local tracker (`make dev` in debate-tracker-v2) accepts requests from any orig
 
 | Variable | What it does |
 |---|---|
-| `VITE_API_DOMAIN` | The tracker's origin, without a trailing slash. Set it when building for production. |
-| `VITE_QUIZ_API_DOMAIN` | The 2025 API, which saves quiz results. Without it, results stay on the device. |
+| `VITE_API_DOMAIN` | The tracker's origin, without a trailing slash. Set it when building for production. Quiz results are saved there by email, for debaters and judges; without it they stay on the device. |
 | `VITE_DEMO` | `1` turns on the sample data links below. Always on in `npm run dev` and preview deployments, off in production. |
 
 These are read at build time and are visible in the browser, so don't put secrets in them.

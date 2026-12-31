@@ -1,96 +1,39 @@
-import React, { useState } from 'react';
-import { personalityTypes, PERSONALITY_TYPE_TITLES } from './quiz/quizData';
-import dcLogo from './assets/dc-logo.svg';
-import './PersonalitiesGallery.css';
+import { useState } from 'react';
+import { personalityTypes } from './quiz/quizData';
+import { QuizFrame } from './quiz/QuizFrame';
+import { Dialog } from './ui/Dialog';
+import { PixelPersona } from './ui/PixelPersona';
 
-export function PersonalitiesGallery({ onBack }) {
-  const [selectedPersonality, setSelectedPersonality] = useState(null);
-
-  const personalities = Object.values(personalityTypes);
-
-  const handleCardClick = (personality) => {
-    setSelectedPersonality(personality);
-  };
-
-  const handleCloseModal = () => {
-    setSelectedPersonality(null);
-  };
-
+export function PersonalitiesGallery({ backLabel, onBack }) {
+  const [open, setOpen] = useState(null);
   return (
-    <div className="personalities-gallery">
-      <header className="gallery-header">
-        <div className="gallery-header-content">
-          <img 
-            src={dcLogo} 
-            alt="Debate Council Logo" 
-            className="gallery-logo"
-            onClick={onBack}
-            style={{ cursor: 'pointer' }}
-          />
-          <div className="gallery-title">
-            <h1>Debate Personalities</h1>
-            <p>Explore all 16 personality types</p>
-          </div>
-        </div>
-      </header>
-
-      <div className="gallery-container">
-        <div className="personalities-grid">
-          {personalities.map((personality) => (
-            <div
-              key={personality.id}
-              className="personality-card"
-              onClick={() => handleCardClick(personality)}
-              style={{ '--card-color': personality.color }}
-            >
-              <div className="card-icon">{personality.icon}</div>
-              <h3 className="card-name">{personality.name}</h3>
-              <p className="card-code">{personality.code}</p>
-              <div className="card-overlay">
-                <p className="card-overlay-text">Click to learn more</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {selectedPersonality && (
-        <div className="personality-modal-overlay" onClick={handleCloseModal}>
-          <div className="personality-modal" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={handleCloseModal}>✕</button>
-            
-            <div className="modal-header">
-              <div className="modal-title-section">
-                <h2>{selectedPersonality.name}</h2>
-                <p className="modal-code">{selectedPersonality.code}</p>
-              </div>
-            </div>
-
-            <div className="modal-body">
-              <div className="modal-image-section">
-                {selectedPersonality.id && (
-                  <img 
-                    src={new URL(`./assets/personalities/${selectedPersonality.id.charAt(0).toUpperCase() + selectedPersonality.id.slice(1)}.svg`, import.meta.url).href}
-                    alt={selectedPersonality.name}
-                    className="modal-personality-image"
-                    onError={(e) => {
-                      e.target.src = new URL(`./assets/personalities/${selectedPersonality.id.charAt(0).toUpperCase() + selectedPersonality.id.slice(1)}.png`, import.meta.url).href;
-                      e.target.onerror = () => {
-                        e.target.style.display = 'none';
-                      };
-                    }}
-                  />
-                )}
-              </div>
-
-              <div className="modal-section">
-                <h3>Description</h3>
-                <p>{selectedPersonality.description}</p>
-              </div>
-            </div>
-          </div>
-        </div>
+    <QuizFrame
+      label="Speaker types"
+      onHome={onBack}
+      homeLabel={backLabel}
+      foot={<button type="button" className="ghost quiz-wide" onClick={onBack}><span><span className="px" aria-hidden="true">◂</span> {backLabel}</span></button>}
+    >
+      <h1 className="headline">All 16 speaker types</h1>
+      <ul className="quiz-gallery">
+        {Object.values(personalityTypes).map((type) => (
+          <li key={type.id}>
+            <button type="button" aria-haspopup="dialog" onClick={() => setOpen(type)}>
+              <PixelPersona id={type.id} />
+              <strong className="px">{type.name.replace('The ', '')}</strong>
+              <span>{type.code}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      {open && (
+        <Dialog labelledBy="type-title" onClose={() => setOpen(null)}>
+          <div className="quiz-portrait"><PixelPersona id={open.id} /></div>
+          <h2 className="headline" id="type-title">{open.name}</h2>
+          <p className="quiz-code px">{open.code}</p>
+          <p className="body">{open.description}</p>
+          <button type="button" className="cta center" onClick={() => setOpen(null)}>Close</button>
+        </Dialog>
       )}
-    </div>
+    </QuizFrame>
   );
 }

@@ -1,6 +1,8 @@
 {
  "role": "debater",
  "first_name": "Kavindu",
+ "g": "M",
+ "partner_g": { "501": "F" },
  "page": {
   "debater": {
    "id": 412,

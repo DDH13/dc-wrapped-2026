@@ -11,7 +11,7 @@ import {
 } from '../utils/format';
 
 export function WelcomeSlide({ slide }) {
-  const { firstName, school, tournaments, rounds } = slide.data;
+  const { firstName, school } = slide.data;
   return (
     <div className="s" style={{ position: 'relative' }}>
       <ClassroomScene/>
@@ -20,10 +20,6 @@ export function WelcomeSlide({ slide }) {
         Ayubowan,<br /><span className="red">{Array.from(firstName + ".").map((letter, i) => <span key={i} style={{ animationDelay: (0.3 + i * 0.07) + "s" }}>{letter}</span>)}</span>
       </h1>
       {school && <p className="body rise d2" style={{ marginTop: 16 }}>{school}</p>}
-      <div className="split rise d3" style={{ marginTop: 32, maxWidth: 260, position: 'relative' }}>
-        <div><div className="px" style={{ fontSize: 40 }}>{tournaments}</div><div className="small">{tournaments === 1 ? 'tournament' : 'tournaments'}</div></div>
-        <div><div className="px" style={{ fontSize: 40 }}>{rounds}</div><div className="small">rounds</div></div>
-      </div>
       <p className="body s-foot rise d4" style={{ position: 'relative', maxWidth: 220 }}>
         The tab room remembers. <span className="advance-hint" aria-hidden="true">▸</span>
       </p>
@@ -356,7 +352,7 @@ function Climber({ reached, finish }) {
     const slide = token.closest('.slide-area');
     if (slide.dataset.motion !== 'true') return;
     const steps = [...token.closest('.stairs').querySelectorAll('.block')];
-    const delay = ['handoff', 'gust'].includes(slide.dataset.effect) ? 360 : 0;
+    const delay = slide.dataset.effect === 'card-slide' ? 650 : ['handoff', 'gust'].includes(slide.dataset.effect) ? 360 : 0;
     const end = steps[reached];
     const stride = steps[1].parentElement.offsetLeft - steps[0].parentElement.offsetLeft;
     const duration = landing(reached) + 200;
@@ -521,7 +517,7 @@ export function RankSlide({ slide }) {
 }
 
 export function ProgressSlide({ slide, actions }) {
-  const { points, bestSpeech } = slide.data;
+  const { points } = slide.data;
   const change = points[points.length - 1].value - points[0].value;
   const magnitude = fmt1(Math.abs(change));
   return (
@@ -538,12 +534,6 @@ export function ProgressSlide({ slide, actions }) {
       <div className="rise d3" style={{ marginTop: 18 }}>
         <StepChart onInspect={actions.onInspect} points={points} label={`Average speaker score per tournament: ${points.map((p) => `${p.label} ${p.value}`).join(', ')}`} />
       </div>
-      {bestSpeech && (
-        <div className="stat-row s-foot rise d4">
-          <span className="k"><span className="speech-star" aria-hidden="true"/>Best speech · {tournamentShort(bestSpeech.tournament)} {roundLabel(bestSpeech.round)}</span>
-          <span className="v red">{fmt1(bestSpeech.score)}</span>
-        </div>
-      )}
     </div>
   );
 }

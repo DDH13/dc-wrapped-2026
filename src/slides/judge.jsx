@@ -7,16 +7,6 @@ import { RedPen } from '../ui/JudgeArt';
 import { JUDGE_ROUND_MINUTES } from '../constants';
 import { fmt1, plural, signed, topShare } from '../utils/format';
 
-export function JudgeTeaserSlide({ slide }) {
-  const { setup, line } = slide.data;
-  return (
-    <div className="s jw judge-teaser">
-      <p className="judge-teaser-setup">{setup}</p>
-      <h2 className="judge-teaser-line">{line}</h2>
-    </div>
-  );
-}
-
 export function JudgeWelcomeSlide({ slide }) {
   const { firstName, rounds, tournaments } = slide.data;
   return (

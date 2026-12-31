@@ -1,4 +1,5 @@
 import { JudgeActivityRanksSlide } from './JudgeActivityRanksSlide';
+import { TeaserSlide } from './TeaserSlide';
 import { JudgeMagnitudeSlide, JudgeSentimentSlide } from './JudgePersonalitySlides';
 import { TopTournamentsSlide } from './TopTournamentsSlide';
 import { RivalsSlide } from './RivalsSlide';
@@ -13,12 +14,13 @@ import {
 } from './insights';
 import {
   JudgeActivitySlide, JudgeDissentSlide, JudgeHoursSlide, JudgeLeaningSlide, JudgeRoundsSlide, JudgeScoresSlide,
-  JudgeTeaserSlide, JudgeTournamentsSlide, JudgeVotesSlide, JudgeWelcomeSlide,
+  JudgeTournamentsSlide, JudgeVotesSlide, JudgeWelcomeSlide,
 } from './judge';
 
 // Patterns follow slide types because the available statistics vary by debater.
 export const SLIDES = {
   welcome: { Component: WelcomeSlide, pattern: 'dots' },
+  'debater-teaser': { Component: TeaserSlide, pattern: 'dots', ground: 'teaser' },
   rounds: { Component: RoundsSlide, pattern: 'dots' },
   minutes: { Component: MinutesSlide, pattern: 'grid' },
   'win-rate': { Component: WinRateSlide, pattern: 'dither' },
@@ -44,7 +46,7 @@ export const SLIDES = {
   'judge-rounds': { Component: JudgeRoundsSlide, pattern: 'dots', ground: 'paper' },
   'judge-hours': { Component: JudgeHoursSlide, pattern: 'dots', ground: 'clock' },
   'judge-activity-ranks': { Component: JudgeActivityRanksSlide, pattern: 'scanlines', ground: 'paper' },
-  'judge-teaser': { Component: JudgeTeaserSlide, pattern: 'dots', ground: 'teaser' },
+  'judge-teaser': { Component: TeaserSlide, pattern: 'dots', ground: 'teaser' },
   'judge-activity': { Component: JudgeActivitySlide, pattern: 'scanlines', ground: 'paper' },
   'judge-tournaments': { Component: JudgeTournamentsSlide, pattern: 'dots', ground: 'hall' },
   'judge-scores': { Component: JudgeScoresSlide, pattern: 'dots', ground: 'paper' },

@@ -1085,6 +1085,55 @@
 .pixel-ink-layer canvas { position:absolute; inset:0; width:100%; height:100%; image-rendering:pixelated; }
 .pixel-ink-outgoing { position:absolute; inset:0; }
 .pixel-ink-outgoing .s, .pixel-ink-outgoing .s * { animation:none !important; }
+.slide-area.ink-story-hold > .s,
+.slide-area.ink-story-hold > .s *,
+.slide-area.ink-story-hold > .s *::before,
+.slide-area.ink-story-hold > .s *::after { animation-play-state:paused !important; }
+.pixel-ink-caption {
+ position:absolute; inset:0; z-index:2; margin:0; padding:24px;
+ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+ color:#F5E2CE; text-align:center; text-wrap:balance;
+ font:700 clamp(28px,9vw,42px)/1.15 var(--font-display);
+}
+.pixel-ink-caption span { opacity:0; }
+.judge-teaser .teaser-subtext {
+ max-width:28ch;
+ color:#F5E2CE;
+ font:500 clamp(15px,4.5vw,18px)/1.4 var(--font-display);
+ text-wrap:balance;
+}
+@media(prefers-reduced-motion:no-preference) {
+ html:not(.still) .slide-area[data-motion=true] .teaser-subtext { animation:ink-in .3s 1.25s backwards; }
+}
+.slide-area[data-effect="card-slide"] { position:relative; }
+.slide-area[data-effect="card-slide"] > .s { animation:none !important; }
+.s.tabs-teaser-card {
+ width:calc(100% - 16px); height:calc(100% - 24px); margin:8px;
+ padding:24px 18px;
+ background:#60271C; border:2px solid #A9764A;
+ box-shadow:5px 6px #A9764A;
+ --txt:var(--font-display); --honey:#E5A657; --crumpet:#F5E2CE;
+}
+.teaser-card-exit { position:absolute; inset:0; z-index:8; pointer-events:none; }
+.teaser-card-exit *, .teaser-card-exit *::before, .teaser-card-exit *::after { animation:none !important; }
+html .stage[data-ground=teaser]:has(.tabs-teaser-card) {
+ background-color:#F5E2CE;
+ background-image:radial-gradient(#A9764A33 1px,transparent 1.2px);
+ .slide-meta, .kbd-hint { color:#60271C; }
+ .progress .done::before { background:#60271C; }
+}
+@media(prefers-reduced-motion:no-preference) {
+ html:not(.still) .slide-area[data-motion=true] > .tabs-teaser-card { animation:tabs-card-enter .6s cubic-bezier(.16,1,.3,1) backwards !important; }
+ html:not(.still) .slide-area[data-motion=true] > .rank-drop-card { animation:rank-card-drop .75s ease-out backwards !important; }
+ .arcade-furthest[data-effect="card-slide"] .stairs { --lead:650ms; }
+}
+@keyframes tabs-card-enter { from { transform:translateX(-120%); } to { transform:translateX(0); } }
+@keyframes rank-card-drop {
+ 0% { transform:translateY(-125%) rotate(-3deg); }
+ 68% { transform:translateY(0) rotate(1deg); }
+ 82% { transform:translateY(-12px) rotate(-.5deg); }
+ 100% { transform:translateY(0); }
+}
 
 /* Ink gathers beneath the loose ballot after the stamp lands. */
 .ballot-story .paper-wrap { position:relative; margin-inline:6px; }

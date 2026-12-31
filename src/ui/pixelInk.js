@@ -36,6 +36,15 @@ export function playPixelInk(section, snapshot) {
     return node;
   });
   section.append(layer);
+  const caption = document.createElement('p');
+  caption.className = 'pixel-ink-caption';
+  for (const text of ['Some topics', 'felt like home.']) {
+    const line = document.createElement('span');
+    line.textContent = text;
+    caption.append(line);
+  }
+  layer.append(caption);
+  section.classList.add('ink-story-hold');
   const context = canvas.getContext('2d');
   const originX = snapshot.x * width;
   const originY = snapshot.y * height;
@@ -59,31 +68,38 @@ export function playPixelInk(section, snapshot) {
   let frame;
   const cleanup = () => {
     cancelAnimationFrame(frame);
+    section.classList.remove('ink-story-hold');
     layer.remove();
   };
   function paint(now) {
     if (!progress?.classList.contains('paused') && !document.hidden) elapsed += now - previous;
     previous = now;
-    const time = Math.min(1, elapsed / 780);
-    const opening = time >= .5;
-    const phase = opening ? (time - .5) / .5 : Math.min(1, time / .46);
+    const opening = elapsed >= 2200;
+    const phase = opening ? Math.min(1, (elapsed - 2200) / 440) : Math.min(1, elapsed / 390);
+    const fade = opening ? Math.max(0, 1 - (elapsed - 2200) / 160) : 1;
+    [...caption.children].forEach((line, index) => {
+      const reveal = Math.min(1, Math.max(0, (elapsed - 460 - index * 230) / 180));
+      line.style.opacity = reveal * fade;
+      line.style.transform = 'translateY(' + (1 - reveal) * 8 + 'px)';
+    });
     const radius = maximum * (1 - Math.pow(1 - phase, 2));
     context.clearRect(0, 0, width, height);
     patches.forEach(node => {
-      node.style.display = opening ? 'none' : 'block';
+      node.style.display = elapsed >= 390 ? 'none' : 'block';
       const scale = 1 + phase * phase * 110;
       node.style.transform = 'scale(' + scale + ')';
     });
     for (const cell of cells) {
-      const covered = opening && cell.distance > radius;
+      const covered = opening ? cell.distance > radius : cell.distance <= radius;
       if (!covered) continue;
       // A narrow coral rim makes the irregular silhouette legible on purple.
       const rim = Math.abs(cell.distance - radius) < 2;
       context.fillStyle = ['paper', 'paprika'].includes(document.documentElement.dataset.theme) ? (rim ? '#D66E43' : '#B53324') : (rim ? '#FE546F' : '#B60862');
       context.fillRect(cell.x, cell.y, 2, 2);
     }
-    if (opening) old.remove();
-    if (time < 1) frame = requestAnimationFrame(paint);
+    if (elapsed >= 390) old.remove();
+    if (opening) section.classList.remove('ink-story-hold');
+    if (elapsed < 2640) frame = requestAnimationFrame(paint);
     else cleanup();
   }
   frame = requestAnimationFrame(paint);

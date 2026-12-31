@@ -172,7 +172,7 @@ export function QuizContainer({
         onStartQuiz={handleStartQuiz}
         onRetake={handleRetake}
         onReturn={onReturnToWrapped || onReturnToHome}
-        onReturnToHome={onReturnToHome}
+        onReturnToHome={onReturnToWrapped || onReturnToHome}
         showSavePrompt={showSavePrompt}
         setShowSavePrompt={setShowSavePrompt}
         handleSaveResults={handleSaveResults}

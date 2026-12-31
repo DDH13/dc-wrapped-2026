@@ -24,11 +24,9 @@ function themeFor(speech) {
 
 /** Win-loss per primary motion type, from the tracker's `page.topics.types`. */
 function taggedThemes(types) {
-  const groups = (types ?? [])
+  return (types ?? [])
     .filter(t => t.kind === 'primary' && t.record.wins + t.record.losses > 0)
     .map(t => ({ label: t.name, wins: t.record.wins, rounds: t.record.wins + t.record.losses, inferred: false }));
-  const settled = groups.filter(group => group.rounds >= MIN_THEME_ROUNDS);
-  return settled.length ? settled : groups;
 }
 
 function inferredThemes(speeches) {
@@ -54,9 +52,13 @@ function inferredThemes(speeches) {
   return [...totals.values()];
 }
 
+/** Null when they won no debate with a known theme. */
 export function bestTheme(speeches, topics) {
   const tagged = taggedThemes(topics?.types);
-  const groups = tagged.length ? tagged : inferredThemes(speeches);
+  // Only themes they won, and those with enough debates when there are any.
+  const won = (tagged.length ? tagged : inferredThemes(speeches)).filter(group => group.wins > 0);
+  const settled = won.filter(group => group.rounds >= MIN_THEME_ROUNDS);
+  const groups = tagged.length && settled.length ? settled : won;
   // Break equal win rates by the larger sample, then alphabetically.
   const ranked = [...groups].sort((a, b) =>
     b.wins * a.rounds - a.wins * b.rounds || b.rounds - a.rounds || a.label.localeCompare(b.label)

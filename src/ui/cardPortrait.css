@@ -2,12 +2,12 @@
   display:block;
   width:100%;
   aspect-ratio:1;
-  background-image:url('/art/card-portraits.png');
+  background-image:url('/art/portraits/debater-sheet.png');
   background-size:300% 200%;
   background-repeat:no-repeat;
   image-rendering:pixelated;
 }
-.card-portrait-art[data-role="judge"] { background-image:url('/art/judge-portraits.png'); }
+.card-portrait-art[data-role="judge"] { background-image:url('/art/portraits/judge-sheet.png'); }
 .portrait-picker { margin:8px 0 0; padding:0; border:0; width:min(100%,340px); align-self:center; }
 .portrait-picker summary { cursor:pointer; padding:4px 0; font:500 14px/1.2 var(--font-display); }
 .portrait-picker > div { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:5px; }

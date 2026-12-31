@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { assignedPortrait, longHair } from './portraits.js';
+import { assignedPortrait, loadPortrait, longHair, portraitCode, savePortrait } from './portraits.js';
 
 const names = Array.from({ length: 600 }, (_, i) => `Debater ${i}`);
 const counts = (g) => {
@@ -40,4 +40,29 @@ test('partner slide hair follows the code, for either person', () => {
 test('partner slide keeps its two different drawings when there is no code', () => {
   assert.equal(longHair(undefined, false), false);
   assert.equal(longHair(undefined, true), true);
+});
+
+test('a chosen portrait is remembered per person and role', () => {
+  const store = new Map();
+  globalThis.localStorage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
+  assert.equal(loadPortrait('debater', 'Kavindu Perera'), null);
+  savePortrait('debater', 'Kavindu Perera', 0);
+  assert.equal(loadPortrait('debater', 'Kavindu Perera'), 0);
+  assert.equal(loadPortrait('judge', 'Kavindu Perera'), null);
+  assert.equal(loadPortrait('debater', 'Nethmi Fernando'), null);
+  const [key] = store.keys();
+  assert.ok(!key.includes('Kavindu'));
+  store.set(key, '9');
+  assert.equal(loadPortrait('debater', 'Kavindu Perera'), null);
+});
+
+test('blocked storage falls back to the assigned portrait', () => {
+  const blocked = () => { throw new Error('blocked'); };
+  globalThis.localStorage = { getItem: blocked, setItem: blocked };
+  savePortrait('judge', 'Nethmi Fernando', 4);
+  assert.equal(loadPortrait('judge', 'Nethmi Fernando'), null);
+});
+
+test('a chosen portrait gives the code for its row', () => {
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map(portraitCode), ['M', 'M', 'M', 'F', 'F', 'F']);
 });

@@ -265,7 +265,7 @@ export function mapDebaterToWrapped(payload) {
     .filter((p) => p?.debater?.name && Number.isInteger(p.tournaments) && p.tournaments > 0)
     .map((p) => ({ name: p.debater.name, id: p.debater.id ?? p.debater.name, count: p.tournaments, g: payload.partner_g?.[p.debater.id] }))
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-  if (partners.length) add('partners', 'Your partner in crime', { rows: partners, speaker: page.debater.name, g: payload.g });
+  if (partners.length) add('partners', 'Your partner in crime', { rows: partners, speaker: page.debater.name });
   const rivals = rivalFacts(page.opponents);
   if (rivals) add('opponents', 'Across the floor', { ...rivals, speaker: page.debater.name, demo: page.opponents_demo === true });
   if (league && league.points > 0) {

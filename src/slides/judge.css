@@ -274,3 +274,42 @@ html .stage[data-ground=night] {
 .arcade-judge-activity .s :is(.eyebrow,.body) { text-align:center; }
 .arcade-judge-activity .s .s-foot { margin-block:clamp(28px,7vh,68px) 0; }
 .arcade-judge-activity .big-num { color:#b53324; }
+
+/* Portrait share card: the lanyard remains on the scene, while the export is the card alone. */
+.stage[data-ground] .jw-card { align-items:center; }
+.stage[data-ground] .jw-card .strap { flex-basis:14px; max-height:86px; }
+.stage[data-ground] .jw-card .badge { width:min(100%,340px); min-height:450px; display:flex; flex-direction:column; }
+.stage[data-ground] .jw-card .badge-id { align-items:center; }
+.stage[data-ground] .jw-card .badge-person { min-width:0; }
+.stage[data-ground] .jw-card .badge h2 { font-size:clamp(21px,6vw,27px); }
+.stage[data-ground] .jw-card .badge dl { flex:1; align-content:space-evenly; }
+.stage[data-ground] .jw-card .badge dl > div { min-width:0; }
+.stage[data-ground] .jw-card .badge dd { font-size:clamp(34px,5.4vh,43px); }
+.stage[data-ground] .jw-card .badge-foot { margin-top:auto; }
+.stage[data-ground] .jw-card .s-foot { width:min(100%,340px); align-self:center; }
+.stage[data-ground] .judge-marking-badge {
+ display:inline-flex; align-items:center; gap:5px; margin-top:9px; padding:4px 7px 5px;
+ border:2px solid var(--cocoa); background:var(--paprika); color:var(--crumpet);
+ box-shadow:2px 2px var(--toffee); font:700 13px/1 var(--txt); white-space:nowrap;
+}
+.stage[data-ground] .judge-marking-badge svg { flex:none; width:14px; height:14px; }
+.stage[data-ground] .judge-marking-badge[data-tone=lenient] { background:var(--honey); color:var(--cocoa); }
+.stage[data-ground] .judge-marking-badge[data-tone=neutral] { background:var(--petrol-2); }
+@media(max-height:650px) {
+ .stage[data-ground] .jw-card .strap { min-height:5px; max-height:18px; }
+ .stage[data-ground] .jw-card .badge { min-height:0; }
+ .stage[data-ground] .jw-card .badge-head { padding-top:16px; }
+ .stage[data-ground] .jw-card .badge-id { gap:8px; padding:7px 10px; }
+ .stage[data-ground] .jw-card .badge-face { padding:2px 5px 0; }
+ .stage[data-ground] .jw-card .badge-face .student { height:43px; }
+ .stage[data-ground] .jw-card .badge h2 { font-size:19px; }
+ .stage[data-ground] .jw-card .badge-id p { font-size:13px; margin-top:4px; }
+ .stage[data-ground] .jw-card .badge dl { margin-inline:10px; }
+ .stage[data-ground] .jw-card .badge dl > div { padding:6px 0 5px; }
+ .stage[data-ground] .jw-card .badge dd { font-size:30px; }
+ .stage[data-ground] .jw-card .badge dt { font-size:12px; }
+ .stage[data-ground] .jw-card .badge-foot { padding:4px 10px 8px; }
+ .stage[data-ground] .judge-marking-badge { margin-top:5px; padding:2px 5px 3px; font-size:11px; }
+ .stage[data-ground] .judge-marking-badge svg { width:12px; height:12px; }
+ .stage[data-ground] .jw-card .s-foot { padding-top:8px; }
+}

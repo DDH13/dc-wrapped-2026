@@ -11,7 +11,7 @@ export const handoffs = {
   'seat/growth': ['.speaker-podium', '.growth-row .arrow-shaft'],
   'growth/league': ['.growth-row .arrow-tip', '.league-stamp .pin'],
   'league/debater-card': ['.league-stamp', '.card'],
-  'debater-card/closing': ['.card', '.pixel-scene'],
+  'debater-card/closing': ['.card', '.classroom-scene'],
   // Every seat they filled becomes an hour on the dial.
   'judge-rounds/judge-hours': ['.s [role="img"] > .pop', '.tick:not(.lap)'],
 };
@@ -104,12 +104,12 @@ export function movePiece(pair, node, rect, target, i, targetCount) {
       ], 730);
     }
     case 'debater-card/closing': {
-      // The school entrance sits below the clock in the 180 x 88 scene.
+      // The card returns to the classroom scene from the opening.
       node.style.transformOrigin = 'center';
-      const door = place(x + target.width * 70 / 180 - rect.width / 2,
-        y + target.height * 65 / 88 - rect.height / 2, .04) + ' rotate(-9deg)';
-      return play([{ transform: 'none' }, { transform: door, opacity: 1, offset: .9 },
-        { transform: door, opacity: 0 }], 600);
+      const classroom = place(x + target.width * .5 - rect.width / 2,
+        y + target.height * .42 - rect.height / 2, .04) + ' rotate(-9deg)';
+      return play([{ transform: 'none' }, { transform: classroom, opacity: 1, offset: .9 },
+        { transform: classroom, opacity: 0 }], 600);
     }
     case 'judge-rounds/judge-hours':
       return play([

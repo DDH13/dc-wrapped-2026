@@ -2,6 +2,7 @@ import { SkillRadar } from '../ui/SkillRadar';
 import { useRef, useState } from 'react';
 import { HASHTAG, ORG_NAME, SEASON } from '../constants';
 import { Student, PixelScene } from '../ui/Arcade';
+import { ClassroomScene } from '../ui/ClassroomScene';
 import { NumberText } from '../ui/NumberText';
 import { PixelLogo } from '../ui/Pixel';
 import { FINISH_LABEL, fmt1, ordinal } from '../utils/format';
@@ -134,6 +135,8 @@ export function DebaterCardSlide({ slide, actions }) {
   );
 }
 
+const JUDGE_MARKING_BADGES = { harsh: 'The Red Pen', lenient: 'The Golden Pen', neutral: 'The Even Hand' };
+
 export function JudgeCardSlide({ slide, actions }) {
   const c = slide.data;
   const { ref, busy, run } = useShare(`dc-wrapped-${SEASON}-${c.firstName.toLowerCase()}-judge.png`, `${c.firstName}'s DC Wrapped ${SEASON}`, actions.toast);
@@ -150,7 +153,13 @@ export function JudgeCardSlide({ slide, actions }) {
         <div className="badge-head"><i aria-hidden="true" /><span>DC Wrapped <b>{SEASON}</b></span><PixelLogo size={26} circle="#F5E2CE" slash="#B53324" /></div>
         <div className="badge-id">
           <div className="badge-face"><Student /></div>
-          <div><h2>{c.name}</h2><p>Adjudicator</p></div>
+          <div className="badge-person">
+            <h2>{c.name}</h2><p>Adjudicator</p>
+            {c.markingBadge && <span className="judge-marking-badge" data-tone={c.markingBadge}>
+              <svg viewBox="0 0 16 16" fill="currentColor" shapeRendering="crispEdges" aria-hidden="true"><path d="M12 0h3v1h1v3h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v1H5v1H4v1H0v-4h1v-1h1v-1h1V9h1V8h1V7h1V6h1V5h1V4h1V3h1V2h1V1h1zM1 13h2v2H1z"/></svg>
+              {JUDGE_MARKING_BADGES[c.markingBadge]}
+            </span>}
+          </div>
         </div>
         <dl>
           {facts.map(([value, label]) => <div key={label}><dt><NumberText>{label}</NumberText></dt><dd>{value}</dd></div>)}
@@ -169,7 +178,7 @@ export function ClosingSlide({ slide, actions }) {
   const { firstName, judge } = slide.data;
   return (
     <div className="s">
-      <PixelScene dusk/>
+      {judge ? <PixelScene dusk/> : <ClassroomScene/>}
       <h2 className="headline rise" style={{ marginTop: 28, fontSize: 'clamp(44px, 14vw, 56px)' }}>That’s a wrap{firstName ? ',' : '.'}<br />{firstName && <span className="red">{firstName}.</span>}</h2>
       <p className="body rise d1" style={{ marginTop: 16 }}>
         {judge

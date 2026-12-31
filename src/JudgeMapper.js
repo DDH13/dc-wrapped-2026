@@ -60,6 +60,17 @@ function categoryLeaning(categories) {
   return { rows, speeches: categories.tilt_speeches, lead: top.value >= LEANING_THRESHOLD ? top.key : null, stamp: top.value >= LEANING_THRESHOLD ? `${top.label} first` : 'No favourites' };
 }
 
+// Reuse the previous judge story's 12-speech floor and clear 1.5x tilt.
+// A balanced split is neutral; sparse comparisons receive no label.
+function markingBadge(split) {
+  if (!split || split.speeches < 12) return null;
+  const { harsh, neutral, lenient } = split;
+  if (![harsh, neutral, lenient].every(Number.isFinite) || harsh + neutral + lenient <= 0) return null;
+  if (harsh > neutral && harsh >= lenient * 1.5) return 'harsh';
+  if (lenient > neutral && lenient >= harsh * 1.5) return 'lenient';
+  return 'neutral';
+}
+
 function benchVotes(decisions) {
   const prop = decisions?.prop_votes ?? 0;
   const opp = decisions?.opp_votes ?? 0;
@@ -89,6 +100,7 @@ export function mapJudgeToWrapped(payload) {
     judges: stats.judges_total,
     average: average.value,
     stamp: leaning?.lead ? leaning.stamp : 'On the panel',
+    markingBadge: markingBadge(page.summary.marking_split),
   };
 
   const slides = [];

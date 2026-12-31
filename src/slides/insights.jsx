@@ -5,7 +5,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { Student, Medal } from '../ui/Arcade';
 // The 2026 additions: what your Content, Style and Strategy marks say about you.
 import { MeterBar } from '../ui/Charts';
-import { FINISH_LABEL, fmt1, fmtMark, ordinal, roundLabel, signed, topShare, tournamentShort } from '../utils/format';
+import { FINISH_LABEL, fmt1, fmtMark, ordinal, signed, topShare, tournamentShort } from '../utils/format';
 
 const pctNote = (r) =>
   r.percentile != null
@@ -67,8 +67,7 @@ export function ScoresheetSlide({ slide }) {
 }
 
 export function EdgeSlide({ slide }) {
-  const { strongest, weakest } = slide.data;
-  const sameAsWeakest = strongest.key === weakest.key;
+  const { strongest } = slide.data;
   return (
     <div className="s">
       <SkillEvolution skill={strongest.key}/>
@@ -87,15 +86,6 @@ export function EdgeSlide({ slide }) {
           </>
           : <>Your strongest mark against the circuit: {strongest.blurb}.</>}
       </p>
-      {!sameAsWeakest && (
-        <div className="s-foot rise d5" style={{ borderTop: '1px solid var(--line)', paddingTop: 16 }}>
-          <p className="small" style={{ margin: 0 }}>Next upgrade</p>
-          <p className="body" style={{ marginTop: 4 }}>
-            <b style={{ color: 'var(--white)' }}>{weakest.label}</b>, {weakest.blurb}
-            {weakest.percentile != null ? <> · <NumberText>{ordinal(weakest.percentile)}</NumberText> percentile</> : null}.
-          </p>
-        </div>
-      )}
     </div>
   );
 }

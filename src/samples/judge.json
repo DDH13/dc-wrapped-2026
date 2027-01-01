@@ -1,0 +1,319 @@
+{
+ "role": "judge",
+ "first_name": "Dinendra",
+ "g": null,
+ "page": {
+  "judge": {
+   "id": 0,
+   "name": "Dinendra"
+  },
+  "institution": null,
+  "profile_computed_at": "2026-12-08T04:00:00",
+  "summary": {
+   "tournaments": 4,
+   "debates": 14,
+   "chaired": 7,
+   "panellist": 7,
+   "trainee": 0,
+   "ballots_cast": 14,
+   "average": {
+    "value": 75.2,
+    "field_mean": 74.9,
+    "delta": 0.3,
+    "percentile": null
+   },
+   "stdev": {
+    "value": 1.7,
+    "field_mean": 1.5,
+    "delta": 0.2,
+    "percentile": null
+   },
+   "dissent_rate": {
+    "value": 7.1,
+    "field_mean": 18.4,
+    "delta": -11.3,
+    "percentile": null
+   },
+   "sentiment": {
+    "value": 0.15,
+    "field_mean": 0.02,
+    "delta": 0.13,
+    "percentile": null
+   },
+   "leniency": {
+    "value": 0.9,
+    "field_mean": 0.9,
+    "delta": 0.0,
+    "percentile": null
+   },
+   "harshness": {
+    "value": -0.7,
+    "field_mean": -1.0,
+    "delta": 0.3,
+    "percentile": null
+   },
+   "marking_split": {
+    "speeches": 84,
+    "harsh": 26,
+    "neutral": 24,
+    "lenient": 34,
+    "harsh_rate": {
+     "value": 31.0,
+     "field_mean": 38.0,
+     "delta": -7.0,
+     "percentile": null
+    },
+    "neutral_rate": {
+     "value": 28.6,
+     "field_mean": 24.0,
+     "delta": 4.6,
+     "percentile": null
+    },
+    "lenient_rate": {
+     "value": 40.5,
+     "field_mean": 38.0,
+     "delta": 2.5,
+     "percentile": null
+    }
+   }
+  },
+  "categories": {
+   "ballots": 14,
+   "categories": [
+    {
+     "category": "content",
+     "scale": 40,
+     "average": {
+      "value": 30.0,
+      "field_mean": 29.9,
+      "delta": 0.1,
+      "percentile": null
+     },
+     "spread": {
+      "value": 1.3,
+      "field_mean": 1.2,
+      "delta": 0.1,
+      "percentile": null
+     },
+     "decides": {
+      "value": 2.7,
+      "field_mean": 2.6,
+      "delta": 0.1,
+      "percentile": null
+     },
+     "tilt": 0.1
+    },
+    {
+     "category": "style",
+     "scale": 40,
+     "average": {
+      "value": 30.4,
+      "field_mean": 30.2,
+      "delta": 0.2,
+      "percentile": null
+     },
+     "spread": {
+      "value": 1.2,
+      "field_mean": 1.1,
+      "delta": 0.1,
+      "percentile": null
+     },
+     "decides": {
+      "value": 2.6,
+      "field_mean": 2.4,
+      "delta": 0.2,
+      "percentile": null
+     },
+     "tilt": 0.4
+    },
+    {
+     "category": "strategy",
+     "scale": 20,
+     "average": {
+      "value": 14.8,
+      "field_mean": 14.8,
+      "delta": 0.0,
+      "percentile": null
+     },
+     "spread": {
+      "value": 0.8,
+      "field_mean": 0.8,
+      "delta": 0.0,
+      "percentile": null
+     },
+     "decides": {
+      "value": 3.2,
+      "field_mean": 3.3,
+      "delta": -0.1,
+      "percentile": null
+     },
+     "tilt": -0.5
+    }
+   ],
+   "separation": {
+    "value": 0.3,
+    "field_mean": 0.28,
+    "delta": 0.02,
+    "percentile": null
+   },
+   "tilt_speeches": 84
+  },
+  "positions": [
+   {
+    "position": 1,
+    "average": 75.5,
+    "count": 28,
+    "field_mean": 75.3,
+    "delta": 0.2
+   },
+   {
+    "position": 2,
+    "average": 75.3,
+    "count": 28,
+    "field_mean": 74.9,
+    "delta": 0.4
+   },
+   {
+    "position": 3,
+    "average": 74.8,
+    "count": 28,
+    "field_mean": 74.5,
+    "delta": 0.3
+   }
+  ],
+  "decisions": {
+   "prop_votes": 6,
+   "opp_votes": 8,
+   "prop_rate": 42.9,
+   "field_prop_rate": 51.2,
+   "with_majority": 13,
+   "minority": 1,
+   "unanimous": 9
+  },
+  "tournaments": [
+   {
+    "tournament": {
+     "id": 5,
+     "name": "Kingswood Trophy",
+     "abbr": "Kingswood",
+     "slug": "kingswood-2026",
+     "date": "2026-10-17"
+    },
+    "debates": 4,
+    "chaired": 2,
+    "ballots": 4,
+    "dissents": 0,
+    "average": 75.3,
+    "highest_round": {
+     "id": 905,
+     "seq": 4,
+     "name": "Quarter Final",
+     "abbr": null,
+     "is_elimination": true
+    }
+   },
+   {
+    "tournament": {
+     "id": 3,
+     "name": "Hillcrest Cup",
+     "abbr": "Hillcrest",
+     "slug": "hillcrest-2026",
+     "date": "2026-06-06"
+    },
+    "debates": 4,
+    "chaired": 2,
+    "ballots": 4,
+    "dissents": 0,
+    "average": 75.1,
+    "highest_round": {
+     "id": 903,
+     "seq": 4,
+     "name": "Quarter Final",
+     "abbr": null,
+     "is_elimination": true
+    }
+   },
+   {
+    "tournament": {
+     "id": 2,
+     "name": "Riverside Open",
+     "abbr": "Riverside",
+     "slug": "riverside-2026",
+     "date": "2026-04-25"
+    },
+    "debates": 3,
+    "chaired": 2,
+    "ballots": 3,
+    "dissents": 1,
+    "average": 75.4,
+    "highest_round": {
+     "id": 902,
+     "seq": 3,
+     "name": "Round 3",
+     "abbr": null,
+     "is_elimination": false
+    }
+   },
+   {
+    "tournament": {
+     "id": 1,
+     "name": "Lakeside Invitational",
+     "abbr": "Lakeside",
+     "slug": "lakeside-2026",
+     "date": "2026-02-14"
+    },
+    "debates": 3,
+    "chaired": 1,
+    "ballots": 3,
+    "dissents": 0,
+    "average": 75.0,
+    "highest_round": {
+     "id": 901,
+     "seq": 3,
+     "name": "Round 3",
+     "abbr": null,
+     "is_elimination": false
+    }
+   }
+  ],
+  "debates": [],
+  "debates_total": 14,
+  "rounds_judged": [
+   {
+    "stage": "prelim",
+    "debates": 12
+   },
+   {
+    "stage": "quarter",
+    "debates": 2
+   }
+  ]
+ },
+ "stats": {
+  "prelims_judged": 12,
+  "elims_judged": 2,
+  "total_judged": 14,
+  "tournaments_judged": 4,
+  "activity_percentile": 64.4,
+  "activity_rank": 78,
+  "prelims_activity_rank": 74,
+  "breaks_activity_rank": 81,
+  "prelims_average": 7.8,
+  "breaks_average": 1.4,
+  "judges_total": 216,
+  "average_first": 75.5,
+  "average_second": 75.3,
+  "average_third": 74.8,
+  "average_substantive": 75.2,
+  "harshness_count": 26,
+  "leniency_count": 34,
+  "neutral_count": 24,
+  "speeches_considered": 84,
+  "round_preferences": {
+   "Round 1": 4,
+   "Round 2": 4,
+   "Round 3": 4,
+   "Quarter Final": 2
+  }
+ }
+}

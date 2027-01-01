@@ -27,6 +27,9 @@ document.documentElement.dataset.theme = previewParams.get('theme') || 'paprika'
 const VIEWS = ['home', 'email', 'slideshow', 'not-eligible', 'error', 'quiz', 'personalities'];
 const DEMO_ENABLED = import.meta.env.DEV || import.meta.env.VITE_DEMO === '1';
 
+// Made-up people bundled with the site, so a sample never calls the API or touches its stats.
+const loadSample = (role) => (role === 'judge' ? import('./samples/judge.json') : import('./samples/debater.json'));
+
 export default function App() {
   // The quiz and the gallery need no lookup, so links straight to them work.
   const [view, setView] = useState(() => {
@@ -108,11 +111,35 @@ export default function App() {
     go('slideshow');
   }, [go]);
 
-  // Dev and preview builds: ?demo=debater or ?demo=judge loads the sample payloads.
+  const openSample = useCallback(async (r, { slide = 1, growth = null } = {}) => {
+    const lookup = ++lookupRef.current; // drops any lookup still running
+    setLoading(false);
+    try {
+      const sample = await loadSample(r);
+      if (lookup !== lookupRef.current) return;
+      roleRef.current = r;
+      setRole(r);
+      setEmail(''); // a sample is nobody's record, so the quiz must not save under a typed email
+      setStartAt(Math.max(0, slide - 1));
+      startSlideshow(structuredClone(sample.default), growth);
+    } catch (err) {
+      if (lookup !== lookupRef.current) return;
+      console.error(err);
+      setProblem({ rateLimited: false });
+      go('error');
+    }
+  }, [startSlideshow, go]);
+
+  // ?demo=debater or ?demo=judge opens a sample on every build; the other previews need DEMO_ENABLED.
   useEffect(() => {
-    if (!DEMO_ENABLED) return;
     const params = new URLSearchParams(window.location.search);
     const demo = params.get('demo');
+    if (demo === 'debater' || demo === 'judge') {
+      if (DEMO_ENABLED && params.get('still') === '1') document.documentElement.classList.add('still');
+      openSample(demo, { slide: Number(params.get('slide')) || 1, growth: params.get('growth') });
+      return;
+    }
+    if (!DEMO_ENABLED) return;
     if (params.get('still') === '1') document.documentElement.classList.add('still');
     const screen = params.get('screen');
     if (screen === 'not-found' || screen === 'not-enough-rounds') {
@@ -133,16 +160,7 @@ export default function App() {
       go('email');
       return;
     }
-    if (demo !== 'debater' && demo !== 'judge') return;
-    const load = demo === 'judge' ? import('./dev/sample-judge.json') : import('./dev/sample-debater.json');
-    load.then((m) => {
-      roleRef.current = demo;
-      setRole(demo);
-      setStartAt(Math.max(0, Number(params.get('slide') || 1) - 1));
-      const payload = structuredClone(m.default);
-      startSlideshow(payload, params.get('growth'));
-    });
-  }, [startSlideshow, go]);
+  }, [openSample, go]);
 
   // The slideshow stops its own music; this covers a lookup that ends on another screen.
   useEffect(() => {
@@ -235,10 +253,11 @@ export default function App() {
         error={formError}
         onBack={restart}
         onSwitchRole={() => chooseRole(role === 'judge' ? 'debater' : 'judge')}
+        onSample={() => { music.prepare(); openSample(role); }}
       />
     );
   } else if (view === 'not-eligible' && problem) {
-    screen = <NotEligible {...problem} email={email.trim()} role={role} onRetry={() => go('email')} onHome={restart} />;
+    screen = <NotEligible {...problem} email={email.trim()} role={role} onRetry={() => go('email')} onSample={() => { music.prepare(); openSample(role); }} onHome={restart} />;
   } else if (view === 'error' && problem) {
     screen = <ErrorScreen rateLimited={problem.rateLimited} onRetry={() => go('email')} onHome={restart} />;
   } else {

@@ -1,0 +1,1419 @@
+{
+ "role": "debater",
+ "first_name": "Buwaneka",
+ "g": null,
+ "partner_g": {},
+ "page": {
+  "debater": {
+   "id": 0,
+   "name": "Buwaneka"
+  },
+  "institution": {
+   "id": 7,
+   "name": "Lakeside College",
+   "code": "LKC",
+   "kind": "school"
+  },
+  "profile_computed_at": "2026-12-08T04:00:00",
+  "summary": {
+   "tournaments": 5,
+   "debates": 18,
+   "speeches": 15,
+   "average": {
+    "value": 74.4,
+    "field_mean": 73.8,
+    "delta": 0.6,
+    "percentile": 62.1
+   },
+   "stdev": {
+    "value": 1.3,
+    "field_mean": 2.1,
+    "delta": -0.8,
+    "percentile": null
+   },
+   "prelim_win_rate": {
+    "value": 53.3,
+    "field_mean": 50.0,
+    "delta": 3.3,
+    "percentile": 58.7
+   },
+   "speaker_rank": 158,
+   "content": {
+    "value": 29.9,
+    "field_mean": 29.7,
+    "delta": 0.2,
+    "percentile": null
+   },
+   "style": {
+    "value": 29.9,
+    "field_mean": 29.6,
+    "delta": 0.3,
+    "percentile": null
+   },
+   "strategy": {
+    "value": 14.6,
+    "field_mean": 14.5,
+    "delta": 0.1,
+    "percentile": null
+   },
+   "iron_person_count": 0,
+   "prelim": {
+    "wins": 8,
+    "losses": 7,
+    "rate": 53.3
+   },
+   "elim": {
+    "wins": 1,
+    "losses": 2,
+    "rate": 33.3
+   },
+   "sides": {
+    "prop": {
+     "wins": 5,
+     "losses": 4,
+     "rate": 55.6
+    },
+    "opp": {
+     "wins": 4,
+     "losses": 5,
+     "rate": 44.4
+    }
+   }
+  },
+  "categories": {
+   "speeches": 15,
+   "averages": {
+    "content": {
+     "value": 29.9,
+     "field_mean": 29.7,
+     "delta": 0.2,
+     "percentile": 58.6
+    },
+    "style": {
+     "value": 29.9,
+     "field_mean": 29.6,
+     "delta": 0.3,
+     "percentile": 63.4
+    },
+    "strategy": {
+     "value": 14.6,
+     "field_mean": 14.5,
+     "delta": 0.1,
+     "percentile": 55.8
+    }
+   },
+   "by_tournament": [
+    {
+     "tournament": {
+      "id": 1,
+      "name": "Lakeside Invitational",
+      "abbr": "Lakeside",
+      "slug": "lakeside-2026",
+      "date": "2026-02-14"
+     },
+     "speeches": 3,
+     "average": {
+      "content": 29.3,
+      "style": 29.5,
+      "strategy": 14.2
+     }
+    },
+    {
+     "tournament": {
+      "id": 2,
+      "name": "Riverside Open",
+      "abbr": "Riverside",
+      "slug": "riverside-2026",
+      "date": "2026-04-25"
+     },
+     "speeches": 3,
+     "average": {
+      "content": 29.7,
+      "style": 29.7,
+      "strategy": 14.5
+     }
+    },
+    {
+     "tournament": {
+      "id": 3,
+      "name": "Hillcrest Cup",
+      "abbr": "Hillcrest",
+      "slug": "hillcrest-2026",
+      "date": "2026-06-06"
+     },
+     "speeches": 3,
+     "average": {
+      "content": 30.0,
+      "style": 30.0,
+      "strategy": 14.7
+     }
+    },
+    {
+     "tournament": {
+      "id": 4,
+      "name": "Mountview Shield",
+      "abbr": "Mountview",
+      "slug": "mountview-2026",
+      "date": "2026-08-01"
+     },
+     "speeches": 3,
+     "average": {
+      "content": 29.8,
+      "style": 29.8,
+      "strategy": 14.7
+     }
+    },
+    {
+     "tournament": {
+      "id": 5,
+      "name": "Kingswood Trophy",
+      "abbr": "Kingswood",
+      "slug": "kingswood-2026",
+      "date": "2026-10-17"
+     },
+     "speeches": 3,
+     "average": {
+      "content": 30.7,
+      "style": 30.3,
+      "strategy": 15.2
+     }
+    }
+   ],
+   "by_position": [
+    {
+     "position": 1,
+     "speeches": 6,
+     "average": {
+      "content": 29.7,
+      "style": 29.8,
+      "strategy": 14.4
+     },
+     "field": {
+      "content": 29.7,
+      "style": 29.6,
+      "strategy": 14.5
+     }
+    },
+    {
+     "position": 2,
+     "speeches": 7,
+     "average": {
+      "content": 30.3,
+      "style": 30.0,
+      "strategy": 14.9
+     },
+     "field": {
+      "content": 29.7,
+      "style": 29.6,
+      "strategy": 14.5
+     }
+    },
+    {
+     "position": 3,
+     "speeches": 2,
+     "average": {
+      "content": 29.2,
+      "style": 29.5,
+      "strategy": 14.5
+     },
+     "field": {
+      "content": 29.7,
+      "style": 29.6,
+      "strategy": 14.5
+     }
+    }
+   ],
+   "by_result": {
+    "won": {
+     "speeches": 8,
+     "average": {
+      "content": 30.3,
+      "style": 30.1,
+      "strategy": 14.8
+     }
+    },
+    "lost": {
+     "speeches": 7,
+     "average": {
+      "content": 29.4,
+      "style": 29.6,
+      "strategy": 14.4
+     }
+    },
+    "field_gap": {
+     "content": 0.8,
+     "style": 0.4,
+     "strategy": 0.6
+    }
+   },
+   "bests": [
+    {
+     "category": "content",
+     "scale": 40,
+     "mark": 31.0,
+     "debate_id": 1016,
+     "round": {
+      "id": 1016,
+      "seq": 3,
+      "name": "Round 3",
+      "abbr": null,
+      "is_elimination": false
+     },
+     "tournament": {
+      "id": 5,
+      "name": "Kingswood Trophy",
+      "abbr": "Kingswood",
+      "slug": "kingswood-2026",
+      "date": "2026-10-17"
+     }
+    },
+    {
+     "category": "style",
+     "scale": 40,
+     "mark": 30.5,
+     "debate_id": 1017,
+     "round": {
+      "id": 1017,
+      "seq": 4,
+      "name": "Octo Final",
+      "abbr": null,
+      "is_elimination": true
+     },
+     "tournament": {
+      "id": 5,
+      "name": "Kingswood Trophy",
+      "abbr": "Kingswood",
+      "slug": "kingswood-2026",
+      "date": "2026-10-17"
+     }
+    },
+    {
+     "category": "strategy",
+     "scale": 20,
+     "mark": 15.5,
+     "debate_id": 1016,
+     "round": {
+      "id": 1016,
+      "seq": 3,
+      "name": "Round 3",
+      "abbr": null,
+      "is_elimination": false
+     },
+     "tournament": {
+      "id": 5,
+      "name": "Kingswood Trophy",
+      "abbr": "Kingswood",
+      "slug": "kingswood-2026",
+      "date": "2026-10-17"
+     }
+    }
+   ],
+   "spread": {
+    "content": 0.6,
+    "style": 0.4,
+    "strategy": 0.4
+   },
+   "curves": {
+    "content": null,
+    "style": null,
+    "strategy": null
+   }
+  },
+  "tournaments": [
+   {
+    "tournament": {
+     "id": 5,
+     "name": "Kingswood Trophy",
+     "abbr": "Kingswood",
+     "slug": "kingswood-2026",
+     "date": "2026-10-17"
+    },
+    "team": {
+     "id": 105,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "partners": [
+     {
+      "id": 501,
+      "name": "Sanduni"
+     },
+     {
+      "id": 502,
+      "name": "Ravindu"
+     }
+    ],
+    "average": 76.2,
+    "speeches": 3,
+    "rank": 18,
+    "ranked_speakers": 110,
+    "team_rank": null,
+    "teams": 32,
+    "field_average": 73.8,
+    "prelim": {
+     "wins": 2,
+     "losses": 1,
+     "rate": 66.7
+    },
+    "elim": {
+     "wins": 1,
+     "losses": 1,
+     "rate": 50.0
+    },
+    "finish": "quarter",
+    "bracket": "Quarter Final",
+    "league_points": 2.0
+   },
+   {
+    "tournament": {
+     "id": 4,
+     "name": "Mountview Shield",
+     "abbr": "Mountview",
+     "slug": "mountview-2026",
+     "date": "2026-08-01"
+    },
+    "team": {
+     "id": 104,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "partners": [
+     {
+      "id": 501,
+      "name": "Sanduni"
+     },
+     {
+      "id": 502,
+      "name": "Ravindu"
+     }
+    ],
+    "average": 74.3,
+    "speeches": 3,
+    "rank": 44,
+    "ranked_speakers": 104,
+    "team_rank": null,
+    "teams": 32,
+    "field_average": 73.8,
+    "prelim": {
+     "wins": 1,
+     "losses": 2,
+     "rate": 33.3
+    },
+    "elim": {
+     "wins": 0,
+     "losses": 0,
+     "rate": null
+    },
+    "finish": null,
+    "bracket": null,
+    "league_points": null
+   },
+   {
+    "tournament": {
+     "id": 3,
+     "name": "Hillcrest Cup",
+     "abbr": "Hillcrest",
+     "slug": "hillcrest-2026",
+     "date": "2026-06-06"
+    },
+    "team": {
+     "id": 103,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "partners": [
+     {
+      "id": 501,
+      "name": "Sanduni"
+     },
+     {
+      "id": 502,
+      "name": "Ravindu"
+     }
+    ],
+    "average": 74.7,
+    "speeches": 3,
+    "rank": 33,
+    "ranked_speakers": 92,
+    "team_rank": null,
+    "teams": 32,
+    "field_average": 73.8,
+    "prelim": {
+     "wins": 2,
+     "losses": 1,
+     "rate": 66.7
+    },
+    "elim": {
+     "wins": 0,
+     "losses": 1,
+     "rate": 0.0
+    },
+    "finish": "octo",
+    "bracket": "Octo Final",
+    "league_points": 1.0
+   },
+   {
+    "tournament": {
+     "id": 2,
+     "name": "Riverside Open",
+     "abbr": "Riverside",
+     "slug": "riverside-2026",
+     "date": "2026-04-25"
+    },
+    "team": {
+     "id": 102,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "partners": [
+     {
+      "id": 501,
+      "name": "Sanduni"
+     }
+    ],
+    "average": 73.8,
+    "speeches": 3,
+    "rank": 41,
+    "ranked_speakers": 96,
+    "team_rank": null,
+    "teams": 32,
+    "field_average": 73.8,
+    "prelim": {
+     "wins": 2,
+     "losses": 1,
+     "rate": 66.7
+    },
+    "elim": {
+     "wins": 0,
+     "losses": 0,
+     "rate": null
+    },
+    "finish": null,
+    "bracket": null,
+    "league_points": null
+   },
+   {
+    "tournament": {
+     "id": 1,
+     "name": "Lakeside Invitational",
+     "abbr": "Lakeside",
+     "slug": "lakeside-2026",
+     "date": "2026-02-14"
+    },
+    "team": {
+     "id": 101,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "partners": [
+     {
+      "id": 501,
+      "name": "Sanduni"
+     }
+    ],
+    "average": 73.0,
+    "speeches": 3,
+    "rank": 53,
+    "ranked_speakers": 90,
+    "team_rank": null,
+    "teams": 32,
+    "field_average": 73.8,
+    "prelim": {
+     "wins": 1,
+     "losses": 2,
+     "rate": 33.3
+    },
+    "elim": {
+     "wins": 0,
+     "losses": 0,
+     "rate": null
+    },
+    "finish": null,
+    "bracket": null,
+    "league_points": null
+   }
+  ],
+  "speeches": [
+   {
+    "debate_id": 1018,
+    "tournament": {
+     "id": 5,
+     "name": "Kingswood Trophy",
+     "abbr": "Kingswood",
+     "slug": "kingswood-2026",
+     "date": "2026-10-17"
+    },
+    "round": {
+     "id": 1018,
+     "seq": 5,
+     "name": "Quarter Final",
+     "abbr": null,
+     "is_elimination": true
+    },
+    "side": "prop",
+    "position": 2,
+    "score": 75.0,
+    "content": 30.0,
+    "style": 30.0,
+    "strategy": 15.0,
+    "team": {
+     "id": 105,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "opponent": {
+     "id": 1318,
+     "name": "Riverside College A",
+     "institution": null
+    },
+    "won": false,
+    "margin": -1.9,
+    "motion": "This House would require social media platforms to verify age"
+   },
+   {
+    "debate_id": 1017,
+    "tournament": {
+     "id": 5,
+     "name": "Kingswood Trophy",
+     "abbr": "Kingswood",
+     "slug": "kingswood-2026",
+     "date": "2026-10-17"
+    },
+    "round": {
+     "id": 1017,
+     "seq": 4,
+     "name": "Octo Final",
+     "abbr": null,
+     "is_elimination": true
+    },
+    "side": "opp",
+    "position": 2,
+    "score": 76.0,
+    "content": 30.5,
+    "style": 30.5,
+    "strategy": 15.0,
+    "team": {
+     "id": 105,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "opponent": {
+     "id": 1317,
+     "name": "Seaside School A",
+     "institution": null
+    },
+    "won": true,
+    "margin": 1.0,
+    "motion": "This House would nationalise the tea industry"
+   },
+   {
+    "debate_id": 1016,
+    "tournament": {
+     "id": 5,
+     "name": "Kingswood Trophy",
+     "abbr": "Kingswood",
+     "slug": "kingswood-2026",
+     "date": "2026-10-17"
+    },
+    "round": {
+     "id": 1016,
+     "seq": 3,
+     "name": "Round 3",
+     "abbr": null,
+     "is_elimination": false
+    },
+    "side": "prop",
+    "position": 2,
+    "score": 77.0,
+    "content": 31.0,
+    "style": 30.5,
+    "strategy": 15.5,
+    "team": {
+     "id": 105,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "opponent": {
+     "id": 1316,
+     "name": "Royal Park School A",
+     "institution": null
+    },
+    "won": true,
+    "margin": 3.4,
+    "motion": "This House would abolish standardised testing"
+   },
+   {
+    "debate_id": 1015,
+    "tournament": {
+     "id": 5,
+     "name": "Kingswood Trophy",
+     "abbr": "Kingswood",
+     "slug": "kingswood-2026",
+     "date": "2026-10-17"
+    },
+    "round": {
+     "id": 1015,
+     "seq": 2,
+     "name": "Round 2",
+     "abbr": null,
+     "is_elimination": false
+    },
+    "side": "opp",
+    "position": 1,
+    "score": 75.0,
+    "content": 30.0,
+    "style": 30.0,
+    "strategy": 15.0,
+    "team": {
+     "id": 105,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "opponent": {
+     "id": 1315,
+     "name": "Kingswood Academy A",
+     "institution": null
+    },
+    "won": false,
+    "margin": -1.2,
+    "motion": "This House would make voting compulsory"
+   },
+   {
+    "debate_id": 1014,
+    "tournament": {
+     "id": 5,
+     "name": "Kingswood Trophy",
+     "abbr": "Kingswood",
+     "slug": "kingswood-2026",
+     "date": "2026-10-17"
+    },
+    "round": {
+     "id": 1014,
+     "seq": 1,
+     "name": "Round 1",
+     "abbr": null,
+     "is_elimination": false
+    },
+    "side": "prop",
+    "position": 2,
+    "score": 76.5,
+    "content": 31.0,
+    "style": 30.5,
+    "strategy": 15.0,
+    "team": {
+     "id": 105,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "opponent": {
+     "id": 1314,
+     "name": "Pinewood School A",
+     "institution": null
+    },
+    "won": true,
+    "margin": 2.9,
+    "motion": "This House would ban private tutoring for school students"
+   },
+   {
+    "debate_id": 1013,
+    "tournament": {
+     "id": 4,
+     "name": "Mountview Shield",
+     "abbr": "Mountview",
+     "slug": "mountview-2026",
+     "date": "2026-08-01"
+    },
+    "round": {
+     "id": 1013,
+     "seq": 3,
+     "name": "Round 3",
+     "abbr": null,
+     "is_elimination": false
+    },
+    "side": "opp",
+    "position": 3,
+    "score": 73.5,
+    "content": 29.5,
+    "style": 29.5,
+    "strategy": 14.5,
+    "team": {
+     "id": 104,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "opponent": {
+     "id": 1313,
+     "name": "Mountview School A",
+     "institution": null
+    },
+    "won": false,
+    "margin": -2.0,
+    "motion": "This House would require social media platforms to verify age"
+   },
+   {
+    "debate_id": 1012,
+    "tournament": {
+     "id": 4,
+     "name": "Mountview Shield",
+     "abbr": "Mountview",
+     "slug": "mountview-2026",
+     "date": "2026-08-01"
+    },
+    "round": {
+     "id": 1012,
+     "seq": 2,
+     "name": "Round 2",
+     "abbr": null,
+     "is_elimination": false
+    },
+    "side": "prop",
+    "position": 2,
+    "score": 75.5,
+    "content": 30.5,
+    "style": 30.0,
+    "strategy": 15.0,
+    "team": {
+     "id": 104,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "opponent": {
+     "id": 1312,
+     "name": "Riverside College A",
+     "institution": null
+    },
+    "won": true,
+    "margin": 2.4,
+    "motion": "This House would prioritise public transport over new highways"
+   },
+   {
+    "debate_id": 1011,
+    "tournament": {
+     "id": 4,
+     "name": "Mountview Shield",
+     "abbr": "Mountview",
+     "slug": "mountview-2026",
+     "date": "2026-08-01"
+    },
+    "round": {
+     "id": 1011,
+     "seq": 1,
+     "name": "Round 1",
+     "abbr": null,
+     "is_elimination": false
+    },
+    "side": "opp",
+    "position": 1,
+    "score": 74.0,
+    "content": 29.5,
+    "style": 30.0,
+    "strategy": 14.5,
+    "team": {
+     "id": 104,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "opponent": {
+     "id": 1311,
+     "name": "Hillcrest College A",
+     "institution": null
+    },
+    "won": false,
+    "margin": -0.8,
+    "motion": "This House would nationalise the tea industry"
+   },
+   {
+    "debate_id": 1010,
+    "tournament": {
+     "id": 3,
+     "name": "Hillcrest Cup",
+     "abbr": "Hillcrest",
+     "slug": "hillcrest-2026",
+     "date": "2026-06-06"
+    },
+    "round": {
+     "id": 1010,
+     "seq": 4,
+     "name": "Octo Final",
+     "abbr": null,
+     "is_elimination": true
+    },
+    "side": "opp",
+    "position": 2,
+    "score": 74.0,
+    "content": 29.5,
+    "style": 30.0,
+    "strategy": 14.5,
+    "team": {
+     "id": 103,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "opponent": {
+     "id": 1310,
+     "name": "Pinewood School A",
+     "institution": null
+    },
+    "won": false,
+    "margin": -1.1,
+    "motion": "This House would make voting compulsory"
+   },
+   {
+    "debate_id": 1009,
+    "tournament": {
+     "id": 3,
+     "name": "Hillcrest Cup",
+     "abbr": "Hillcrest",
+     "slug": "hillcrest-2026",
+     "date": "2026-06-06"
+    },
+    "round": {
+     "id": 1009,
+     "seq": 3,
+     "name": "Round 3",
+     "abbr": null,
+     "is_elimination": false
+    },
+    "side": "prop",
+    "position": 1,
+    "score": 75.0,
+    "content": 30.0,
+    "style": 30.5,
+    "strategy": 14.5,
+    "team": {
+     "id": 103,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "opponent": {
+     "id": 1309,
+     "name": "Seaside School A",
+     "institution": null
+    },
+    "won": true,
+    "margin": 1.6,
+    "motion": "This House would require social media platforms to verify age"
+   },
+   {
+    "debate_id": 1008,
+    "tournament": {
+     "id": 3,
+     "name": "Hillcrest Cup",
+     "abbr": "Hillcrest",
+     "slug": "hillcrest-2026",
+     "date": "2026-06-06"
+    },
+    "round": {
+     "id": 1008,
+     "seq": 2,
+     "name": "Round 2",
+     "abbr": null,
+     "is_elimination": false
+    },
+    "side": "opp",
+    "position": 2,
+    "score": 73.5,
+    "content": 29.5,
+    "style": 29.5,
+    "strategy": 14.5,
+    "team": {
+     "id": 103,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "opponent": {
+     "id": 1308,
+     "name": "Royal Park School A",
+     "institution": null
+    },
+    "won": false,
+    "margin": -1.8,
+    "motion": "This House would prioritise public transport over new highways"
+   },
+   {
+    "debate_id": 1007,
+    "tournament": {
+     "id": 3,
+     "name": "Hillcrest Cup",
+     "abbr": "Hillcrest",
+     "slug": "hillcrest-2026",
+     "date": "2026-06-06"
+    },
+    "round": {
+     "id": 1007,
+     "seq": 1,
+     "name": "Round 1",
+     "abbr": null,
+     "is_elimination": false
+    },
+    "side": "prop",
+    "position": 2,
+    "score": 75.5,
+    "content": 30.5,
+    "style": 30.0,
+    "strategy": 15.0,
+    "team": {
+     "id": 103,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "opponent": {
+     "id": 1307,
+     "name": "Riverside College A",
+     "institution": null
+    },
+    "won": true,
+    "margin": 3.1,
+    "motion": "This House would abolish standardised testing"
+   },
+   {
+    "debate_id": 1006,
+    "tournament": {
+     "id": 2,
+     "name": "Riverside Open",
+     "abbr": "Riverside",
+     "slug": "riverside-2026",
+     "date": "2026-04-25"
+    },
+    "round": {
+     "id": 1006,
+     "seq": 3,
+     "name": "Round 3",
+     "abbr": null,
+     "is_elimination": false
+    },
+    "side": "opp",
+    "position": 1,
+    "score": 74.5,
+    "content": 30.0,
+    "style": 30.0,
+    "strategy": 14.5,
+    "team": {
+     "id": 102,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "opponent": {
+     "id": 1306,
+     "name": "Kingswood Academy B",
+     "institution": null
+    },
+    "won": true,
+    "margin": 0.9,
+    "motion": "This House would ban private tutoring for school students"
+   },
+   {
+    "debate_id": 1005,
+    "tournament": {
+     "id": 2,
+     "name": "Riverside Open",
+     "abbr": "Riverside",
+     "slug": "riverside-2026",
+     "date": "2026-04-25"
+    },
+    "round": {
+     "id": 1005,
+     "seq": 2,
+     "name": "Round 2",
+     "abbr": null,
+     "is_elimination": false
+    },
+    "side": "prop",
+    "position": 3,
+    "score": 73.0,
+    "content": 29.0,
+    "style": 29.5,
+    "strategy": 14.5,
+    "team": {
+     "id": 102,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "opponent": {
+     "id": 1305,
+     "name": "Mountview School A",
+     "institution": null
+    },
+    "won": false,
+    "margin": -1.3,
+    "motion": "This House would nationalise the tea industry"
+   },
+   {
+    "debate_id": 1004,
+    "tournament": {
+     "id": 2,
+     "name": "Riverside Open",
+     "abbr": "Riverside",
+     "slug": "riverside-2026",
+     "date": "2026-04-25"
+    },
+    "round": {
+     "id": 1004,
+     "seq": 1,
+     "name": "Round 1",
+     "abbr": null,
+     "is_elimination": false
+    },
+    "side": "opp",
+    "position": 2,
+    "score": 74.0,
+    "content": 30.0,
+    "style": 29.5,
+    "strategy": 14.5,
+    "team": {
+     "id": 102,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "opponent": {
+     "id": 1304,
+     "name": "Seaside School A",
+     "institution": null
+    },
+    "won": true,
+    "margin": 2.2,
+    "motion": "This House would make voting compulsory"
+   },
+   {
+    "debate_id": 1003,
+    "tournament": {
+     "id": 1,
+     "name": "Lakeside Invitational",
+     "abbr": "Lakeside",
+     "slug": "lakeside-2026",
+     "date": "2026-02-14"
+    },
+    "round": {
+     "id": 1003,
+     "seq": 3,
+     "name": "Round 3",
+     "abbr": null,
+     "is_elimination": false
+    },
+    "side": "prop",
+    "position": 1,
+    "score": 72.0,
+    "content": 29.0,
+    "style": 29.0,
+    "strategy": 14.0,
+    "team": {
+     "id": 101,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "opponent": {
+     "id": 1303,
+     "name": "Riverside College A",
+     "institution": null
+    },
+    "won": false,
+    "margin": -3.0,
+    "motion": "This House would require social media platforms to verify age"
+   },
+   {
+    "debate_id": 1002,
+    "tournament": {
+     "id": 1,
+     "name": "Lakeside Invitational",
+     "abbr": "Lakeside",
+     "slug": "lakeside-2026",
+     "date": "2026-02-14"
+    },
+    "round": {
+     "id": 1002,
+     "seq": 2,
+     "name": "Round 2",
+     "abbr": null,
+     "is_elimination": false
+    },
+    "side": "opp",
+    "position": 2,
+    "score": 74.0,
+    "content": 29.5,
+    "style": 30.0,
+    "strategy": 14.5,
+    "team": {
+     "id": 101,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "opponent": {
+     "id": 1302,
+     "name": "Hillcrest College B",
+     "institution": null
+    },
+    "won": true,
+    "margin": 1.4,
+    "motion": "This House would abolish standardised testing"
+   },
+   {
+    "debate_id": 1001,
+    "tournament": {
+     "id": 1,
+     "name": "Lakeside Invitational",
+     "abbr": "Lakeside",
+     "slug": "lakeside-2026",
+     "date": "2026-02-14"
+    },
+    "round": {
+     "id": 1001,
+     "seq": 1,
+     "name": "Round 1",
+     "abbr": null,
+     "is_elimination": false
+    },
+    "side": "prop",
+    "position": 1,
+    "score": 73.0,
+    "content": 29.5,
+    "style": 29.5,
+    "strategy": 14.0,
+    "team": {
+     "id": 101,
+     "name": "Lakeside A",
+     "institution": {
+      "id": 7,
+      "name": "Lakeside College",
+      "code": "LKC",
+      "kind": "school"
+     }
+    },
+    "opponent": {
+     "id": 1301,
+     "name": "Kingswood Academy A",
+     "institution": null
+    },
+    "won": false,
+    "margin": -2.1,
+    "motion": "This House would nationalise the tea industry"
+   }
+  ],
+  "opponents": [
+   {
+    "debater": {
+     "id": 601,
+     "name": "Tharushi"
+    },
+    "debates": 4,
+    "record": {
+     "wins": 2,
+     "losses": 2,
+     "rate": 50.0
+    }
+   },
+   {
+    "debater": {
+     "id": 602,
+     "name": "Kasun"
+    },
+    "debates": 3,
+    "record": {
+     "wins": 3,
+     "losses": 0,
+     "rate": 100.0
+    }
+   }
+  ],
+  "partners": [
+   {
+    "debater": {
+     "id": 501,
+     "name": "Sanduni"
+    },
+    "tournaments": 5
+   },
+   {
+    "debater": {
+     "id": 502,
+     "name": "Ravindu"
+    },
+    "tournaments": 3
+   }
+  ],
+  "league": [
+   {
+    "season": 2026,
+    "label": "Kingswood",
+    "tournament": {
+     "id": 5,
+     "name": "Kingswood Trophy",
+     "abbr": "Kingswood",
+     "slug": "kingswood-2026",
+     "date": "2026-10-17"
+    },
+    "institution": {
+     "id": 7,
+     "name": "Lakeside College",
+     "code": "LKC",
+     "kind": "school"
+    },
+    "team_name": "Lakeside A",
+    "finish": "quarter",
+    "points": 2.0
+   },
+   {
+    "season": 2026,
+    "label": "Hillcrest",
+    "tournament": {
+     "id": 3,
+     "name": "Hillcrest Cup",
+     "abbr": "Hillcrest",
+     "slug": "hillcrest-2026",
+     "date": "2026-06-06"
+    },
+    "institution": {
+     "id": 7,
+     "name": "Lakeside College",
+     "code": "LKC",
+     "kind": "school"
+    },
+    "team_name": "Lakeside A",
+    "finish": "octo",
+    "points": 1.0
+   }
+  ],
+  "league_seasons": [
+   {
+    "season": 2026,
+    "institution": {
+     "id": 7,
+     "name": "Lakeside College",
+     "code": "LKC",
+     "kind": "school"
+    },
+    "points": 3.0,
+    "school_total": 11.0,
+    "school_knockout": 7.0,
+    "school_hosting": 4.0,
+    "school_adjustments": 0.0,
+    "school_rank": 14,
+    "schools": 38,
+    "playoff_spots": 8
+   }
+  ]
+ },
+ "stats": {
+  "prelims_debated": 15,
+  "elims_debated": 3,
+  "total_rounds": 18,
+  "tournaments_debated": 5,
+  "activity_percentile": 68.0,
+  "ranked_speakers": 412,
+  "debaters_total": 817
+ },
+ "eligibility": {
+  "rounds": 18,
+  "threshold": 10,
+  "eligible": true
+ }
+}

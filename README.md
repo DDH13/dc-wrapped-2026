@@ -23,13 +23,16 @@ A local tracker (`make dev` in debate-tracker-v2) accepts requests from any orig
 | Variable | What it does |
 |---|---|
 | `VITE_API_DOMAIN` | The tracker's origin, without a trailing slash. Set it when building for production. Quiz results are saved there by email, for debaters and judges; without it they stay on the device. |
-| `VITE_DEMO` | `1` turns on the sample data links below. Always on in `npm run dev` and preview deployments, off in production. |
+| `VITE_DEMO` | `1` turns on the `?screen=` previews below. Always on in `npm run dev` and preview deployments, off in production. |
 
 These are read at build time and are visible in the browser, so don't put secrets in them.
 
 ## Sample data
 
-- `?demo=debater` or `?demo=judge` opens a sample story. Add `&slide=5` to start on a slide.
+Two made-up people, Buwaneka (debater) and Dinendra (judge), live in `src/samples`. They show how a
+Wrapped works to anyone without an email on file, and never reach the tracker.
+
+- `?demo=debater` or `?demo=judge` opens one, on the live site too. Add `&slide=5` to start on a slide.
 - `?screen=not-found`, `not-enough-rounds`, `error` or `email` opens that screen.
 
 ## Music

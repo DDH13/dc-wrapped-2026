@@ -44,7 +44,7 @@ export function Landing({ onSelectRole, onStartQuiz, quizStatus, onViewPersonali
   );
 }
 
-export function SignIn({ role, email, setEmail, onSubmit, loading, error, onBack, onSwitchRole }) {
+export function SignIn({ role, email, setEmail, onSubmit, loading, error, onBack, onSwitchRole, onSample }) {
   const judge = role === 'judge';
   const [touched, setTouched] = useState(false);
   const [slow, setSlow] = useState(false);
@@ -101,6 +101,12 @@ export function SignIn({ role, email, setEmail, onSubmit, loading, error, onBack
         </p>
       </form>
       <p className="hint" style={{ marginTop: 'auto', paddingTop: 20 }}>
+        Not registered with an email but don’t want to miss out on the fun?{' '}
+        <button type="button" className="link-btn" style={{ padding: 0 }} onClick={onSample}>
+          See a sample Wrapped
+        </button>
+      </p>
+      <p className="hint" style={{ margin: '8px 0 0' }}>
         {judge ? 'Debated this year? ' : 'Judged this year? '}
         <button type="button" className="link-btn" style={{ padding: 0 }} onClick={onSwitchRole}>
           {judge ? 'See your debater Wrapped' : 'See your judge Wrapped'}
@@ -111,7 +117,7 @@ export function SignIn({ role, email, setEmail, onSubmit, loading, error, onBack
 }
 
 /** reason: 'not-found' | 'not-enough-rounds' (debaters) | 'no-rounds' (judges) */
-export function NotEligible({ reason, rounds = 0, email, role, onRetry, onHome }) {
+export function NotEligible({ reason, rounds = 0, email, role, onRetry, onSample, onHome }) {
   const notFound = reason === 'not-found';
   return (
     <div className="screen">
@@ -148,6 +154,7 @@ export function NotEligible({ reason, rounds = 0, email, role, onRetry, onHome }
       )}
       <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: 12, paddingTop: 20 }}>
         <button type="button" className="cta" onClick={onRetry}><span>Try another email</span><Arrow /></button>
+        <button type="button" className="ghost" onClick={onSample}><span>See a sample Wrapped</span><Arrow /></button>
         <button type="button" className="ghost" onClick={onHome}><span>Back to start</span><Arrow /></button>
         <p className="hint" style={{ margin: '6px 0 0' }}>
           Think rounds are missing? <a href={CONTACT_URL} target="_blank" rel="noreferrer" style={{ color: 'var(--white)' }}>Tell the Council</a> and we’ll check the tab.

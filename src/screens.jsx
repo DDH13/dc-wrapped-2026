@@ -18,7 +18,7 @@ function BackLink({ onClick, children = '◂ Back' }) {
 
 const QUIZ_LINK = { new: 'Personality quiz', started: 'Continue the quiz', finished: 'My quiz result' };
 
-export function Landing({ onSelectRole, onStartQuiz, quizStatus, onViewPersonalities }) {
+export function Landing({ onSelectRole, onStartQuiz, quizStatus, onViewPersonalities, onSample }) {
   return (
     <div className="screen landing-screen">
       <div className="landing-hero">
@@ -39,6 +39,7 @@ export function Landing({ onSelectRole, onStartQuiz, quizStatus, onViewPersonali
           </button>
           <button type="button" className="link-btn" onClick={onViewPersonalities}>All 16 speaker types</button>
         </div>
+        <button type="button" className="link-btn" style={{ alignSelf: 'flex-start' }} onClick={onSample}>Just looking? See a sample</button>
       </div>
     </div>
   );
